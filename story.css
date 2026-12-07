@@ -216,3 +216,10 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .chain .cloop::before{content:"";position:absolute;left:-6.5px;top:-7px;border:5.5px solid transparent;border-bottom:7px solid var(--sun);border-top:0}
 .chain .cloop em{position:absolute;left:50%;bottom:-.78rem;transform:translateX(-50%);background:var(--dark);padding:0 .55rem;color:var(--sun);font-style:normal;font-size:1.05rem;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.chain .cloop{animation:none;opacity:1}}
+.chain .ch{transition:border-color .5s,background-color .5s}
+.chain .ch.on{border-color:var(--sun);background-color:rgba(255,201,74,.10)}
+.chain .cloop{transition:opacity .5s}
+.chain.looping .cloop{border-color:#FFE3A0}
+.chain .ca{transition:background .5s}
+.chain .ca.on{background:var(--sun)}
+.chain .ca.on::after{border-left-color:var(--sun)}

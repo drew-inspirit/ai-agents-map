@@ -234,3 +234,20 @@
 
   go(Math.max(0, stops.findIndex(function(s){ return '#'+s.id === location.hash; })));
 })();
+
+/* start chain: a quiet run going through the parts, looping once */
+(function(){
+  var fig = document.querySelector('.chain'); if(!fig) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var top = Array.prototype.slice.call(fig.children);
+  var trig = top[0], a1 = top[1], grp = top[2], a2 = top[3], out = top[4], a3 = top[5], hc = top[6];
+  var inner = Array.prototype.slice.call(grp.querySelectorAll('.ch'));
+  var seq = [[trig],[a1]].concat(inner.map(function(e){return [e];}), [['loop']], inner.map(function(e){return [e];}), [[a2],[out],[a3],[hc],[],[]]);
+  var i = 0, prev = [];
+  function step(){
+    prev.forEach(function(e){ if(e==='loop') fig.classList.remove('looping'); else e.classList.remove('on'); });
+    var cur = seq[i]; cur.forEach(function(e){ if(e==='loop') fig.classList.add('looping'); else e.classList.add('on'); });
+    prev = cur; i = (i+1) % seq.length;
+  }
+  setTimeout(function(){ step(); setInterval(function(){ if(!document.body.classList.contains('dark')) return; step(); }, 650); }, 1500);
+})();
