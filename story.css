@@ -138,3 +138,10 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .tline li::before,.sk .p{border-radius:50%!important}
 .sk .p{border-radius:2px!important}
 .bleed img{border-radius:0!important}
+
+/* welcome: four course goals, nothing else */
+.cg-h{font-size:1.3rem;margin:2.4rem 0 .8rem}
+.cg{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;counter-reset:cg}
+.cg li{counter-increment:cg;border-top:4px solid var(--navy);padding-top:.7rem;font-size:1.25rem;font-weight:600;line-height:1.3}
+.cg li::before{content:counter(cg);display:block;color:var(--sun);font-size:2.2rem;font-weight:700;line-height:1;margin-bottom:.4rem}
+@media (max-width:900px){.cg{grid-template-columns:1fr 1fr}}
