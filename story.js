@@ -134,7 +134,7 @@
   /* first: guess the tools */
   var TOOLS = ['Calendar','Class page','Weather','Camera','Photo filters'], NEED = ['Calendar','Class page'];
   (function(){
-    var box = txt('div','choice tools'); box.appendChild(txt('p','','Which tools would help? Pick all you\'d want.'));
+    var box = txt('div','choice tools'); box.appendChild(txt('p','','Which tools would help?'));
     var picked = [];
     TOOLS.forEach(function(t){
       var b = txt('button','opt',t); b.type='button'; b.setAttribute('aria-pressed','false');
