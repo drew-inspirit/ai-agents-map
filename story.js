@@ -79,16 +79,16 @@
     {q:'What next?', opts:[
       {t:'Write the plan now', why:'You could. But teachers move tests, and checking takes a second.'},
       {t:'Check the class page for updates', ok:1},
-      {t:'Text a friend to ask', why:'You can only use the tools you were given. Look at your list.'}],
+      {t:'Text a friend to ask', why:'You can only use the tools you have. Look at your list.'}],
      tool:'class page', out:'Update: the test moved to Tuesday', read:'Tuesday! Only two evenings left, so the plan has to change.'},
     {q:'What next?', opts:[
-      {t:'Tell them to panic', why:'Tempting. Not helpful.'},
+      {t:'Panic', why:'Tempting. Not helpful.'},
       {t:'Check the weather', why:'Still not about the weather.'},
       {t:'Add two study sessions to the calendar', ok:1}],
      tool:'add to calendar', out:'Sunday 6 to 7 pm: practice problems\nMonday 7 to 8 pm: go over mistakes', read:'Both sessions fit around football.'},
     {q:'Is the job done?', opts:[
-      {t:'Add five more sessions', why:'They study best after 6 pm, and the test is Tuesday. Two is plenty.'},
-      {t:'Yes, answer them', ok:1}],
+      {t:'Add five more sessions', why:'You study best after 6 pm, and the test is Tuesday. Two is plenty.'},
+      {t:'Yes, give the plan', ok:1}],
      final:'Your math test moved to Tuesday, so I added two study sessions, Sunday and Monday evening, around football. I couldn\'t tell which topics are on the test. Ask your teacher, and I\'ll adjust the plan.'}
   ];
   var game = $('game'), gi = 0, path = [];
@@ -119,7 +119,7 @@
       b.onclick = function(){
         if(!o.ok){ b.disabled = true; nope.textContent = o.why; return; }
         box.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; }); b.classList.add('right'); nope.textContent = '';
-        path.push({d:o.t, a: st.final ? 'Answered them' : 'Used: ' + st.tool});
+        path.push({d:o.t, a: st.final ? 'Gave the plan' : 'Used: ' + st.tool});
         light('act');
         setTimeout(function(){
           if(st.final){ add(txt('div','msg agent', st.final)); light(''); drawPath(); show('loopafter'); return; }
@@ -131,8 +131,29 @@
     });
     box.appendChild(nope); add(box);
   }
-  light('read'); readLine('Reading:', 'what they asked, plus what you know about them.');
-  setTimeout(ask, reduce?0:700);
+  /* first: guess the tools */
+  var TOOLS = ['Calendar','Class page','Add to calendar','Weather','Camera','Music'], NEED = ['Calendar','Class page','Add to calendar'];
+  (function(){
+    var box = txt('div','choice tools'); box.appendChild(txt('p','','Which tools would help? Pick all you\'d want.'));
+    var picked = [];
+    TOOLS.forEach(function(t){
+      var b = txt('button','opt',t); b.type='button'; b.setAttribute('aria-pressed','false');
+      b.onclick = function(){ var k = picked.indexOf(t); if(k>-1){ picked.splice(k,1); b.classList.remove('sel'); b.setAttribute('aria-pressed','false'); } else { picked.push(t); b.classList.add('sel'); b.setAttribute('aria-pressed','true'); } go.disabled = !picked.length; };
+      box.appendChild(b);
+    });
+    var go = txt('button','btn small','Lock in my tools'); go.type='button'; go.disabled = true;
+    var row = txt('div','gorow'); row.appendChild(go); box.appendChild(row);
+    go.onclick = function(){
+      box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
+      box.querySelectorAll('.opt').forEach(function(x){ if(NEED.indexOf(x.textContent)>-1) x.classList.add('right'); });
+      var hit = NEED.filter(function(t){ return picked.indexOf(t)>-1; }).length;
+      var extra = picked.filter(function(t){ return NEED.indexOf(t)<0; });
+      box.appendChild(txt('p','nope', 'You need three: calendar, class page and add to calendar. You picked ' + hit + ' of them' + (extra.length ? ', plus ' + extra.join(' and ').toLowerCase() + '.' : '.') + ' Your agent gets those three, plus weather.'));
+      $('kittools').textContent = 'calendar, class page, add to calendar, weather.';
+      setTimeout(function(){ light('read'); readLine('Reading:', 'your request, plus what you know about yourself.'); setTimeout(ask, reduce?0:700); }, reduce?0:600);
+    };
+    add(box);
+  })();
 
   /* one-click moments */
   function oneShot(rowId, after){

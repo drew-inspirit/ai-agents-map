@@ -35,7 +35,7 @@ p.credit,.credit{font-size:9.5px;color:#A9ABC6;margin:.3rem 0 0;line-height:1.35
 .rda .nd text{font-family:Poppins,sans-serif;font-size:21px;font-weight:600;fill:#2E3066;text-anchor:middle}
 .rda .nd.on circle{fill:#FFC94A}
 .rda .hd{font-family:"Covered By Your Grace",cursive;font-size:22px;fill:#2E3066;text-anchor:middle}
-.kit{font-size:.9rem;margin-top:.6rem}
+.kit{font-size:1.08rem;line-height:1.5;margin-top:.8rem}
 .kit p{margin:.3rem 0}
 #game{min-height:22rem;max-height:62vh}
 .choice{background:var(--dark);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0;color:#fff}
@@ -223,3 +223,9 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .chain .ca{transition:background .5s}
 .chain .ca.on{background:var(--sun)}
 .chain .ca.on::after{border-left-color:var(--sun)}
+.choice.tools .opt.sel{background:#fff;color:var(--dark)}
+.choice.tools .opt.right{background:var(--sun);border-color:var(--sun);color:var(--dark);opacity:1}
+.choice .gorow{margin-top:.3rem}
+.choice .btn.small{background:var(--sun);color:var(--dark);border-color:var(--sun);font-size:.86rem;min-height:40px;padding:.4rem .9rem}
+.choice .btn.small[disabled]{opacity:.45}
+.choice .nope{color:#fff;font-weight:400;margin:.5rem 0 0}
