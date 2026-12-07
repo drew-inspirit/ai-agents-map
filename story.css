@@ -246,3 +246,16 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .qz .opt .ltr{min-width:2.4em}
 .qz .opt{display:flex;align-items:baseline;text-align:left}
 .qz .opt{flex-wrap:nowrap}.qz .opt .otx{flex:1}
+
+/* final polish */
+.turn.sortcard.plain{display:block}
+.chain .cgl{font-size:.85rem}
+.choice .opt{font-size:.95rem}
+.daypanel p{font-size:1rem}
+.daypanel .part{font-size:.92rem}
+.daypanel b{font-size:.85rem}
+.tline figure img.paper{max-height:240px}
+@media (max-width:760px){
+  .daypanel{grid-template-columns:3.2rem minmax(0,1fr)}
+  .daypanel .dcol,.daypanel .sk{grid-column:1/-1}
+}

@@ -234,7 +234,7 @@
     var e = txt('div'); e.appendChild(txt('b','', 'You\'ll build')); e.appendChild(txt('p','', D[3]));
     var ink = [], lit = PARTS[i]; for(var k=0;k<i;k++) ink = ink.concat(PARTS[k]); if(i>=6){ ink = CORE.concat(AROUND); lit = []; }
     var sk = txt('div','sk'); sketch(sk, ink, lit);
-    P.appendChild(a.firstChild); P.appendChild(b); var col = txt('div'); col.appendChild(c); col.appendChild(e); col.style.display='grid'; col.style.gap='.8rem'; P.appendChild(col); P.appendChild(sk);
+    P.appendChild(a.firstChild); P.appendChild(b); var col = txt('div','dcol'); col.appendChild(c); col.appendChild(e); col.style.display='grid'; col.style.gap='.8rem'; P.appendChild(col); P.appendChild(sk);
   }
   if(svg) pick(0);
 
