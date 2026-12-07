@@ -82,7 +82,7 @@ section.stop.on{display:block;animation:in .35s ease-out}
 .sk .p.lit{border:2px solid var(--navy);background:var(--sun);color:var(--dark)}
 .sk .ar{color:var(--pencil);font-size:.9rem}
 .sk .around{color:var(--navy);margin:0 .2rem 0 .6rem}
-.sk.big{font-size:1.5rem;gap:.5rem}
+.sk.big{font-size:1.25rem;gap:.4rem}
 .dark .sk .p{border-color:#6F72A8;color:#9C9EC8}
 .dark .sk .p.ink{border-color:#fff;color:#fff}
 .dark .sk .p.lit{border-color:var(--sun);color:var(--dark)}
