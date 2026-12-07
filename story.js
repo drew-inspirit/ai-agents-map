@@ -240,7 +240,7 @@
 
   /* quick check */
   var QUIZ = [
-    {q:'Which one is an agent?', o:['You ask an AI to explain a word, and it does.','It checks your calendar, sees the test moved, and changes your study plan.','You ask for 10 flashcards and get 10 flashcards.'], r:1, why:'It looked things up and decided its next step by itself.'},
+    {q:'What separates a chatbot from an agent?', o:['An agent is a smarter AI model.','An agent can use tools and decide its next step, again and again, until the job is done.','An agent talks more like a person.'], r:1, why:'Both can run on the same kind of AI model. The agent uses tools, reads what comes back and decides what to do next.'},
     {q:'What order does the agent loop go in?', o:['Decide, Act, Read','Read, Decide, Act','Act, Read, Stop'], r:1, why:'Read what it knows, decide, act, then read the new info and go around again.'},
     {q:'Why did the Replit agent do more damage than the Air Canada chatbot?', o:['It could change a real database.','Replit\'s AI was older.','Chatbots never make mistakes.'], r:0, why:'A chatbot\'s mistake is a wrong answer. An agent\'s mistake can change things in the real world.'}
   ];
@@ -249,7 +249,10 @@
     var w = txt('div','qz'); w.appendChild(txt('p','q', (n+1) + '. ' + Q.q));
     var why = txt('p','why hide', Q.why);
     var bs = Q.o.map(function(o,i){ var b = txt('button','opt',o); b.type='button'; b.onclick = function(){
-      bs.forEach(function(x,j){ x.disabled = true; x.classList.add(j===Q.r ? 'right' : 'miss'); }); why.classList.remove('hide'); }; w.appendChild(b); return b; });
+      bs.forEach(function(x,j){ x.disabled = true; x.classList.add(j===Q.r ? 'right' : 'miss'); });
+      if(i!==Q.r) b.classList.add('wrongpick');
+      why.textContent = ''; why.appendChild(txt('b','', i===Q.r ? 'Right! ' : 'Not quite. ')); why.appendChild(document.createTextNode(Q.why));
+      why.classList.toggle('ok', i===Q.r); why.classList.remove('hide'); }; w.appendChild(b); return b; });
     w.appendChild(why); qz.appendChild(w);
   });
 

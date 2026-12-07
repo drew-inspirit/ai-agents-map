@@ -234,3 +234,8 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .tline li.widefig figure{grid-column:2;padding-left:.4rem;margin-top:.8rem;max-width:44rem}
 .tline li.widefig figure img.fit{background:#fff}
 @media (max-width:760px){.tline li.widefig figure{grid-column:1;padding-left:0}}
+.qz .opt.right::before{content:"\2713  ";font-weight:700}
+.qz .opt.wrongpick{opacity:1!important;text-decoration:line-through;text-decoration-thickness:2px;border-style:dashed}
+.qz .opt.wrongpick::before{content:"\2715  ";font-weight:700}
+.qz .why{border-left:4px solid #9C9EC8}
+.qz .why.ok{border-left-color:var(--sun)}
