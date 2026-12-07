@@ -195,10 +195,10 @@
     ['Capstone Kickoff','Choice','How to pick a real problem and plan an agent for it.','The first version of your own agent, making one real choice.'],
     ['Capstone, version one','Output','How to put your agent\'s answer where people will see it.','A page that shows what your agent found. You reach Level 2.'],
     ['Agent Safety and Defense','Human check','The three risky things, and five ways to defend against them.','Safety rules, attack tests and a human check. You reach Level 3, so it can run on its own.'],
-    ['Red Team and Demo Prep','The whole agent','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
+    ['Red Team and Demo Prep','Human check','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
     ['Demo Day','The whole agent','What everyone else built.','Your own demo that you\'ll present, then questions from the room.']
   ];
-  var PARTS = [['Model','Instructions'],['Tools'],['Trigger','Memory'],['Choice'],['Output'],['Human check'],[],[]];
+  var PARTS = [['Model','Instructions'],['Tools'],['Trigger','Memory'],['Choice'],['Output'],['Human check'],['Human check'],['Trigger','Model','Instructions','Tools','Memory','Choice','Output','Human check']];
   var PTS = [[320,632],[462,583],[574,624],[832,575],[719,497],[619,424],[517,281],[646,126]];
   var svg = $('mtnsvg'), NS = 'http://www.w3.org/2000/svg';
   function el(n, a){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); return e; }
@@ -232,7 +232,7 @@
     var b = txt('div'); b.appendChild(txt('h3','', 'Day ' + (i+1) + ': ' + D[0])); b.appendChild(txt('p','part', 'Part you add: ' + D[1]));
     var c = txt('div'); c.appendChild(txt('b','', 'You\'ll learn')); c.appendChild(txt('p','', D[2]));
     var e = txt('div'); e.appendChild(txt('b','', 'You\'ll build')); e.appendChild(txt('p','', D[3]));
-    var ink = [], lit = PARTS[i]; for(var k=0;k<i;k++) ink = ink.concat(PARTS[k]); if(i>=6){ ink = CORE.concat(AROUND); lit = []; }
+    var ink = [], lit = PARTS[i]; for(var k=0;k<i;k++) ink = ink.concat(PARTS[k]); if(i===6){ ink = CORE.concat(AROUND).filter(function(p){ return p!=='Human check'; }); }
     var sk = txt('div','sk'); sketch(sk, ink, lit);
     P.appendChild(a.firstChild); P.appendChild(b); var col = txt('div','dcol'); col.appendChild(c); col.appendChild(e); col.style.display='grid'; col.style.gap='.8rem'; P.appendChild(col); P.appendChild(sk);
   }
