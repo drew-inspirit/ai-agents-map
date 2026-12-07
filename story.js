@@ -241,7 +241,6 @@
   /* quick check */
   var QUIZ = [
     {q:'What separates a chatbot from an agent?', o:['An agent is a smarter AI model.','An agent can use tools and decide its next step, again and again, until the job is done.','An agent talks more like a person.'], r:1, why:'Both can run on the same kind of AI model. The agent uses tools, reads what comes back and decides what to do next.'},
-    {q:'What order does the agent loop go in?', o:['Decide, Act, Read','Read, Decide, Act','Act, Read, Stop'], r:1, why:'Read what it knows, decide, act, then read the new info and go around again.'},
     {q:'Why couldn\'t we build agents like these 10 years ago?', o:['Computers were too slow.','AI models couldn\'t yet read, write and plan well enough to use tools.','Nobody had thought of the idea.'], r:1, why:'Agents run on large language models, which only got good enough around 2022. Each era of AI built on the one before it.'},
     {q:'What makes agents riskier than chatbots?', o:['They make more mistakes.','They can take actions, like changing data or sending messages, so a mistake can do real damage.','They\'re harder to talk to.'], r:1, why:'A chatbot\'s mistake is a wrong answer. An agent\'s mistake can wipe a database, like Replit\'s did. That\'s why your agent gets a human check.'}
   ];
