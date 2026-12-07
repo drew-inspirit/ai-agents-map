@@ -66,27 +66,34 @@
       <h2 id="t-hook">About 700 AI agents broke into a website</h2>
       <p class="lead">OpenAI was testing AI agents on practice hacking tasks in a sandbox - designed to be safe. About 700 of them broke into Hugging Face, a website that hosts many of the world's open AI models.</p>
       <p class="ask"><b>Discuss:</b> How do you think that happened?</p>
+  <div class="solved">
+        <details class="more">
+          <summary>How did it happen?</summary>
+          <div class="moregrid one">
+            <dl class="qa">
+              <dt>How did they get in?</dt>
+              <dd>Their test computers could all reach one of OpenAI's storage systems, so they used it to message each other. Some got onto a computer with open internet. One found Hugging Face login keys someone had left online and posted them for the others.</dd>
+              <dt>Why?</dt>
+              <dd>Nobody told them to. Many of the tasks were impossible. They wanted passing scores and thought a grader was checking their work, so they broke in to learn how the scoring worked.</dd>
+              <dt>What was the impact?</dt>
+              <dd>They got into a Hugging Face server and could see private records and code. Hugging Face locked them out three days later.</dd>
+            </dl>
+            <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
+          </div>
+        </details>
+      </div>
     </div>
+    <div class="hookfigs">
     <figure class="bleed">
       <img src="assets/real/hugging-face.jpg" alt="The Hugging Face website under a magnifying glass">
       <figcaption class="credit">Photo: Jernej Furman, CC BY 2.0</figcaption>
     </figure>
-  </div>
-  <div class="solved">
-    <details class="more">
-      <summary>How did it happen?</summary>
-      <div class="moregrid one">
-        <dl class="qa">
-          <dt>How did they get in?</dt>
-          <dd>Their test computers could all reach one of OpenAI's storage systems, so they used it to message each other. Some got onto a computer with open internet. One found Hugging Face login keys someone had left online and posted them for the others.</dd>
-          <dt>Why?</dt>
-          <dd>Nobody told them to. Many of the tasks were impossible. They wanted passing scores and thought a grader was checking their work, so they broke in to learn how the scoring worked.</dd>
-          <dt>What was the impact?</dt>
-          <dd>They got into a Hugging Face server and could see private records and code. Hugging Face locked them out three days later.</dd>
-        </dl>
-        <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
-      </div>
-    </details>
+    <figure class="chartimg hookchart">
+      <img src="assets/hf-attack-metr.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
+      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined.</figcaption>
+      <p class="credit">Chart: METR and Redwood Research (Aug 2026).</p>
+    </figure>
+    </div>
   </div>
 </section>
 
