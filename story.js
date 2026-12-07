@@ -241,7 +241,7 @@
   /* quick check */
   var QUIZ = [
     {q:'What separates a chatbot from an agent?', o:['An agent is a smarter AI model.','An agent can use tools and decide its next step, again and again, until the job is done.','An agent talks more like a person.'], r:1, why:'Both can run on the same kind of AI model. The agent uses tools, reads what comes back and decides what to do next.'},
-    {q:'Why couldn\'t we build agents like these 10 years ago?', o:['Computers weren\'t fast enough to run them.','AI models weren\'t good enough at language to plan steps.','There wasn\'t enough data on the internet yet.'], r:1, why:'Faster computers and more data helped. The big change was large language models, which got good enough around 2022. Each era of AI built on the one before it.'},
+    {q:'Why are agents possible now?', o:['Computers finally got fast enough to run them.','AI models got good enough at language to plan steps.','There\'s finally enough data on the internet.'], r:1, why:'Faster computers and more data helped. The big change was large language models, which got good enough around 2022. Each era of AI built on the one before it.'},
     {q:'What makes agents riskier than chatbots?', o:['They run on newer, less tested AI models.','They take actions on their own, so mistakes can do real damage.','They make things up more often.'], r:1, why:'Agents can run on the same models as chatbots and make the same mistakes. The difference is what happens next. A chatbot\'s mistake is a wrong answer. An agent\'s can wipe a database, like Replit\'s did. That\'s why your agent gets a human check.'}
   ];
   var qz = $('quiz');
