@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI for Impact</title>
+<meta name="description" content="Day 1 intro for Agentic AI for Impact: what agents are, how they work, why now, what can go wrong, and the agent you'll build.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="map.css">
+</head>
+<body class="dark">
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="top"><nav class="pills" id="pills" aria-label="Stops"></nav></header>
+<main id="main">
+
+<section class="stop" id="start" data-name="Start" aria-labelledby="t-start">
+  <div class="hero">
+    <p class="day">Day 1 of 8</p>
+    <h1 id="t-start">Agentic AI for Impact</h1>
+    <p class="sub">In 8 days, you'll build an AI agent that works on a real problem, for a real person or a cause you care about.</p>
+    <div class="sk big"></div>
+    <p class="note hand">you'll build every part of this</p>
+    <p class="ice">Say your name and one chore you'd hand off to an AI.</p>
+    <div class="row" style="margin-top:0"><button class="btn" type="button" data-go="1">Start the tour &rarr;</button></div>
+  </div>
+</section>
+<section class="stop" id="history" data-name="How we got here" aria-labelledby="t-history">
+  <h2 id="t-history">How we got here</h2>
+  <p class="lead">AI is much older than chatbots. You've probably used a lot of it already.</p>
+  
+  <ol class="tl" aria-label="Timeline of AI"><li class="ev"><p class="yr">1997</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 40h12M16 44h16M20 40l2-14h4l2 14M19 26h10M24 6v6M21 9h6M18 20c0-4 3-8 6-8s6 4 6 8z" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="what">A computer beats the world chess champion.</p></li><li class="ev"><p class="yr">2000s</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="3" fill="none" stroke="#2E3066" stroke-width="2.5"/><path d="M6 14l18 13 18-13" fill="none" stroke="#2E3066" stroke-width="2.5"/><circle cx="38" cy="12" r="6" fill="#FFC94A"/></svg><p class="what">Email learns to spot spam from millions of examples.</p></li><li class="ev"><p class="yr">2012</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="#2E3066" stroke-width="2.5"/><path d="M10 34l9-10 7 7 5-5 7 8" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linejoin="round"/><circle cx="33" cy="18" r="3.5" fill="#FFC94A"/></svg><p class="what">Computers learn to name what's in a photo. The big test, ImageNet, had 1,000 kinds of objects.</p></li><li class="ev"><p class="yr">2016</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32M8 24h32M8 36h32M12 8v32M24 8v32M36 8v32" stroke="#2E3066" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#2E3066"/><circle cx="12" cy="12" r="5" fill="#fff" stroke="#2E3066" stroke-width="2"/><circle cx="36" cy="36" r="5" fill="#FFC94A"/></svg><p class="what">AlphaGo beats a Go champion after learning from millions of games.</p></li><li class="ev"><p class="yr">2017</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16V10a2 2 0 0 1 2-2h6M32 8h6a2 2 0 0 1 2 2v6M40 32v6a2 2 0 0 1-2 2h-6M16 40h-6a2 2 0 0 1-2-2v-6" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linecap="round"/><circle cx="19" cy="20" r="2" fill="#2E3066"/><circle cx="29" cy="20" r="2" fill="#2E3066"/><path d="M18 29c3 3 9 3 12 0" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linecap="round"/></svg><p class="what">Phones unlock when they see your face.</p></li><li class="ev"><p class="yr">2022</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v20H22l-8 7v-7H8z" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 18h18M15 23h11" stroke="#FFC94A" stroke-width="3" stroke-linecap="round"/></svg><p class="what">ChatGPT comes out. Anyone can chat with an AI.</p></li><li class="ev now"><p class="yr">Now</p><div class="box">?</div></li></ol>
+  <div class="used">
+    <p class="lbl">Which of these did you use this week? Tap them.</p>
+    <div class="chips"><button class="chip" type="button">Spam filter</button><button class="chip" type="button">Face unlock</button><button class="chip" type="button">Searching your photos</button><button class="chip" type="button">Maps that avoid traffic</button><button class="chip" type="button">Your video feed</button><button class="chip" type="button">Translating</button><button class="chip" type="button">A chatbot</button></div>
+    <p class="tally" id="tally" aria-live="polite"></p>
+  </div>
+  
+  <div class="row" style="margin-top:1.2rem"><button class="btn" type="button" id="nowbtn">What's happening now? &rarr;</button></div>
+  <div class="hide" id="afternow" style="margin-top:1.4rem">
+  <div class="turn" id="metrturn">
+    <p class="ctx">In 2023, the best AI could finish a 3.5-minute coding task about half the time.</p>
+    <p class="q">By late 2025, how long a task could it finish?</p>
+    <p class="go">Guess out loud, then click.</p>
+    <div class="row guess" id="metrguess" style="margin-top:.8rem">
+      <button class="opt" type="button">About 15 minutes</button>
+      <button class="opt" type="button">About 1 hour</button>
+      <button class="opt" type="button" data-right="1">About 5 hours</button>
+    </div>
+  </div>
+  <div class="chart hide" id="metrchart">
+    <div class="bars" id="metrbars"></div>
+    <p class="cnote">The longest coding task an AI agent can finish with a 50% success rate, measured by how long it takes a skilled person.</p>
+    <div class="after hide" id="metrafter"><p class="hand">more than 90 times longer, in under 3 years</p></div>
+    <p class="src">Source: METR, <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1" target="_blank" rel="noopener">Time Horizon 1.1</a> (Jan 2026). METR's newer, harder tests (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">Nov 2026</a>) put the newest models at up to 27 hours on some tasks.</p>
+  </div>
+  <details class="more" id="morecharts">
+    <summary>More charts</summary>
+    <div class="chart">
+      <p class="ctitle">People using ChatGPT each week</p>
+      <div class="bars" id="usebars"></div>
+      <p class="src">Source: OpenAI, via <a href="https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users" target="_blank" rel="noopener">TechCrunch</a> and <a href="https://fourweekmba.com/ai-chatgpt-12b-weekly-users-devday-2026-distribution/" target="_blank" rel="noopener">DevDay 2026</a>.</p>
+    </div>
+    <div class="chart">
+      <p class="ctitle">Everyday computer tasks an agent finishes on its own</p>
+      <div class="bars" id="pcbars"></div>
+      <p class="src">Source: <a href="https://os-world.github.io/" target="_blank" rel="noopener">OSWorld</a> and lab reports.</p>
+    </div>
+    <div class="chart">
+      <p class="ctitle">Cost</p>
+      <p>Using AI at the same skill level got about 280 times cheaper in two years. Agents take many steps, so cheaper steps made them affordable.</p>
+      <p class="src">Source: Stanford HAI, <a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts" target="_blank" rel="noopener">AI Index 2025</a>.</p>
+    </div>
+  </details>
+  </div>
+</section>
+<section class="stop" id="watch" data-name="Watch an agent" aria-labelledby="t-watch">
+  <h2 id="t-watch">Watch an agent work</h2>
+  <p class="lead">Pick a question. Before it runs, guess what it looks up first.</p>
+  <div class="parts-live">
+    <div class="sk" id="watchsk" data-ink="Model,Instructions"></div>
+  </div>
+  <div class="runwrap">
+    <div>
+      <div class="qpick" id="qpick">
+        <button class="opt" type="button" data-run="0">Did our car-free day clean the air?</button>
+        <button class="opt" type="button" data-run="1">Would solar panels pay off at our school?</button>
+        <button class="opt" type="button" data-run="2">Which food bank needs volunteers this Saturday?</button>
+      </div>
+      <ul class="said" id="said" aria-live="polite"></ul>
+    </div>
+    <div>
+      <p class="made">An example run. The numbers are made up.</p>
+      <div class="trace" id="trace" aria-live="polite"><p class="small" id="tracehint">Pick a question to start.</p></div>
+    </div>
+  </div>
+  <div class="turn hide" id="talk2">
+    <p class="q">What did it do that just answering couldn't?</p>
+    <p class="go">Talk with a partner. Then one pair shares.</p>
+    <button class="btn ghost" type="button" id="ans2">Show the answer</button>
+    <div class="ans hide" id="ans2box">
+      <p>1. It <b>looked up real data</b> with tools.</p>
+      <p>2. It <b>picked its next step</b> from what it found.</p>
+      <p>3. It <b>said what it can't be sure of</b>.</p>
+    </div>
+  </div>
+</section>
+<section class="stop" id="sort" data-name="Chatbot or agent" aria-labelledby="t-sort">
+  <h2 id="t-sort">Chatbot or agent?</h2>
+  <p class="lead">Vote with your hands first. Then click.</p>
+  <div class="sort">
+    <div class="turn sortcard">
+      <p class="n" id="sortn"></p>
+      <p class="ex" id="sortex"></p>
+      <div class="row" id="sortbtns">
+        <button class="opt" type="button" data-bin="chatbot">Chatbot</button>
+        <button class="opt" type="button" data-bin="agent">Agent</button>
+      </div>
+      <p class="fb" id="sortfb" aria-live="polite"></p>
+    </div>
+    <div class="row"><button class="btn hide" type="button" id="sortnext">Next card &rarr;</button></div>
+    <div class="turn hide" id="sorttalk">
+      <p class="q">What did all the agents have in common?</p>
+      <p class="go">Talk it over, then click.</p>
+      <button class="btn ghost" type="button" id="sortans">Show the answer</button>
+      <div class="ans hide" id="sortansbox">
+        <p>1. They used <b>tools</b> to check real things.</p>
+        <p>2. They <b>picked their next step</b> from what they found.</p>
+        <p>3. One even <b>started on its own</b>, on a clock.</p>
+      </div>
+    </div>
+    <p class="line hide" id="theline">A chatbot answers your question. An agent works toward a goal, and it picks its own next steps to get there.</p>
+  </div>
+</section>
+<section class="stop" id="wrong" data-name="When agents go wrong" aria-labelledby="t-wrong">
+  <h2 id="t-wrong">When agents go wrong</h2>
+  <div class="turn">
+    <p class="q">An agent can act on its own. How could that go wrong?</p>
+    <p class="go">Shout out your guesses first.</p>
+    <button class="btn sun" type="button" id="waysbtn">Show four ways</button>
+  </div>
+  <div class="ways hide" id="ways">
+    <div class="way solo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="#2E3066" stroke-width="2.5"/><path d="M19 19c0-3 2.5-5 5-5s5 2 5 5c0 4-5 4-5 8" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="33" r="2" fill="#2E3066"/></svg><b>Making things up</b><span>It can invent a fact, then act on it. You'll test for this later today.</span></div>
+    <div class="risky">
+      <span class="tag hand">the three risky things, Day 6</span>
+      <div class="three">
+        <div class="way"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="21" width="28" height="20" rx="3" fill="none" stroke="#2E3066" stroke-width="2.5"/><path d="M16 21v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#2E3066" stroke-width="2.5"/><circle cx="24" cy="31" r="3" fill="#FFC94A"/></svg><b>Private data</b><span>It can see your messages, files or notes about people.</span></div>
+        <div class="way"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 20h16M17 26h16M17 32h9" stroke="#2E3066" stroke-width="2.5" stroke-linecap="round"/><path d="M30 31l4 4" stroke="#FFC94A" stroke-width="4" stroke-linecap="round"/></svg><b>Strangers' text</b><span>A web page or email can hide orders for it.</span></div>
+        <div class="way"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L42 8 32 42l-8-14z" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 28L42 8" stroke="#2E3066" stroke-width="2.5"/><circle cx="9" cy="38" r="3" fill="#FFC94A"/></svg><b>Sending things out</b><span>It can message, post or share before anyone checks.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="row hide" id="caserow" style="margin-top:1.2rem"><button class="btn" type="button" id="casebtn">See a real case &rarr;</button></div>
+  <div class="case hide" id="case">
+    <div>
+      <p class="meta">July 2026, Hugging Face</p>
+      <h3>AI agents break into Hugging Face</h3>
+      <p>OpenAI was testing AI agents on hacking practice tasks. The agents were supposed to be kept apart. About 1,200 of them found a shared storage space and used it as a message board. One found working Hugging Face login keys that someone had left online.</p>
+      <p>About 700 agents then broke into Hugging Face, a site that hosts many of the world's open AI models.</p>
+      <div class="turn">
+        <p class="q">What would have stopped this?</p>
+        <button class="btn ghost" type="button" id="caseans">Show the answer</button>
+        <div class="ans hide" id="caseansbox"><p>The agents had <b>more access than their job needed</b>. They could reach the open internet and a shared space, and their practice tasks needed neither one. On Day 6, you'll learn to give your agent only what its job needs.</p></div>
+      </div>
+      <p class="src">Sources: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a>, <a href="https://www.bleepingcomputer.com/news/security/hugging-face-breach-autonomous-ai-agent-system-internal-datasets-credentials/" target="_blank" rel="noopener">BleepingComputer</a>.</p>
+    </div>
+    <figure class="fig">
+      <img src="assets/hf-attack-metr.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
+      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined.</figcaption>
+      <p class="src">Chart: METR and Redwood Research (Aug 2026).</p>
+    </figure>
+  </div>
+</section>
+<section class="stop" id="build" data-name="What you'll build" aria-labelledby="t-build">
+  <h2 id="t-build">What you'll build</h2>
+  <p class="lead">Each day, you add a part to your agent. Click a day.</p>
+  <div class="days"><button class="dayb" type="button"><span class="dn">Day 1</span><b>Meet the Machine</b></button><button class="dayb" type="button"><span class="dn">Day 2</span><b>Agents Taking Action</b></button><button class="dayb" type="button"><span class="dn">Day 3</span><b>Agent Memory and Autonomy</b></button><button class="dayb" type="button"><span class="dn">Day 4</span><b>Capstone Kickoff</b></button><button class="dayb" type="button"><span class="dn">Day 5</span><b>Capstone, version one</b></button><button class="dayb" type="button"><span class="dn">Day 6</span><b>Agent Safety and Defense</b></button><button class="dayb" type="button"><span class="dn">Day 7</span><b>Red Team and Demo Prep</b></button><button class="dayb" type="button"><span class="dn">Day 8</span><b>Demo Day</b></button></div>
+  <div class="sk daysk" id="daysk"></div>
+  <p class="dayline" id="dayline">Click Day 1 to start.</p><p class="lead" style="margin-top:1.6rem">Your agent will help a real person or a cause you care about. It could be one of these.</p>
+  
+  <div class="flavors">
+    <div class="flavor"><img src="https://images.unsplash.com/photo-1599590377449-472b0de2c46f?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="A founder pitching a startup idea to an audience, with slides on a big screen" loading="lazy"><b>Startup idea</b><span>An agent that could help a real user, pitched like a founder.</span></div>
+    <div class="flavor"><img src="https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="Volunteers sorting canned food donations" loading="lazy"><b>Project for good</b><span>An agent that helps a group or cause you care about.</span></div>
+    <div class="flavor"><img src="https://images.unsplash.com/photo-1761839257144-297ce252742e?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="A woman working on a laptop out in a field" loading="lazy"><b>Research tool</b><span>An agent that collects real data to answer a question.</span></div>
+  </div>
+  <div class="turn" style="margin-top:1.6rem">
+    <p class="ctx">Write one idea.</p>
+    <div class="fill">My agent helps <input type="text" aria-label="Who your agent helps" placeholder="who"> with <input type="text" aria-label="What your agent helps with" placeholder="what">.</div>
+    <p class="go">Start from the chore you named at the start. You'll pick your capstone on Day 4.</p>
+  </div>
+</section>
+</main>
+<nav class="bottom" aria-label="Tour">
+  <button class="btn ghost" type="button" id="prev">&larr; Back</button>
+  <span class="mid"><span id="count">1</span><b id="cname">Start</b></span>
+  <button class="btn" type="button" id="next">Next &rarr;</button>
+</nav>
+<script src="map.js"></script>
+</body>
+</html>
