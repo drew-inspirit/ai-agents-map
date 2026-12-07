@@ -73,7 +73,7 @@
   var GAME = [
     {q:'What do you do first?', opts:[
       {t:'Check the calendar', ok:1},
-      {t:'Answer now: "Study an hour every night"', why:'You don\'t know when the test is yet. A plain chatbot would answer here.'},
+      {t:'Answer now: "Study an hour every night"', why:'You don\'t know when the test is yet.'},
       {t:'Check the weather', why:'The weather won\'t tell you anything about a math test.'}],
      tool:'calendar', out:'Math test: Thursday\nFootball: Monday and Wednesday, 4 to 6 pm', read:'The test is Thursday. That leaves three evenings.'},
     {q:'What next?', opts:[
