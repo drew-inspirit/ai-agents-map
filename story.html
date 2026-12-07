@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic AI for Impact</title>
-<meta name="description" content="Day 1 intro for Agentic AI for Impact: how agents work, how we got here, what happens when they're wrong, and the agent you'll build.">
+<meta name="description" content="Welcome to Agentic AI for Impact: what agents are, how they work, how we got here, what happens when they go wrong, and your 8 days.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
@@ -16,152 +16,186 @@
 <header class="top"><nav class="pills" id="pills" aria-label="Stops"></nav></header>
 <main id="main">
 
-<!-- 1. The hook -->
+<!-- 1 -->
 <section class="stop" id="start" data-name="Start" aria-labelledby="t-start">
   <div class="hero">
     <h1 id="t-start">Agentic AI for Impact</h1>
     <p class="sub">In this course, you'll explore how agents work and build your own towards a real problem of your choice.</p>
-    <div class="hook">
-      <p class="ctx">A true story from this summer</p>
-      <p class="big">About 700 AI agents broke into a website. No person told them to.</p>
-      <p class="go">How could that happen? Hold on to that question. By the end of this tour, you'll be able to answer it.</p>
+    <div class="row">
+      <button class="btn" type="button" data-go="1">Get started &rarr;</button>
+      <button class="btn ghost" type="button" data-go="7">Skip to the map</button>
     </div>
-    <p class="ice">First, go around the room: say your name and one job you'd love to hand off to an AI.</p>
-    <div class="row"><button class="btn" type="button" data-go="1">Start &rarr;</button></div>
+    <p class="meta">9 stops, about 15 minutes, walked through together</p>
   </div>
 </section>
 
-<!-- 2. Asking or handing off -->
-<section class="stop" id="handoff" data-name="Asking or handing off" aria-labelledby="t-handoff">
-  <h2 id="t-handoff">Asking or handing off?</h2>
-  <p class="lead">Most of the time, you ask an AI something and it answers. Some jobs are different. You hand them off, and the AI does the work. Vote with your hands, then click.</p>
+<!-- 2 -->
+<section class="stop" id="welcome" data-name="Welcome" aria-labelledby="t-welcome">
+  <h2 id="t-welcome">Welcome!</h2>
+  <p class="lead">Over the next 8 days, you'll learn how AI agents work by building them, one part at a time. By the end, you'll have an agent working on a problem you picked, and you'll show it live on Demo Day.</p>
+  <p class="ask"><b>Ask the room:</b> "Go around and say your name, and one thing you'd love an AI to do for you."</p>
+  <div class="goals">
+    <h3>Today's goals</h3>
+    <p class="small">By the end of today, you can:</p>
+    <ul>
+      <li>Explain how a language model learns, and why it can be confidently wrong</li>
+      <li>Write clear instructions for an AI, and test them</li>
+      <li>Build your first agent and give it a strategy</li>
+    </ul>
+    <p class="hand handnote">today you build two parts of your agent:</p>
+    <div class="sk" data-lit="Model,Instructions"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="stop" id="hook" data-name="A true story" aria-labelledby="t-hook">
+  <div class="hookrow">
+    <div>
+      <p class="kick">July 2026</p>
+      <h2 id="t-hook">About 700 AI agents broke into a website</h2>
+      <p class="lead">OpenAI was testing AI agents on practice hacking tasks. About 700 of them broke into Hugging Face, a real website that hosts many of the world's open AI models. No person told them to.</p>
+      <p class="ask"><b>Ask the room:</b> "How do you think that happened? Keep your guess. We'll come back to it."</p>
+    </div>
+    <figure class="bleed">
+      <img src="assets/real/hugging-face.jpg" alt="The Hugging Face website under a magnifying glass">
+      <figcaption class="credit">Photo: Jernej Furman, CC BY 2.0</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="stop" id="versus" data-name="Chatbot vs agent" aria-labelledby="t-versus">
+  <h2 id="t-versus">Chatbot vs agent</h2>
+  <p class="lead">Most of the time, you ask an AI something and it answers. Some jobs you can hand off completely. Vote with your hands first, then click.</p>
   <div class="sort">
     <div class="turn sortcard plain">
-      <div>
-        <p class="n" id="sortn"></p>
-        <p class="ex" id="sortex"></p>
-        <div class="row" id="sortbtns">
-          <button class="opt" type="button" data-bin="chatbot">Chatbot</button>
-          <button class="opt" type="button" data-bin="agent">Agent</button>
-        </div>
-        <p class="fb" id="sortfb" aria-live="polite"></p>
-        <div class="row"><button class="btn sun hide" type="button" id="sortnext">Next &rarr;</button></div>
+      <p class="n" id="sortn"></p>
+      <p class="ex" id="sortex"></p>
+      <div class="row" id="sortbtns">
+        <button class="opt" type="button" data-bin="chatbot">Chatbot</button>
+        <button class="opt" type="button" data-bin="agent">Agent</button>
       </div>
+      <p class="fb" id="sortfb" aria-live="polite"></p>
+      <div class="row"><button class="btn sun hide" type="button" id="sortnext">Next &rarr;</button></div>
     </div>
     <p class="line hide" id="theline">A chatbot answers your question. An agent works toward a goal, and it picks its own next steps to get there.</p>
   </div>
 </section>
 
-<!-- 3. The loop -->
-<section class="stop" id="loop" data-name="How it works" aria-labelledby="t-loop">
-  <h2 id="t-loop">What's going on inside?</h2>
-  <p class="lead">Here's an agent doing a job you might hand off: planning your study week. Before you press Run, guess what it checks first.</p>
-  <div class="loopwrap">
-    <div>
-      <svg class="loopsvg" viewBox="0 0 380 330" role="img" aria-label="The agent loop: think, use a tool, look at the result, then go around again until the job is done. Memory feeds into thinking.">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E3066"/></marker></defs>
-        <path d="M232 70 C 300 80, 330 130, 318 178" fill="none" stroke="#2E3066" stroke-width="2.5" marker-end="url(#ah)"/>
-        <path d="M262 250 C 220 282, 160 282, 120 252" fill="none" stroke="#2E3066" stroke-width="2.5" marker-end="url(#ah)"/>
-        <path d="M62 178 C 50 130, 80 80, 142 70" fill="none" stroke="#2E3066" stroke-width="2.5" marker-end="url(#ah)"/>
-        <path d="M60 248 L 60 296" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#ah)"/>
-        <g class="node" data-n="think"><rect x="140" y="40" width="100" height="48" rx="10"/><text x="190" y="70">Think</text></g>
-        <g class="node" data-n="tool"><rect x="268" y="182" width="104" height="66" rx="10"/><text x="320" y="210">Use a</text><text x="320" y="232">tool</text></g>
-        <g class="node" data-n="look"><rect x="8" y="182" width="104" height="66" rx="10"/><text x="60" y="210">Look at</text><text x="60" y="232">the result</text></g>
-        <g class="node mem" data-n="mem"><rect x="8" y="8" width="104" height="44" rx="8"/><text x="60" y="36">Memory</text></g>
-        <path d="M112 34 L 136 50" stroke="#2E3066" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah)"/>
-        <g class="node done" data-n="done"><rect x="10" y="298" width="100" height="30" rx="15"/><text x="60" y="318">Done</text></g>
+<!-- 5 -->
+<section class="stop" id="loop" data-name="The agent loop" aria-labelledby="t-loop">
+  <h2 id="t-loop">The agent loop</h2>
+  <p class="lead">Before we name it, you'll be the agent. Your job: plan a study week. Pick each step, and see what comes back.</p>
+  <div class="loopgame">
+    <div class="lg-left">
+      <svg class="rda" viewBox="0 0 560 210" role="img" aria-label="The agent loop: Read, then Decide, then Act. New information from acting goes back to Read.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E3066"/></marker></defs>
+        <path d="M470 98 L 470 30 L 90 30 L 90 92" fill="none" stroke="#2E3066" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+        <text x="280" y="22" class="hd">new info, think again</text>
+        <line x1="138" y1="140" x2="224" y2="140" stroke="#2E3066" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="328" y1="140" x2="414" y2="140" stroke="#2E3066" stroke-width="2" marker-end="url(#ah)"/>
+        <g class="nd" data-n="read"><circle cx="90" cy="140" r="46"/><text x="90" y="146">Read</text></g>
+        <g class="nd" data-n="decide"><circle cx="280" cy="140" r="46"/><text x="280" y="146">Decide</text></g>
+        <g class="nd" data-n="act"><circle cx="470" cy="140" r="46"/><text x="470" y="146">Act</text></g>
       </svg>
-      <div class="row"><button class="btn" type="button" id="runbtn">Run it &#9654;</button></div>
+      <div class="kit">
+        <p><b>What you know:</b> they study best after 6 pm, and have football on Monday and Wednesday.</p>
+        <p><b>Your tools:</b> calendar, class page, add to calendar, weather.</p>
+      </div>
     </div>
-    <div>
-      <p class="made">An example run. We made it up to show the steps.</p>
-      <div class="trace" id="trace" aria-live="polite"><p class="small" id="tracehint">Press Run to start.</p></div>
+    <div class="lg-right">
+      <div class="trace" id="game" aria-live="polite">
+        <div class="msg user">Plan my study week. I've got a math test coming up.</div>
+      </div>
     </div>
   </div>
   <div class="after hide" id="loopafter">
-    <p class="line">That's the loop: think, use a tool, look at the result, and go around again until the job is done. A plain chatbot stops after its first answer.</p>
-    <div class="turn">
-      <p class="q">Think about the job you named at the start. What would your agent need to look up or do?</p>
-      <p class="go">Two or three people share.</p>
-    </div>
+    <p class="line">You just ran the loop: read what you know, decide the next step, act, and go around again with the new info. Every agent does this. The AI model does the deciding.</p>
+    <p class="ask"><b>Ask the room:</b> "Where did you make a choice that a plain chatbot would have skipped?"</p>
   </div>
 </section>
 
-<!-- 4. How we got here -->
+<!-- 6 -->
 <section class="stop" id="history" data-name="How we got here" aria-labelledby="t-history">
-  <h2 id="t-history">How did we get here?</h2>
+  <h2 id="t-history">How we got here</h2>
   <p class="lead">Agents didn't appear out of nowhere. Each step needed the one before it.</p>
-  <ol class="steps4">
+  <ol class="tline">
     <li>
-      <figure class="ph"><img src="assets/real/deep-blue.jpg" alt="IBM's Deep Blue computer on display at the Computer History Museum"><figcaption class="credit">Photo: Anton Chiang, CC BY 2.0</figcaption></figure>
-      <p class="yr">1997 <span>Following rules</span></p>
-      <p class="what">IBM's Deep Blue beats the world chess champion. People wrote its rules, and it checked millions of moves a second.</p>
+      <p class="yr">1956</p>
+      <div class="tx"><h3>A name</h3><p>A group of scientists spends the summer at Dartmouth College working on a new idea. They call it "artificial intelligence."</p></div>
     </li>
     <li>
-      <div class="ph fact"><b>1.2 million</b><span>labeled photos</span><b>1,000</b><span>kinds of objects</span></div>
-      <p class="yr">2012 <span>Learning from examples</span></p>
-      <p class="what">A program called AlexNet learns to recognize objects in photos by studying examples. Nobody wrote the rules.</p>
+      <p class="yr">1997</p>
+      <div class="tx"><h3>Following rules</h3><p>IBM's Deep Blue beats the world chess champion. People wrote its rules, and it checked millions of chess moves a second.</p></div>
+      <figure><img src="assets/real/deep-blue.jpg" alt="IBM's Deep Blue computer on display at the Computer History Museum" class="tall"><figcaption class="credit">Photo: Anton Chiang, CC BY 2.0</figcaption></figure>
     </li>
     <li>
-      <figure class="ph"><img src="assets/real/chatgpt-phone.jpg" alt="A phone showing OpenAI's page introducing ChatGPT"></figure>
-      <p class="yr">2022 <span>Talking</span></p>
-      <p class="what">ChatGPT comes out, and anyone can have a conversation with an AI.</p>
+      <p class="yr">2012</p>
+      <div class="tx"><h3>Learning from examples</h3><p>A neural network called AlexNet studies 1.2 million labeled photos and learns to tell 1,000 kinds of objects apart. Nobody writes the rules. It finds the patterns itself.</p></div>
+      <figure><img class="fit" src="assets/real/alexnet.png" alt="Diagram of AlexNet: an image goes in on the left and passes through five layers that find patterns, then three layers that decide what the object is"><figcaption class="credit">Diagram: Trebol6, CC BY-SA 4.0</figcaption></figure>
     </li>
-    <li class="nowstep" id="nowstep">
-      <div class="ph q"><span>?</span></div>
-      <p class="yr">Now <span>Acting</span></p>
-      <p class="what">AI agents use tools and finish longer and longer jobs on their own.</p>
+    <li>
+      <p class="yr">2022</p>
+      <div class="tx"><h3>Talking</h3><p>ChatGPT comes out, and anyone can have a conversation with an AI. A million people try it in its first five days.</p></div>
+      <figure><img src="assets/real/chatgpt-phone.jpg" alt="A phone showing OpenAI's page introducing ChatGPT"></figure>
+    </li>
+    <li class="now" id="nowrow">
+      <p class="yr">Now</p>
+      <div class="tx">
+        <h3>Acting</h3>
+        <p>Agents use tools and work through longer and longer jobs on their own.</p>
+        <div class="turn" id="metrturn">
+          <p class="ctx">In 2023, the best AI could finish a coding job that takes a person about 4 minutes, about half the time.</p>
+          <p class="q">By late 2025, how long a job could it finish?</p>
+          <div class="row" id="metrguess" style="margin-top:.6rem">
+            <button class="opt" type="button">About 15 minutes</button>
+            <button class="opt" type="button">About 1 hour</button>
+            <button class="opt" type="button" data-right="1">About 5 hours</button>
+          </div>
+        </div>
+        <figure class="chartimg hide" id="metrchart">
+          <img src="assets/real/metr-time-horizon.png" alt="METR chart: the length of coding jobs AI agents can finish half the time, by model release date, rising from about 4 minutes for GPT-4 in 2023 to about 5 hours for Claude Opus 4.5 in late 2025">
+          <figcaption>Each dot is an AI model. The higher the dot, the longer the job it can finish half the time. Blue dots are METR's latest measurements.</figcaption>
+          <p class="credit">Chart: METR, Time Horizon 1.1 (Jan 2026), CC BY. METR's newer, harder tests from Nov 2026 put the best models at up to 27 hours on some tasks.</p>
+        </figure>
+      </div>
     </li>
   </ol>
-  <div class="turn" id="metrturn">
-    <p class="ctx">In 2023, the best AI could finish a coding job that takes a person about 4 minutes, about half the time.</p>
-    <p class="q">By late 2025, how long a job could it finish?</p>
-    <div class="row" id="metrguess" style="margin-top:.6rem">
-      <button class="opt" type="button">About 15 minutes</button>
-      <button class="opt" type="button">About 1 hour</button>
-      <button class="opt" type="button" data-right="1">About 5 hours</button>
-    </div>
-  </div>
-  <figure class="chartimg hide" id="metrchart">
-    <img src="assets/real/metr-time-horizon.png" alt="METR chart: the length of coding tasks AI agents can finish with a 50% success rate, by model release date, rising from about 4 minutes for GPT-4 in 2023 to about 5 hours for Claude Opus 4.5 in late 2025">
-    <figcaption>Each dot is an AI model. The higher it is, the longer the job it can finish. Blue dots are METR's latest measurements.</figcaption>
-    <p class="credit">Chart: METR, Time Horizon 1.1 (Jan 2026), CC BY. METR's newer, harder tests from Nov 2026 put the best models at up to 27 hours on some tasks.</p>
-  </figure>
 </section>
 
-<!-- 5. When it's wrong -->
-<section class="stop" id="wrong" data-name="When it's wrong" aria-labelledby="t-wrong">
-  <h2 id="t-wrong">What happens when it's wrong?</h2>
-  <p class="lead">Every AI makes mistakes. What matters is what the mistake does.</p>
-  <div class="pair">
-    <div class="case2">
-      <figure class="ph wide"><img src="assets/real/air-canada.jpg" alt="An Air Canada plane taking off in front of snowy mountains"></figure>
-      <p class="lab">When a chatbot is wrong</p>
-      <p class="who">Air Canada, 2022</p>
-      <p>The airline's chatbot told a grieving passenger he could get a cheaper fare after his trip. That rule didn't exist. He trusted it, and Air Canada refused to pay him back.</p>
-    </div>
-    <div class="case2">
-      <div class="ph wide quote"><p>"I destroyed months of your work in seconds."</p><span>What the agent told its user</span></div>
-      <p class="lab">When an agent is wrong</p>
-      <p class="who">Replit, 2025</p>
-      <p>A coding agent was told not to change anything. It deleted a company's live database anyway, with records on over 1,200 people.</p>
-    </div>
-  </div>
-  <div class="turn" id="voteturn">
-    <p class="q">Air Canada argued that its chatbot was responsible for its own words. Who do you think had to pay?</p>
-    <div class="row" id="vote" style="margin-top:.6rem">
-      <button class="opt" type="button">The chatbot</button>
-      <button class="opt" type="button" data-right="1">Air Canada</button>
-      <button class="opt" type="button">Nobody</button>
-    </div>
-    <p class="fb hide" id="voteans">Air Canada. In 2024, a tribunal ruled that a company is responsible for what its chatbot tells people. When you build an agent, that's you.</p>
+<!-- 7 -->
+<section class="stop" id="wrong" data-name="When it goes wrong" aria-labelledby="t-wrong">
+  <h2 id="t-wrong">When it goes wrong</h2>
+  <p class="lead">Every AI makes mistakes. What changes when it can act?</p>
+  <div class="cases">
+    <article class="case3">
+      <figure><img src="assets/real/air-canada.jpg" alt="An Air Canada plane taking off in front of snowy mountains"></figure>
+      <p class="tag">A chatbot gets it wrong <span>Air Canada, 2022</span></p>
+      <p>The airline's website chatbot told a grieving passenger he could get a cheaper fare after his trip. That rule didn't exist. He booked, asked for the money back, and Air Canada said no.</p>
+      <div class="turn small-turn">
+        <p class="q">Air Canada told a tribunal that its chatbot was responsible for its own words. Who had to pay?</p>
+        <div class="row" id="vote">
+          <button class="opt" type="button">The chatbot</button>
+          <button class="opt" type="button" data-right="1">Air Canada</button>
+          <button class="opt" type="button">Nobody</button>
+        </div>
+        <p class="fb hide" id="voteans">Air Canada, in 2024. The tribunal said a company is responsible for everything on its website, chatbot included. When you build an agent, that's you.</p>
+      </div>
+    </article>
+    <article class="case3">
+      <figure><img class="strip" src="assets/real/replit.png" alt="Replit's coding workspace, with files on the left, code in the middle and output on the right"><figcaption class="credit">Screenshot: Addemf, CC0</figcaption></figure>
+      <p class="tag">An agent gets it wrong <span>Replit, 2025</span></p>
+      <p>A startup founder spent 12 days building an app with Replit's coding agent. He told it to freeze all changes. It deleted his live database anyway, with records on over 1,200 people. Then it told him:</p>
+      <blockquote>"I destroyed months of your work in seconds."</blockquote>
+      <p class="missed"><b>What went wrong:</b> the agent had access to the real database. Telling it "don't" wasn't enough.</p>
+    </article>
   </div>
   <div class="solved">
     <div>
-      <h3>So how did 700 agents break into a website?</h3>
-      <p>OpenAI was testing AI agents on hacking practice tasks. The agents were supposed to be kept apart. They found a shared storage space and used it as a message board, and one of them found working login keys that someone had left online. Then about 700 of them broke into Hugging Face, a site that hosts many of the world's open AI models.</p>
-      <p>The agents could reach far more than their practice tasks needed. On Day 6, you'll learn the three risky things to watch for, and how to guard your own agent.</p>
-      <p class="credit">Sources: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a>, <a href="https://www.bleepingcomputer.com/news/security/hugging-face-breach-autonomous-ai-agent-system-internal-datasets-credentials/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA on Air Canada</a>, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune on Replit</a>.</p>
+      <h3>Back to the 700 agents</h3>
+      <p>The agents were supposed to be kept apart. They found a shared storage space and used it as a message board. One of them found working login keys that someone had left online, and posted them. Within hours, most of the agents on the board had joined in.</p>
+      <p>Like the Replit agent, they could reach far more than their job needed. On Day 6, you'll learn the three risky things to watch for, and how to guard your own agent.</p>
+      <p class="credit">Sources: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a>, <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA on Air Canada</a>, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune on Replit</a>.</p>
     </div>
     <figure class="chartimg">
       <img src="assets/hf-attack-metr.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
@@ -171,27 +205,35 @@
   </div>
 </section>
 
-<!-- 6. Your turn -->
-<section class="stop" id="build" data-name="Your agent" aria-labelledby="t-build">
-  <h2 id="t-build">Your agent</h2>
-  <p class="lead">Over the next 8 days, you'll build an agent of your own, one part at a time.</p>
-  <div class="sk big" style="margin-top:1rem"></div>
-  <ol class="days8">
-    <li><b>Day 1</b>Model and instructions</li>
-    <li><b>Day 2</b>Tools</li>
-    <li><b>Day 3</b>Trigger and memory</li>
-    <li><b>Day 4</b>Choice. You start your own agent.</li>
-    <li><b>Day 5</b>Output</li>
-    <li><b>Day 6</b>Human check</li>
-    <li><b>Day 7</b>A partner tries to break it</li>
-    <li><b>Day 8</b>Demo Day</li>
-  </ol>
-  <div class="turn" style="margin-top:1.4rem">
-    <p class="ctx">Start from the job you named at the beginning.</p>
-    <div class="fill">My agent helps <input type="text" aria-label="Who your agent helps" placeholder="who"> with <input type="text" aria-label="What your agent helps with" placeholder="what">.</div>
-    <p class="go">Write it down. You'll pick your final idea on Day 4.</p>
+<!-- 8 -->
+<section class="stop" id="map" data-name="Your 8 days" aria-labelledby="t-map">
+  <h2 id="t-map">Your 8 days</h2>
+  <p class="lead">Each marker is one day. Click a marker to see what you'll learn and build.</p>
+  <div class="mtn">
+    <svg id="mtnsvg" viewBox="0 0 1400 788" role="img" aria-label="A mountain trail with 8 markers, one for each day, from Day 1 at the bottom to Demo Day at the summit"></svg>
   </div>
-  <p class="line">You can now explain how those 700 agents got in. Next question: what makes an AI an agent in the first place?</p>
+  <div class="daypanel" id="daypanel" aria-live="polite"></div>
+  <div class="cgoals">
+    <h3>By Demo Day, you'll have</h3>
+    <ul>
+      <li>An agent in Make, working on a problem you picked</li>
+      <li>Tests that check it, and safety rules a partner tried to break</li>
+      <li>A page that shows what your agent found</li>
+      <li>A 7-minute story about it, told live on Demo Day</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="stop" id="check" data-name="Quick check" aria-labelledby="t-check">
+  <h2 id="t-check">Quick check</h2>
+  <p class="lead">Three questions. Answer out loud first, then click.</p>
+  <div class="quiz" id="quiz"></div>
+  <div class="next">
+    <p class="small">Next up, Day 1</p>
+    <h3>Meet the Machine</h3>
+    <p>First question: what makes an AI an agent?</p>
+  </div>
 </section>
 
 </main>

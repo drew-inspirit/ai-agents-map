@@ -1,70 +1,140 @@
-/* Story version: extra pieces on top of map.css */
-.credit{font-size:9.5px;color:#A9ABC6;margin:.3rem 0 0;line-height:1.35}
+/* Story version: pieces on top of map.css */
+p.credit,.credit{font-size:9.5px;color:#A9ABC6;margin:.3rem 0 0;line-height:1.35}
 .credit a{color:#A9ABC6}
 .hero h1{margin-top:0}
-.hook{border-left:4px solid var(--sun);padding:.2rem 0 .2rem 1.2rem;margin:0 0 1.6rem;max-width:40rem}
-.hook .ctx{color:var(--mist);font-size:.95rem;margin:0 0 .2rem}
-.hook .big{color:#fff;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:700;line-height:1.25;margin:0 0 .6rem}
-.hook .go{color:var(--sun);font-size:1.05rem;margin:0}
-.hero .ice{color:#fff;font-weight:500;margin:0 0 1.2rem}
+.hero .meta{color:var(--mist);font-size:.85rem;margin:1.2rem 0 0}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.08)}
 
-.turn.sortcard.plain{display:block;min-height:15rem}
-.turn.sortcard.plain .btn.sun{margin-top:.6rem}
+/* instructor line */
+.ask{border-left:4px solid var(--sun);background:var(--pale);padding:.7rem 1rem;border-radius:0 10px 10px 0;max-width:46rem;margin:1rem 0}
+.ask b{font-weight:600}
 
-.loopwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:2.2rem;align-items:start;margin-top:1rem}
-.loopsvg{width:100%;max-width:24rem;height:auto;display:block;margin-bottom:.8rem}
-.loopsvg .node rect{fill:#fff;stroke:#2E3066;stroke-width:2.5;transition:fill .25s}
-.loopsvg .node text{font-family:Poppins,sans-serif;font-size:17px;font-weight:600;fill:#2E3066;text-anchor:middle}
-.loopsvg .node.mem rect{stroke-dasharray:6 4}
-.loopsvg .node.done rect{stroke-dasharray:6 4}
-.loopsvg .node.done text{font-size:14px}
-.loopsvg .node.on rect{fill:#FFC94A}
-.trace .step.look{font-size:.86rem;margin:.3rem 0 .2rem;color:var(--soft)}
-.trace .step.look i{font-style:normal;font-weight:600;color:var(--navy)}
+/* welcome */
+.goals{margin-top:1.6rem;max-width:46rem}
+.goals h3{font-size:1.4rem}
+.goals ul{margin:.4rem 0 1rem;padding-left:1.2rem}
+.goals li{margin:.35rem 0;font-size:1.05rem}
+.handnote{font-size:1.35rem;color:var(--navy);margin:1rem 0 .3rem}
 
-.steps4{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
-.steps4 .ph{margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--pale);position:relative}
-.steps4 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.steps4 figure.ph{overflow:visible;aspect-ratio:auto}
-.steps4 figure.ph img{aspect-ratio:4/3;border-radius:12px}
-.steps4 .ph.fact{display:flex;flex-direction:column;justify-content:center;padding:1rem 1.2rem;background:var(--navy);color:#fff}
-.steps4 .ph.fact b{font-size:1.7rem;line-height:1.1;color:var(--sun)}
-.steps4 .ph.fact span{font-size:.85rem;margin-bottom:.5rem}
-.steps4 .ph.q{border:2px dashed var(--pencil);background:#fff;display:flex;align-items:center;justify-content:center}
-.steps4 .ph.q span{font-size:3rem;font-weight:700;color:var(--pencil)}
-.steps4 .nowstep.shown .ph.q{border:3px solid var(--sun);background:var(--sun)}
-.steps4 .nowstep.shown .ph.q span{color:var(--dark);font-size:1.25rem;padding:1rem;text-align:center}
-.steps4 .yr{font-weight:700;font-size:1.15rem;margin:.55rem 0 0}
-.steps4 .yr span{font-weight:500;color:var(--soft);font-size:.9rem;margin-left:.3rem}
-.steps4 .what{font-size:.9rem;margin:.2rem 0 0;line-height:1.45}
+/* hook */
+.hookrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.4rem;align-items:center;min-height:calc(100vh - 12rem)}
+.kick{color:var(--soft);font-weight:600;margin:0 0 .3rem}
+.hookrow h2{font-size:clamp(2rem,3.6vw,3rem)}
+.bleed{margin:0 -1.8rem 0 0}
+.bleed img{width:100%;display:block;border-radius:14px 0 0 14px;aspect-ratio:3/2;object-fit:cover}
 
-.chartimg{margin:1.2rem 0 0;max-width:52rem}
+/* chatbot vs agent */
+.sort{max-width:48rem}
+.turn.sortcard.plain{min-height:14rem}
+
+/* the loop game */
+.loopgame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:start;margin-top:.8rem}
+.rda{width:100%;height:auto;display:block}
+.rda .nd circle{fill:#fff;stroke:#2E3066;stroke-width:2.5;transition:fill .25s}
+.rda .nd text{font-family:Poppins,sans-serif;font-size:21px;font-weight:600;fill:#2E3066;text-anchor:middle}
+.rda .nd.on circle{fill:#FFC94A}
+.rda .hd{font-family:"Covered By Your Grace",cursive;font-size:22px;fill:#2E3066;text-anchor:middle}
+.kit{font-size:.9rem;margin-top:.6rem}
+.kit p{margin:.3rem 0}
+#game{min-height:22rem;max-height:62vh}
+.choice{background:var(--dark);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0;color:#fff}
+.choice p{margin:0 0 .5rem;font-weight:600;color:var(--sun)}
+.choice .opt{background:transparent;border-color:#fff;color:#fff;font-size:.86rem;margin:0 .4rem .4rem 0;min-height:40px;padding:.4rem .8rem}
+.choice .opt.right{background:var(--sun);border-color:var(--sun);color:var(--dark);opacity:1}
+.choice .opt[disabled]:not(.right){opacity:.4}
+.choice .nope{font-weight:400;color:#fff;font-size:.86rem;margin:.3rem 0 0}
+
+/* timeline */
+.tline{list-style:none;padding:0;margin:1.4rem 0 0;position:relative}
+.tline::before{content:"";position:absolute;left:5.4rem;top:.4rem;bottom:.4rem;border-left:3px solid var(--navy)}
+.tline li{display:grid;grid-template-columns:4.6rem minmax(0,1fr) minmax(0,18rem);gap:0 2.2rem;padding:0 0 1.8rem;position:relative}
+.tline li::before{content:"";position:absolute;left:4.85rem;top:.35rem;width:1.15rem;height:1.15rem;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+.tline .yr{font-weight:700;font-size:1.15rem;margin:0;text-align:right}
+.tline .tx{padding-left:.4rem}
+.tline h3{font-size:1.15rem;margin:0 0 .2rem}
+.tline .tx p{margin:0;font-size:.95rem}
+.tline figure{margin:0}
+.tline figure img{width:100%;display:block;border-radius:10px;aspect-ratio:3/2;object-fit:cover;background:var(--pale)}
+.tline figure img.tall{object-position:50% 35%}
+.tline li.now{grid-template-columns:4.6rem minmax(0,1fr)}
+.tline li.now::before{background:var(--sun)}
+.tline li.now .turn{margin:.9rem 0 0}
+#metrchart{max-width:44rem}
+.chartimg{margin:1rem 0 0}
 .chartimg img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
 .chartimg figcaption{font-size:.92rem;margin-top:.5rem}
 
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;margin-top:1rem}
-.case2 .ph.wide{margin:0;aspect-ratio:16/8;border-radius:12px;overflow:hidden}
-.case2 .ph.wide img{width:100%;height:100%;object-fit:cover;display:block}
-.case2 .ph.quote{background:var(--dark);display:flex;flex-direction:column;justify-content:center;padding:1.2rem 1.6rem}
-.case2 .ph.quote p{color:#fff;font-size:clamp(1.2rem,2vw,1.6rem);font-weight:700;line-height:1.3;margin:0 0 .5rem}
-.case2 .ph.quote span{color:var(--mist);font-size:.82rem}
-.case2 .lab{font-weight:700;font-size:1.15rem;margin:.7rem 0 0}
-.case2 .who{font-size:.8rem;color:var(--soft);margin:0 0 .3rem}
-.case2 p{font-size:.95rem}
-.turn .fb{color:#fff}
-.solved{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-top:1.6rem;align-items:start}
+/* when it goes wrong */
+.cases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-top:1rem;align-items:start}
+.case3 figure{margin:0}
+.case3 figure img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;border-radius:12px}
+.case3 .tag{font-weight:700;font-size:1.15rem;margin:.7rem 0 .2rem}
+.case3 .tag span{display:block;font-weight:400;font-size:.8rem;color:var(--soft)}
+.case3 p{font-size:.95rem}
+.case3 blockquote{margin:.4rem 0 .8rem;padding:.8rem 1.1rem;background:var(--dark);color:#fff;border-radius:10px;font-size:1.2rem;font-weight:700;line-height:1.3}
+.case3 .missed{background:var(--pale);padding:.6rem .8rem;border-radius:8px}
+.small-turn{padding:1rem 1.1rem}
+.small-turn .q{font-size:1.05rem}
+.small-turn .opt{min-width:0;font-size:.85rem;padding:.4rem .8rem;min-height:40px}
+.solved{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-top:2rem;align-items:start}
 .solved h3{font-size:1.35rem;margin-bottom:.4rem}
 .solved p{font-size:.95rem}
 .solved .chartimg{margin-top:0}
 
-.days8{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.5rem}
-.days8 li{border-top:3px solid var(--navy);padding-top:.4rem;font-size:.8rem;line-height:1.35}
-.days8 li b{display:block;font-size:.85rem}
+/* mountain map */
+.mtn{margin-top:.8rem;border-radius:14px;overflow:hidden;background:#F1F2F7}
+#mtnsvg{display:block;width:100%;height:auto}
+#mtnsvg .mk{cursor:pointer}
+#mtnsvg .mk circle{fill:#fff;stroke:#2E3066;stroke-width:3}
+#mtnsvg .mk text{font-family:Poppins,sans-serif;font-weight:700;font-size:20px;fill:#2E3066;text-anchor:middle}
+#mtnsvg .mk.on circle{fill:#FFC94A}
+#mtnsvg .mk:focus{outline:none}
+#mtnsvg .mk:focus-visible circle{stroke:#FFC94A;stroke-width:5}
+#mtnsvg .lab rect{fill:#2E3066;opacity:.9}
+#mtnsvg .lab text{font-family:Poppins,sans-serif;font-size:16px;font-weight:600;fill:#fff}
+.daypanel{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:1.4rem;align-items:start;padding:1.2rem 0 .4rem;border-bottom:1px solid var(--line)}
+.daypanel .num{width:3.2rem;height:3.2rem;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem}
+.daypanel h3{font-size:1.25rem;margin:0}
+.daypanel .part{font-size:.85rem;color:var(--soft);margin:.1rem 0 0}
+.daypanel b{display:block;font-size:.8rem;color:var(--soft);font-weight:600;margin-bottom:.2rem}
+.daypanel p{margin:0;font-size:.92rem}
+.cgoals{margin-top:1.4rem}
+.cgoals h3{font-size:1.25rem}
+.cgoals ul{margin:.4rem 0;padding-left:1.2rem;columns:2;column-gap:2.4rem}
+.cgoals li{margin:.3rem 0;break-inside:avoid}
+
+/* quiz */
+.quiz{max-width:46rem}
+.qz{margin:1.2rem 0}
+.qz .q{font-weight:600;font-size:1.1rem;margin:0 0 .5rem}
+.qz .opt{display:block;width:100%;margin:.35rem 0;font-weight:500;font-size:.95rem}
+.qz .why{margin:.4rem 0 0;font-size:.9rem;background:var(--pale);padding:.5rem .8rem;border-radius:8px}
+.next{margin-top:2rem;background:var(--dark);color:#fff;border-radius:14px;padding:1.3rem 1.5rem;max-width:46rem}
+.next .small{color:var(--mist)}
+.next h3{color:#fff;font-size:1.6rem;margin:.1rem 0 .3rem}
+.next p{color:var(--sun);margin:0}
 
 @media (max-width:900px){
-  .loopwrap,.pair,.solved{grid-template-columns:minmax(0,1fr)}
-  .steps4{grid-template-columns:1fr 1fr}
-  .days8{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hookrow,.loopgame,.cases,.solved{grid-template-columns:minmax(0,1fr)}
+  .bleed{margin:0}
+  .bleed img{border-radius:14px}
+  .tline::before{left:.5rem}
+  .tline li,.tline li.now{grid-template-columns:minmax(0,1fr);padding-left:2rem}
+  .tline li::before{left:0}
+  .tline .yr{text-align:left}
+  .daypanel{grid-template-columns:auto minmax(0,1fr)}
+  .cgoals ul{columns:1}
 }
-p.credit,.solved p.credit,.chartimg p.credit{font-size:9.5px;color:#A9ABC6;margin:.3rem 0 0;line-height:1.35}
-#metrchart{max-width:44rem}
+
+/* fixes: charts and diagrams are never cropped, credits stay tiny */
+.tline .chartimg img,.tline figure img.fit{aspect-ratio:auto;object-fit:contain;height:auto}
+.tline figure img.fit{background:#D6D3B6}
+.case3 figure img.strip{aspect-ratio:auto;height:auto}
+.tline .tx p.credit,.solved p.credit,.chartimg p.credit,.case3 p.credit,figcaption.credit{font-size:9.5px;color:#A9ABC6;line-height:1.35;margin:.3rem 0 0}
+
+/* square corners: print, not template. Circles stay where the shape means something */
+main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radius:0!important}
+.tline li::before,.sk .p{border-radius:50%!important}
+.sk .p{border-radius:2px!important}
+.bleed img{border-radius:0!important}

@@ -3,14 +3,16 @@
   function $(id){ return document.getElementById(id); }
   function show(el){ if(typeof el==='string') el=$(el); if(!el) return; el.classList.remove('hide');
     setTimeout(function(){ try{ el.scrollIntoView({behavior: reduce?'auto':'smooth', block:'nearest'}); }catch(e){} }, 50); }
+  function txt(tag, cls, s){ var e = document.createElement(tag); if(cls) e.className = cls; if(s!=null) e.textContent = s; return e; }
 
   /* the pipeline sketch */
   var CORE = ['Trigger','Model','Instructions','Tools','Memory','Choice'], AROUND = ['Output','Human check'];
   document.querySelectorAll('.sk').forEach(function(el){
-    var h = CORE.map(function(p,i){ return (i?'<span class="ar" aria-hidden="true">&rarr;</span>':'') + '<span class="p">'+p+'</span>'; }).join('');
-    h += '<span class="around">around it:</span>' + AROUND.map(function(p,i){ return (i?'<span class="ar" aria-hidden="true">&rarr;</span>':'') + '<span class="p">'+p+'</span>'; }).join('');
-    el.innerHTML = h; el.setAttribute('role','img');
-    el.setAttribute('aria-label','The parts of an agent you will build: trigger, model, instructions, tools, memory and choice, with output and human check around it');
+    var lit = (el.dataset.lit||'').split(',');
+    function box(p,i){ return (i?'<span class="ar" aria-hidden="true">&rarr;</span>':'') + '<span class="p' + (lit.indexOf(p)>-1?' lit':'') + '">' + p + '</span>'; }
+    el.innerHTML = CORE.map(box).join('') + '<span class="around">around it:</span>' + AROUND.map(box).join('');
+    el.setAttribute('role','img');
+    el.setAttribute('aria-label','The parts of an agent: trigger, model, instructions, tools, memory and choice, with output and human check around it. Today: model and instructions.');
   });
 
   /* nav */
@@ -40,7 +42,7 @@
     if(e.key==='ArrowLeft') go(cur-1);
   });
 
-  /* asking or handing off */
+  /* chatbot vs agent */
   var ITEMS = [
     {t:'You ask an AI to explain a chemistry question you\'re stuck on. It explains it.', a:'chatbot', why:'You asked, and it answered. What happens next is up to you.'},
     {t:'You paste in your notes and ask for 20 flashcards. You get 20 flashcards.', a:'chatbot', why:'It\'s still one request and one answer, even when the answer is long.'},
@@ -50,7 +52,7 @@
   var si = 0, sb = document.querySelectorAll('#sortbtns .opt');
   function card(){
     $('sortn').textContent = (si+1) + ' of ' + ITEMS.length;
-    $('sortex').textContent = ITEMS[si].t; $('sortfb').innerHTML = '';
+    $('sortex').textContent = ITEMS[si].t; $('sortfb').textContent = '';
     $('sortnext').classList.add('hide');
     sb.forEach(function(b){ b.disabled=false; b.classList.remove('right','miss'); });
   }
@@ -58,64 +60,137 @@
     b.onclick = function(){
       var it = ITEMS[si], ok = b.dataset.bin===it.a, last = si===ITEMS.length-1;
       sb.forEach(function(o){ o.disabled=true; o.classList.add(o.dataset.bin===it.a ? 'right' : 'miss'); });
-      $('sortfb').innerHTML = '<b>' + (ok ? 'Yes. ' : 'It\'s ' + (it.a==='agent' ? 'an agent' : 'a chatbot') + '. ') + '</b>' + it.why;
+      var fb = $('sortfb'); fb.textContent = '';
+      fb.appendChild(txt('b', '', ok ? 'Yes. ' : 'It\'s ' + (it.a==='agent' ? 'an agent' : 'a chatbot') + '. '));
+      fb.appendChild(document.createTextNode(it.why));
       if(!last) $('sortnext').classList.remove('hide'); else show('theline');
     };
   });
   $('sortnext').onclick = function(){ si++; card(); };
   card();
 
-  /* the loop */
-  var RUN = [
-    {k:'user', t:'Plan my study week. I\'ve got a math test coming up.'},
-    {k:'mem', n:'mem', t:'You study best after 6 pm. You have football on Monday and Wednesday.'},
-    {k:'think', n:'think', t:'I need the test date and your free evenings.'},
-    {k:'tool', n:'tool', name:'read_calendar', args:'this week', out:'Math test: Thursday\nFootball: Monday and Wednesday, 4 to 6 pm'},
-    {k:'look', n:'look', t:'Thursday gives you three evenings to study.'},
-    {k:'think', n:'think', t:'Teachers sometimes move tests. I\'ll check the class page before I plan.'},
-    {k:'tool', n:'tool', name:'check_class_page', args:'math', out:'Update: the test moved to Tuesday'},
-    {k:'look', n:'look', t:'Only two evenings left now. I need to change the plan.'},
-    {k:'tool', n:'tool', name:'add_to_calendar', args:'2 study sessions', out:'Sunday 6 to 7 pm: practice problems\nMonday 7 to 8 pm: go over mistakes'},
-    {k:'agent', n:'done', t:'Your math test moved to Tuesday, so I added two study sessions on Sunday and Monday evening, around football. I couldn\'t tell which topics are on the test. Ask your teacher, and I\'ll adjust the plan.'}
+  /* the agent loop: you be the agent */
+  var GAME = [
+    {q:'What do you do first?', opts:[
+      {t:'Check the calendar', ok:1},
+      {t:'Answer now: "Study an hour every night"', why:'You don\'t know when the test is yet. A plain chatbot would answer here.'},
+      {t:'Check the weather', why:'The weather won\'t tell you anything about a math test.'}],
+     tool:'calendar', out:'Math test: Thursday\nFootball: Monday and Wednesday, 4 to 6 pm', read:'The test is Thursday. That leaves three evenings.'},
+    {q:'What next?', opts:[
+      {t:'Write the plan now', why:'You could. But teachers move tests, and checking takes a second.'},
+      {t:'Check the class page for updates', ok:1},
+      {t:'Text a friend to ask', why:'You can only use the tools you were given. Look at your list.'}],
+     tool:'class page', out:'Update: the test moved to Tuesday', read:'Tuesday! Only two evenings left, so the plan has to change.'},
+    {q:'What next?', opts:[
+      {t:'Tell them to panic', why:'Tempting. Not helpful.'},
+      {t:'Check the weather', why:'Still not about the weather.'},
+      {t:'Add two study sessions to the calendar', ok:1}],
+     tool:'add to calendar', out:'Sunday 6 to 7 pm: practice problems\nMonday 7 to 8 pm: go over mistakes', read:'Both sessions fit around football.'},
+    {q:'Is the job done?', opts:[
+      {t:'Add five more sessions', why:'They study best after 6 pm, and the test is Tuesday. Two is plenty.'},
+      {t:'Yes, answer them', ok:1}],
+     final:'Your math test moved to Tuesday, so I added two study sessions, Sunday and Monday evening, around football. I couldn\'t tell which topics are on the test. Ask your teacher, and I\'ll adjust the plan.'}
   ];
-  var trace = $('trace'), timers = [];
-  function light(n){ document.querySelectorAll('.loopsvg .node').forEach(function(g){ g.classList.toggle('on', g.dataset.n===n); }); }
-  function step(s){
-    var el = document.createElement('div');
-    if(s.k==='user'){ el.className='msg user step'; el.textContent = s.t; }
-    if(s.k==='mem'){ el.className='mem step'; el.innerHTML = '<i>Memory:</i> '; el.appendChild(document.createTextNode(s.t)); }
-    if(s.k==='think'){ el.className='think step'; el.innerHTML = '<i>Thinking:</i> '; el.appendChild(document.createTextNode(s.t)); }
-    if(s.k==='look'){ el.className='step look'; el.innerHTML = '<i>Looking at the result:</i> '; el.appendChild(document.createTextNode(s.t)); }
-    if(s.k==='tool'){ el.className='call step'; el.innerHTML = '<div class="hd">Tool: ' + s.name + '</div><div class="bd"></div>'; el.querySelector('.bd').textContent = s.args + '\n→ ' + s.out; }
-    if(s.k==='agent'){ el.className='msg agent step'; el.textContent = s.t; }
-    trace.appendChild(el); trace.scrollTop = trace.scrollHeight;
-    light(s.n || '');
+  var game = $('game'), gi = 0;
+  function light(n){ document.querySelectorAll('.rda .nd').forEach(function(g){ g.classList.toggle('on', g.dataset.n===n); }); }
+  function add(el){ el.classList.add('step'); game.appendChild(el); game.scrollTop = game.scrollHeight; }
+  function readLine(label, s){ var p = txt('div','think'); p.appendChild(txt('i','',label)); p.appendChild(document.createTextNode(' ' + s)); add(p); }
+  function ask(){
+    var st = GAME[gi]; light('decide');
+    var box = txt('div','choice'); box.appendChild(txt('p','',st.q));
+    var nope = txt('p','nope');
+    st.opts.forEach(function(o){
+      var b = txt('button','opt',o.t); b.type='button';
+      b.onclick = function(){
+        if(!o.ok){ b.disabled = true; nope.textContent = o.why; return; }
+        box.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; }); b.classList.add('right'); nope.textContent = '';
+        light('act');
+        setTimeout(function(){
+          if(st.final){ add(txt('div','msg agent', st.final)); light(''); show('loopafter'); return; }
+          var c = txt('div','call'); c.appendChild(txt('div','hd','Tool: ' + st.tool)); c.appendChild(txt('div','bd','→ ' + st.out)); add(c);
+          setTimeout(function(){ light('read'); readLine('Reading the result:', st.read); gi++; setTimeout(ask, reduce?0:900); }, reduce?0:800);
+        }, reduce?0:500);
+      };
+      box.appendChild(b);
+    });
+    box.appendChild(nope); add(box);
   }
-  $('runbtn').onclick = function(){
-    timers.forEach(clearTimeout); timers = [];
-    var h = $('tracehint'); if(h) h.remove();
-    [].slice.call(trace.querySelectorAll('.step')).forEach(function(x){ x.remove(); });
-    this.textContent = 'Run it again ▶';
-    var gap = reduce ? 0 : 1700;
-    RUN.forEach(function(s,i){ timers.push(setTimeout(function(){ step(s); }, i*gap)); });
-    timers.push(setTimeout(function(){ show('loopafter'); }, 600 + RUN.length*gap));
-  };
+  light('read'); readLine('Reading:', 'what they asked, plus what you know about them.');
+  setTimeout(ask, reduce?0:700);
 
-  /* single-choice moments: guess, vote */
+  /* one-click moments */
   function oneShot(rowId, after){
     var bs = document.querySelectorAll('#' + rowId + ' .opt');
-    bs.forEach(function(b){
-      b.onclick = function(){
-        bs.forEach(function(o){ o.disabled = true; o.classList.add(o.dataset.right ? 'right' : 'miss'); });
-        after();
-      };
+    bs.forEach(function(b){ b.onclick = function(){
+      bs.forEach(function(o){ o.disabled = true; o.classList.add(o.dataset.right ? 'right' : 'miss'); });
+      after();
+    }; });
+  }
+  oneShot('metrguess', function(){ show('metrchart'); });
+  oneShot('vote', function(){ show('voteans'); });
+
+  /* your 8 days: the mountain */
+  var DAYS = [
+    ['Meet the Machine','Model and instructions','How a language model learns, why it can be confidently wrong, and how to write instructions that work.','Your first agent in Make, with a strategy for the Trust Game. It plays your classmates\' agents in the Arena.'],
+    ['Agents Taking Action','Tools','The agent loop, and how an agent calls a tool to look things up.','A drinks-stand agent that checks the real weather before it decides what to sell.'],
+    ['Agent Memory and Autonomy','Trigger and memory','How an agent starts on its own and remembers between runs, and when a workflow is enough.','A scheduled job that runs tonight and saves notes for tomorrow.'],
+    ['Capstone Kickoff','Choice','How to pick a real problem and plan an agent for it.','The first version of your own agent, making one real choice.'],
+    ['Capstone, version one','Output','How to put your agent\'s answer where people will see it.','A page that shows what your agent found. You reach Level 2.'],
+    ['Agent Safety and Defense','Human check','The three risky things, and five ways to defend against them.','Safety rules, attack tests and a human check. You reach Level 3, so it can run on its own.'],
+    ['Red Team and Demo Prep','The whole agent','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
+    ['Demo Day','The whole agent','What everyone else built.','A 7-minute story about your agent, told live, then 5 minutes of questions.']
+  ];
+  var PTS = [[320,632],[462,583],[574,624],[832,575],[719,497],[619,424],[517,281],[646,126]];
+  var svg = $('mtnsvg'), NS = 'http://www.w3.org/2000/svg';
+  function el(n, a){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); return e; }
+  if(svg){
+    svg.appendChild(el('rect',{x:0,y:0,width:1400,height:788,fill:'#F1F2F7'}));
+    svg.appendChild(el('image',{href:'assets/real/mountain.webp',x:0,y:0,width:1400,height:788,preserveAspectRatio:'xMidYMid slice'}));
+    var d = 'M' + PTS[0].join(' ');
+    for(var i=0;i<PTS.length-1;i++){
+      var p0 = PTS[Math.max(0,i-1)], p1 = PTS[i], p2 = PTS[i+1], p3 = PTS[Math.min(PTS.length-1,i+2)];
+      d += ' C' + (p1[0]+(p2[0]-p0[0])/6) + ' ' + (p1[1]+(p2[1]-p0[1])/6) + ', ' + (p2[0]-(p3[0]-p1[0])/6) + ' ' + (p2[1]-(p3[1]-p1[1])/6) + ', ' + p2[0] + ' ' + p2[1];
+    }
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:'#fff','stroke-width':7,'stroke-linecap':'round',opacity:.85}));
+    svg.appendChild(el('path',{d:d,fill:'none',stroke:'#2E3066','stroke-width':3,'stroke-dasharray':'10 9'}));
+    var lab = el('g',{class:'lab'}); lab.appendChild(el('rect',{x:PTS[7][0]+36,y:PTS[7][1]-20,width:118,height:36,rx:8}));
+    var lt = el('text',{x:PTS[7][0]+52,y:PTS[7][1]+5}); lt.textContent = 'Demo Day'; lab.appendChild(lt); svg.appendChild(lab);
+    var lab1 = el('g',{class:'lab'}); lab1.appendChild(el('rect',{x:PTS[0][0]-170,y:PTS[0][1]+18,width:130,height:36,rx:8}));
+    var lt1 = el('text',{x:PTS[0][0]-156,y:PTS[0][1]+43}); lt1.textContent = 'Start here'; lab1.appendChild(lt1); svg.appendChild(lab1);
+    PTS.forEach(function(p,i){
+      var g = el('g',{class:'mk',tabindex:0,role:'button','aria-label':'Day ' + (i+1) + ': ' + DAYS[i][0]});
+      g.appendChild(el('circle',{cx:p[0],cy:p[1],r:i===7?30:24}));
+      var t = el('text',{x:p[0],y:p[1]+7}); t.textContent = i+1; g.appendChild(t);
+      g.addEventListener('click', function(){ pick(i); });
+      g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(i); } });
+      svg.appendChild(g);
     });
   }
-  oneShot('metrguess', function(){
-    var n = $('nowstep'); n.classList.add('shown'); n.querySelector('.ph.q span').textContent = 'About 5 hours, and growing';
-    show('metrchart');
+  function pick(i){
+    svg.querySelectorAll('.mk').forEach(function(g,j){ g.classList.toggle('on', j===i); });
+    var D = DAYS[i], P = $('daypanel'); P.textContent = '';
+    var a = txt('div'); a.appendChild(txt('div','num', String(i+1)));
+    var b = txt('div'); b.appendChild(txt('h3','', 'Day ' + (i+1) + ': ' + D[0])); b.appendChild(txt('p','part', 'Part you add: ' + D[1]));
+    var c = txt('div'); c.appendChild(txt('b','', 'You\'ll learn')); c.appendChild(txt('p','', D[2]));
+    var e = txt('div'); e.appendChild(txt('b','', 'You\'ll build')); e.appendChild(txt('p','', D[3]));
+    P.appendChild(a.firstChild); P.appendChild(b); var col = txt('div'); col.appendChild(c); col.appendChild(e); col.style.display='grid'; col.style.gap='.8rem'; P.appendChild(col);
+  }
+  if(svg) pick(0);
+
+  /* quick check */
+  var QUIZ = [
+    {q:'Which one is an agent?', o:['You ask an AI to explain a word, and it does.','It checks your calendar, sees the test moved, and changes your study plan.','You ask for 10 flashcards and get 10 flashcards.'], r:1, why:'It looked things up and decided its next step by itself.'},
+    {q:'What order does the agent loop go in?', o:['Decide, Act, Read','Read, Decide, Act','Act, Read, Stop'], r:1, why:'Read what it knows, decide, act, then read the new info and go around again.'},
+    {q:'Why did the Replit agent do more damage than the Air Canada chatbot?', o:['It could change a real database.','Replit\'s AI was older.','Chatbots never make mistakes.'], r:0, why:'A chatbot\'s mistake is a wrong answer. An agent\'s mistake can change things in the real world.'}
+  ];
+  var qz = $('quiz');
+  QUIZ.forEach(function(Q,n){
+    var w = txt('div','qz'); w.appendChild(txt('p','q', (n+1) + '. ' + Q.q));
+    var why = txt('p','why hide', Q.why);
+    var bs = Q.o.map(function(o,i){ var b = txt('button','opt',o); b.type='button'; b.onclick = function(){
+      bs.forEach(function(x,j){ x.disabled = true; x.classList.add(j===Q.r ? 'right' : 'miss'); }); why.classList.remove('hide'); }; w.appendChild(b); return b; });
+    w.appendChild(why); qz.appendChild(w);
   });
-  oneShot('vote', function(){ show('voteans'); });
 
   go(Math.max(0, stops.findIndex(function(s){ return '#'+s.id === location.hash; })));
 })();
