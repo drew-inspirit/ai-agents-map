@@ -230,3 +230,7 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .choice .btn.small[disabled]{opacity:.45}
 .choice .nope{color:#fff;font-weight:400;margin:.5rem 0 0}
 .tline figure img.paper{background:#fff;border:1px solid #D9D9EE;max-height:320px;width:auto;max-width:100%}
+.tline li.widefig{grid-template-columns:4.6rem minmax(0,1fr)}
+.tline li.widefig figure{grid-column:2;padding-left:.4rem;margin-top:.8rem;max-width:44rem}
+.tline li.widefig figure img.fit{background:#fff}
+@media (max-width:760px){.tline li.widefig figure{grid-column:1;padding-left:0}}
