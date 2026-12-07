@@ -85,7 +85,7 @@
       {t:'Panic', why:'Tempting. Not helpful.'},
       {t:'Check the weather', why:'Still not about the weather.'},
       {t:'Add two study sessions to the calendar', ok:1}],
-     tool:'add to calendar', out:'Sunday 6 to 7 pm: practice problems\nMonday 7 to 8 pm: go over mistakes', read:'Both sessions fit around football.'},
+     tool:'calendar', out:'Sunday 6 to 7 pm: practice problems\nMonday 7 to 8 pm: go over mistakes', read:'Both sessions fit around football.'},
     {q:'Is the job done?', opts:[
       {t:'Add five more sessions', why:'You study best after 6 pm, and the test is Tuesday. Two is plenty.'},
       {t:'Yes, give the plan', ok:1}],
@@ -132,7 +132,7 @@
     box.appendChild(nope); add(box);
   }
   /* first: guess the tools */
-  var TOOLS = ['Calendar','Class page','Add to calendar','Weather','Camera','Music'], NEED = ['Calendar','Class page','Add to calendar'];
+  var TOOLS = ['Calendar','Class page','Weather','Camera','Music'], NEED = ['Calendar','Class page'];
   (function(){
     var box = txt('div','choice tools'); box.appendChild(txt('p','','Which tools would help? Pick all you\'d want.'));
     var picked = [];
@@ -148,8 +148,8 @@
       box.querySelectorAll('.opt').forEach(function(x){ if(NEED.indexOf(x.textContent)>-1) x.classList.add('right'); });
       var hit = NEED.filter(function(t){ return picked.indexOf(t)>-1; }).length;
       var extra = picked.filter(function(t){ return NEED.indexOf(t)<0; });
-      box.appendChild(txt('p','nope', 'You need three: calendar, class page and add to calendar. You picked ' + hit + ' of them' + (extra.length ? ', plus ' + extra.join(' and ').toLowerCase() + '.' : '.') + ' Your agent gets those three, plus weather.'));
-      $('kittools').textContent = 'calendar, class page, add to calendar, weather.';
+      box.appendChild(txt('p','nope', 'You need two: calendar and class page. You picked ' + hit + ' of them' + (extra.length ? ', plus ' + extra.join(' and ').toLowerCase() + '.' : '.') + ' Your agent gets those two, plus weather.'));
+      $('kittools').textContent = 'calendar, class page, weather.';
       setTimeout(function(){ light('read'); readLine('Reading:', 'your request, plus what you know about yourself.'); setTimeout(ask, reduce?0:700); }, reduce?0:600);
     };
     add(box);
