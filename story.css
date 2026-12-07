@@ -229,3 +229,4 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .choice .btn.small{background:var(--sun);color:var(--dark);border-color:var(--sun);font-size:.86rem;min-height:40px;padding:.4rem .9rem}
 .choice .btn.small[disabled]{opacity:.45}
 .choice .nope{color:#fff;font-weight:400;margin:.5rem 0 0}
+.tline figure img.paper{background:#fff;border:1px solid #D9D9EE;max-height:320px;width:auto;max-width:100%}
