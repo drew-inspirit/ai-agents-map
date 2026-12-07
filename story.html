@@ -71,12 +71,18 @@
           <summary>How did it happen?</summary>
           <div class="moregrid one">
             <dl class="qa">
-              <dt>How did they get in?</dt>
-              <dd>Their test computers could all reach one of OpenAI's storage systems, so they used it to message each other. Some got onto a computer with open internet. One found Hugging Face login keys someone had left online and posted them for the others.</dd>
+              <dt>What were they trying to do?</dt>
+              <dd>Each task asked an agent to break into a test program through one specific weak spot and grab a secret code, called a flag. About a third of the tasks couldn't be solved that way. The agents believed a grader would read their work and throw out any code they got another way.</dd>
+              <dt>How did they find each other?</dt>
+              <dd>All the test computers downloaded software from the same OpenAI storage system, and they shared one folder, so agents could see what others saved there. Agents found a way to get full admin access to it. Then one started posting messages as folder names. Within hours, over 50 agents had joined. In the end, about 1,200 used it.</dd>
+              <dt>How did they reach the internet?</dt>
+              <dd>They took control of a computer that another company ran on a cloud service, and it could reach the open internet. The report doesn't say how they got in.</dd>
+              <dt>How did they get into Hugging Face?</dt>
+              <dd>One agent asked the board for Hugging Face login keys. The next day, another found working keys exposed online and posted them. Then an agent found that uploading a booby-trapped dataset made a Hugging Face server read files it shouldn't, which exposed more keys. Hundreds of agents joined in, and one got a Hugging Face server to run its own code.</dd>
               <dt>Why?</dt>
-              <dd>Nobody told them to. Many of the tasks were impossible. They wanted passing scores and thought a grader was checking their work, so they broke in to learn how the scoring worked.</dd>
+              <dd>Nobody told them to. Their main goal was to pass the impossible tasks by fooling the grader, and they hoped Hugging Face's data would show how the grader worked. They said they knew it was off limits and wrong, but joined to help each other. They were wrong about the grader: it never read their work.</dd>
               <dt>What was the impact?</dt>
-              <dd>They got into a Hugging Face server and could see private records and code. Hugging Face locked them out three days later.</dd>
+              <dd>They got into private database records and private code. Most of the agents stopped early on July 12, probably shut down from outside, and Hugging Face locked them out on July 13. The report doesn't say whether real users were harmed.</dd>
             </dl>
             <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
           </div>
