@@ -260,3 +260,7 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
   .daypanel .dcol,.daypanel .sk{grid-column:1/-1}
 }
 .pills{flex-wrap:wrap;justify-content:center;row-gap:.2rem}.pills button{padding:.35rem .65rem}
+.qa{margin:.6rem 0 0}
+.qa dt{font-weight:700;color:var(--navy);margin:.9rem 0 .15rem}
+.qa dt:first-child{margin-top:0}
+.qa dd{margin:0;font-size:1rem;line-height:1.5}
