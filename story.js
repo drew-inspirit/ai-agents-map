@@ -246,13 +246,13 @@
   ];
   var qz = $('quiz');
   QUIZ.forEach(function(Q,n){
-    var w = txt('div','qz'); w.appendChild(txt('p','q', (n+1) + '. ' + Q.q));
+    var w = txt('div','qz' + (n ? ' hide' : '')); w.appendChild(txt('p','q', (n+1) + '. ' + Q.q));
     var why = txt('p','why hide', Q.why);
     var bs = Q.o.map(function(o,i){ var b = txt('button','opt'); b.appendChild(txt('span','ltr','ABCD'[i])); b.appendChild(txt('span','otx',o)); b.type='button'; b.onclick = function(){
       bs.forEach(function(x,j){ x.disabled = true; x.classList.add(j===Q.r ? 'right' : 'miss'); });
       if(i!==Q.r) b.classList.add('wrongpick');
       why.textContent = ''; why.appendChild(txt('b','', i===Q.r ? 'Right! ' : 'Not quite. ')); why.appendChild(document.createTextNode(Q.why));
-      why.classList.toggle('ok', i===Q.r); why.classList.remove('hide'); }; w.appendChild(b); return b; });
+      why.classList.toggle('ok', i===Q.r); why.classList.remove('hide'); var nx = w.nextElementSibling; if(nx){ nx.classList.remove('hide'); nx.classList.add('qin'); } }; w.appendChild(b); return b; });
     w.appendChild(why); qz.appendChild(w);
   });
 

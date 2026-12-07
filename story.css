@@ -279,3 +279,4 @@ details.more .qa{padding:.8rem 1rem 1rem}
 .solved .moregrid.one{grid-template-columns:minmax(0,1fr);max-width:46rem;gap:.6rem}
 .hookrow{align-items:start}.hookfigs .hookchart{margin-top:1.2rem}.hookfigs .hookchart figcaption{font-size:.95rem;margin-top:.4rem}
 #hook .solved{margin-top:1.2rem}
+.qz.qin{animation:qin .4s ease}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
