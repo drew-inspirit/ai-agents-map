@@ -239,3 +239,10 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .qz .opt.wrongpick::before{content:"\2715  ";font-weight:700}
 .qz .why{border-left:4px solid #9C9EC8}
 .qz .why.ok{border-left-color:var(--sun)}
+.opt .ltr{display:inline-block;min-width:1.6em;font-weight:700;margin-right:.35rem}
+.qz .opt.right::before,.qz .opt.wrongpick::before{content:none}
+.qz .opt.right .ltr::after{content:" \2713"}
+.qz .opt.wrongpick .ltr::after{content:" \2715"}
+.qz .opt .ltr{min-width:2.4em}
+.qz .opt{display:flex;align-items:baseline;text-align:left}
+.qz .opt{flex-wrap:nowrap}.qz .opt .otx{flex:1}

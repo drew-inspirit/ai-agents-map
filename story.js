@@ -248,7 +248,7 @@
   QUIZ.forEach(function(Q,n){
     var w = txt('div','qz'); w.appendChild(txt('p','q', (n+1) + '. ' + Q.q));
     var why = txt('p','why hide', Q.why);
-    var bs = Q.o.map(function(o,i){ var b = txt('button','opt',o); b.type='button'; b.onclick = function(){
+    var bs = Q.o.map(function(o,i){ var b = txt('button','opt'); b.appendChild(txt('span','ltr','ABCD'[i])); b.appendChild(txt('span','otx',o)); b.type='button'; b.onclick = function(){
       bs.forEach(function(x,j){ x.disabled = true; x.classList.add(j===Q.r ? 'right' : 'miss'); });
       if(i!==Q.r) b.classList.add('wrongpick');
       why.textContent = ''; why.appendChild(txt('b','', i===Q.r ? 'Right! ' : 'Not quite. ')); why.appendChild(document.createTextNode(Q.why));
