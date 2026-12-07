@@ -12,7 +12,7 @@
     function box(p,i){ return (i?'<span class="ar" aria-hidden="true">&rarr;</span>':'') + '<span class="p' + (lit.indexOf(p)>-1?' lit':'') + '">' + p + '</span>'; }
     el.innerHTML = CORE.map(box).join('') + '<span class="around">around it:</span>' + AROUND.map(box).join('');
     el.setAttribute('role','img');
-    el.setAttribute('aria-label','The parts of an agent: trigger, model, instructions, tools, memory and choice, with output and human check around it. Today: model and instructions.');
+    el.setAttribute('aria-label','The parts of an agent: trigger, model, instructions, tools, memory and choice, with output and human check around it.');
   });
 
   /* nav */
@@ -138,7 +138,7 @@
     ['Capstone, version one','Output','How to put your agent\'s answer where people will see it.','A page that shows what your agent found. You reach Level 2.'],
     ['Agent Safety and Defense','Human check','The three risky things, and five ways to defend against them.','Safety rules, attack tests and a human check. You reach Level 3, so it can run on its own.'],
     ['Red Team and Demo Prep','The whole agent','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
-    ['Demo Day','The whole agent','What everyone else built.','A 7-minute story about your agent, told live, then 5 minutes of questions.']
+    ['Demo Day','The whole agent','What everyone else built.','Your own demo that you\'ll present, then questions from the room.']
   ];
   var PTS = [[320,632],[462,583],[574,624],[832,575],[719,497],[619,424],[517,281],[646,126]];
   var svg = $('mtnsvg'), NS = 'http://www.w3.org/2000/svg';
