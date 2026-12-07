@@ -259,3 +259,4 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
   .daypanel{grid-template-columns:3.2rem minmax(0,1fr)}
   .daypanel .dcol,.daypanel .sk{grid-column:1/-1}
 }
+.pills{flex-wrap:wrap;justify-content:center;row-gap:.2rem}.pills button{padding:.35rem .65rem}
