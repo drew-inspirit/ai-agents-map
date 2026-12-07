@@ -237,3 +237,29 @@ main{position:relative;z-index:1}
   .bottom .mid b{display:none}
 }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* photos */
+.ev img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:.2rem 0 .5rem;background:var(--pale)}
+.nowph{width:100%;aspect-ratio:4/3;border:2px dashed var(--pencil);border-radius:10px;margin:.2rem 0 .5rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nowph span{font-size:2.4rem;font-weight:700;color:var(--pencil)}
+.nowph img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.ev.now.shown .nowph{border:3px solid var(--sun)}
+.ev.now .box{min-height:0}
+.qph{display:flex!important;align-items:center;gap:.8rem;padding:.4rem .9rem .4rem .4rem!important}
+.qph img{width:4.2rem;height:3.2rem;object-fit:cover;border-radius:7px;flex:none;background:var(--pale)}
+.guessbox{border:2px solid var(--navy);border-radius:12px;padding:.7rem .9rem;margin:.6rem 0;background:var(--dark);color:#fff}
+.guessbox p{margin:0 0 .5rem;font-weight:600;color:var(--sun)}
+.guessbox .opt{background:transparent;border-color:#fff;color:#fff;font-size:.85rem;margin:0 .4rem .4rem 0;min-height:40px;padding:.4rem .8rem}
+.guessbox .opt.right{background:var(--sun);border-color:var(--sun);color:var(--dark);opacity:1}
+.guessbox .opt.miss{opacity:.4}
+.sortcard{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.4rem;align-items:center}
+.sortimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#34376e}
+.sort{max-width:58rem}
+.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:.6rem}
+.story img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--pale)}
+.story .way-t{font-weight:700;font-size:1.02rem;margin:.6rem 0 0}
+.story .who{font-size:.78rem;color:var(--soft);margin:0}
+.story .what{font-size:.88rem;margin:.35rem 0 .6rem;line-height:1.45}
+.story .then{font-size:.88rem;margin:.4rem 0 0;padding:.55rem .7rem;background:var(--sun);color:var(--dark);border-radius:8px;line-height:1.45}
+.btn.sm{font-size:.82rem;padding:.4rem .8rem;min-height:40px}
+@media (max-width: 900px){ .stories{grid-template-columns:1fr 1fr} .sortcard{grid-template-columns:1fr} }

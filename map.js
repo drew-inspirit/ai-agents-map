@@ -70,6 +70,7 @@
     this.classList.add('hide');
     var n = document.querySelector('.ev.now'); n.classList.add('shown');
     n.querySelector('.box').innerHTML = '<b>AI agents</b><br>AI that looks things up and takes steps on its own.';
+    var ph = n.querySelector('.nowph'); if(ph){ ph.querySelector('span').remove(); ph.querySelector('img').classList.remove('hide'); }
     pop(n); reveal('afternow');
   };
 
@@ -112,14 +113,14 @@
   var SAID = {Trigger:'your message started it.', Tools:'it looked up real data.', Memory:'it used what it saved about you.', Choice:'it picked its next step from what it found.'};
   var PART = {user:'Trigger', think:'Choice', mem:'Memory', call:'Tools'};
   var RUNS = [
-    {q:'Did our city\'s car-free day on Sunday actually clean the air? I\'m writing to the city council.', steps:[
+    {guess:['Look up air quality data','Search the news','Write to the council'], q:'Did our city\'s car-free day on Sunday actually clean the air? I\'m writing to the city council.', steps:[
       {k:'think', t:'I need real air data from the last 7 days.'},
       {k:'call', name:'get_air_quality', args:'city: "our city", past_days: 7', out:'Sunday: AQI 41\nWeek average: AQI 68'},
       {k:'think', t:'Sunday was much cleaner. Wind can clear the air too, so I\'ll check it before I give the car-free day the credit.'},
       {k:'call', name:'get_weather', args:'city: "our city", day: "Sunday"', out:'Wind: 38 km/h (week average: 12)'},
       {k:'agent', t:'<b>Cleaner, but not proven.</b> Sunday\'s air (AQI 41) was much cleaner than the week\'s average (68). It was also very windy, and wind clears the air. Ask the council to test it again on a calm day.<br><span class="small">Checked: 7 days of air quality, Sunday\'s wind.</span>'}
     ]},
-    {q:'Would solar panels on our school roof pay for themselves? I\'m pitching it to our principal.', steps:[
+    {guess:['Check what it saved about your school','Look up solar panel prices','Ask the principal'], q:'Would solar panels on our school roof pay for themselves? I\'m pitching it to our principal.', steps:[
       {k:'mem', t:'Saved from last week: your school\'s roof is about 400 m².'},
       {k:'call', name:'get_solar_potential', args:'place: "our school", roof: 400 m²', out:'About 72,000 kWh a year'},
       {k:'call', name:'get_electricity_price', args:'area: "our town"', out:'$0.20 per kWh'},
@@ -127,7 +128,7 @@
       {k:'call', name:'search_web', args:'"school solar install cost 400 m²"', out:'Typical quotes: $110,000 to $140,000'},
       {k:'agent', t:'<b>Likely yes, in about 8 to 10 years.</b> The roof could save about $14,400 a year, and panels usually last around 25 years. These are estimates, so get two real quotes before the pitch.<br><span class="small">Checked: sunlight, power price, install costs.</span>'}
     ]},
-    {q:'Which food bank near me needs volunteers most this Saturday? I can do 3 hours.', steps:[
+    {guess:['Check what it saved about you','Search for food banks','Look up Saturday\'s weather'], q:'Which food bank near me needs volunteers most this Saturday? I can do 3 hours.', steps:[
       {k:'mem', t:'Saved about you: 15 years old, no car, takes the bus.'},
       {k:'think', t:'You don\'t drive, so I\'ll look for food banks near a bus line.'},
       {k:'call', name:'find_places', args:'type: "food bank", near: bus line, within: 5 km', out:'Eastside Pantry, Hope Kitchen, Riverside Food Hub'},
@@ -162,9 +163,20 @@
       [].slice.call(trace.querySelectorAll('.step')).forEach(function(x){ x.remove(); });
       setSketch(wsk, ['Model','Instructions'], []);
       qb.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.run==n); });
-      var steps = [{k:'user', t:RUNS[n].q}].concat(RUNS[n].steps), gap = reduce ? 0 : 1500;
-      steps.forEach(function(s,i){ timers.push(setTimeout(function(){ render(s); }, i*gap)); });
-      timers.push(setTimeout(function(){ var t = $('talk2'); if(t.classList.contains('hide')) reveal(t); }, 300 + steps.length*gap));
+      render({k:'user', t:RUNS[n].q});
+      var g = document.createElement('div'); g.className = 'guessbox step';
+      g.innerHTML = '<p>What will it do first? Pick one.</p>';
+      var right = RUNS[n].guess[0], order = [RUNS[n].guess[1], RUNS[n].guess[0], RUNS[n].guess[2]];
+      if(n===1) order = [RUNS[n].guess[1], RUNS[n].guess[2], RUNS[n].guess[0]];
+      order.forEach(function(o,i){ var b = document.createElement('button'); b.type='button'; b.className='opt'; b.textContent = o; b.onclick = function(){
+        g.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; x.classList.add(x.textContent===right ? 'right' : 'miss'); });
+        go2(); }; g.appendChild(b); });
+      trace.appendChild(g); trace.scrollTop = trace.scrollHeight;
+      function go2(){
+        var steps = RUNS[n].steps, gap = reduce ? 0 : 1500;
+        steps.forEach(function(s,i){ timers.push(setTimeout(function(){ render(s); }, 400 + i*gap)); });
+        timers.push(setTimeout(function(){ var t = $('talk2'); if(t.classList.contains('hide')) reveal(t); }, 700 + steps.length*gap));
+      }
     }
     qb.forEach(function(b){ b.setAttribute('aria-pressed','false'); b.onclick = function(){ run(+b.dataset.run); }; });
     $('ans2').onclick = function(){ this.classList.add('hide'); reveal('ans2box'); };
@@ -181,17 +193,19 @@
   }
 
   /* chatbot or agent */
+  function U(id,w){ return 'https://images.unsplash.com/' + id + '?fm=jpg&q=70&w=' + (w||520) + '&auto=format&fit=crop'; }
   var ITEMS = [
-    {t:'You ask an AI for a birthday poem for your friend. It writes one.', a:'chatbot', why:'You ask, it answers from what it learned, then it waits for you.'},
-    {t:'"Find a cheap dinner for 6 on Friday." It checks three places, sees one is full, and books another after you say yes.', a:'agent', why:'It looked things up and chose its next step. Good agents ask before they book.'},
-    {t:'You paste in your essay and ask for feedback. It gives you three tips.', a:'chatbot', why:'One question, one answer. What you do next is up to you.'},
-    {t:'Every evening, it checks the forecast for your team\'s game. If rain is coming, it finds an indoor court and emails the coach.', a:'agent', why:'A clock starts it, it checks real data, and it decides what to do.'}
+    {img:'photo-1583875762487-5f8f7c718d14', alt:'Happy birthday balloons', t:'You ask an AI for a birthday poem for your friend. It writes one.', a:'chatbot', why:'You ask, it answers from what it learned, then it waits for you.'},
+    {img:'photo-1562050344-f7ad946cee35', alt:'A long dinner table set with plates and candles', t:'"Find a cheap dinner for 6 on Friday." It checks three places, sees one is full, and books another after you say yes.', a:'agent', why:'It looked things up and chose its next step. Good agents ask before they book.'},
+    {img:'photo-1534644107580-3a4dbd494a95', alt:'Someone writing with a pencil', t:'You paste in your essay and ask for feedback. It gives you three tips.', a:'chatbot', why:'One question, one answer. What you do next is up to you.'},
+    {img:'photo-1794142449228-525c59015ac5', alt:'Soccer players on a wet field in the rain', t:'Every evening, it checks the forecast for your team\'s game. If rain is coming, it finds an indoor court and emails the coach.', a:'agent', why:'A clock starts it, it checks real data, and it decides what to do.'}
   ];
   if($('sortex')){
     var si = 0, right = 0, sb = document.querySelectorAll('#sortbtns .opt');
     function show(){
       $('sortn').textContent = (si+1) + ' of ' + ITEMS.length;
-      $('sortex').textContent = ITEMS[si].t; pop($('sortex')); $('sortfb').innerHTML='';
+      $('sortex').textContent = ITEMS[si].t; pop($('sortex'));
+      var im = $('sortimg'); if(im){ im.src = U(ITEMS[si].img); im.alt = ITEMS[si].alt; } $('sortfb').innerHTML='';
       $('sortnext').classList.add('hide');
       sb.forEach(function(b){ b.disabled=false; b.classList.remove('right','miss'); });
     }
@@ -209,6 +223,8 @@
     show();
   }
 
+  /* going wrong: real stories */
+  document.querySelectorAll('[data-next]').forEach(function(b){ b.onclick = function(){ b.classList.add('hide'); reveal('then'+b.dataset.next); }; });
   /* going wrong */
   if($('waysbtn')){
     $('waysbtn').onclick = function(){ this.classList.add('hide'); reveal('ways'); reveal('caserow'); };
