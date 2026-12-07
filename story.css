@@ -264,3 +264,15 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .qa dt{font-weight:700;color:var(--navy);margin:.9rem 0 .15rem}
 .qa dt:first-child{margin-top:0}
 .qa dd{margin:0;font-size:1rem;line-height:1.5}
+details.more{border:2px solid var(--navy);padding:0}
+details.more summary{cursor:pointer;list-style:none;padding:.8rem 1rem;font-weight:700;font-size:1.15rem;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-size:1.5rem;line-height:1}
+details.more[open] summary::after{content:"\2212"}
+details.more[open] summary{border-bottom:1px solid var(--line)}
+details.more .qa{padding:.8rem 1rem 1rem}
+.solved{display:block}
+.solved .moregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;padding:1rem;align-items:start}
+.solved .moregrid .qa{padding:0}
+@media (max-width:760px){.solved .moregrid{grid-template-columns:minmax(0,1fr)}}
+.hookrow{min-height:0;padding-top:1rem}#hook .solved{margin-top:1.6rem}

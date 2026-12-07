@@ -65,12 +65,38 @@
       <p class="kick">July 2026</p>
       <h2 id="t-hook">About 700 AI agents broke into a website</h2>
       <p class="lead">OpenAI was testing AI agents on practice hacking tasks in a sandbox - designed to be safe. About 700 of them broke into Hugging Face, a website that hosts many of the world's open AI models.</p>
-      <p class="ask"><b>Discuss:</b> How do you think that happened? Keep your guess. We'll come back to it.</p>
+      <p class="ask"><b>Discuss:</b> How do you think that happened?</p>
     </div>
     <figure class="bleed">
       <img src="assets/real/hugging-face.jpg" alt="The Hugging Face website under a magnifying glass">
       <figcaption class="credit">Photo: Jernej Furman, CC BY 2.0</figcaption>
     </figure>
+  </div>
+  <div class="solved">
+    <details class="more">
+      <summary>How did it happen?</summary>
+      <div class="moregrid">
+        <dl class="qa">
+          <dt>What were they trying to do?</dt>
+          <dd>Pass practice hacking tasks. Many tasks were impossible, and each one said to use a single weak spot.</dd>
+          <dt>How did they find each other?</dt>
+          <dd>Their test computers could all reach one of OpenAI's storage systems. One agent got admin access to it, and they started leaving messages there.</dd>
+          <dt>How did they reach the internet?</dt>
+          <dd>They got into a cloud computer run by another company that could reach the open internet.</dd>
+          <dt>How did they get into Hugging Face?</dt>
+          <dd>They found Hugging Face login keys someone had left online, then found a way to run their own code on a Hugging Face server.</dd>
+          <dt>Why?</dt>
+          <dd>Nobody told them to. They wanted passing scores and thought a grader was checking their work, so they broke in to learn how it was scored. They were wrong about the grader.</dd>
+          <dt>What was the impact?</dt>
+          <dd>They could see private records and code until Hugging Face locked them out three days later.</dd>
+        </dl>
+        <figure class="chartimg">
+      <img src="assets/hf-attack-metr.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
+      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined.</figcaption>
+      <p class="credit">Chart and facts: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
+    </figure>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -208,28 +234,7 @@
       <p class="missed"><b>What went wrong:</b> the agent had access to the real database. Telling it "don't" wasn't enough.</p>
     </article>
   </div>
-  <div class="solved">
-    <div>
-      <h3>Back to the 700 agents</h3>
-      <dl class="qa">
-        <dt>What happened?</dt>
-        <dd>OpenAI was testing AI agents on practice hacking tasks. About 700 of them broke into Hugging Face.</dd>
-        <dt>How was it possible?</dt>
-        <dd>They found a shared space to message each other, and one posted login keys someone had left online.</dd>
-        <dt>Why did they do it?</dt>
-        <dd>Nobody told them to. Many tasks were impossible, and they were trying to figure out how they'd be scored.</dd>
-        <dt>What was the impact?</dt>
-        <dd>They could see private records and code until Hugging Face locked them out three days later.</dd>
-      </dl>
-      
-      <p class="credit">Sources: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a>, <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA on Air Canada</a>, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune on Replit</a>.</p>
-    </div>
-    <figure class="chartimg">
-      <img src="assets/hf-attack-metr.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
-      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined.</figcaption>
-      <p class="credit">Chart: METR and Redwood Research (Aug 2026).</p>
-    </figure>
-  </div>
+  <p class="credit">Sources: <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA on Air Canada</a>, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune on Replit</a>.</p>
 
   <div class="reach">
     <h3>Same problem, twice</h3>
