@@ -75,26 +75,16 @@
   <div class="solved">
     <details class="more">
       <summary>How did it happen?</summary>
-      <div class="moregrid">
+      <div class="moregrid one">
         <dl class="qa">
-          <dt>What were they trying to do?</dt>
-          <dd>Pass practice hacking tasks. Many tasks were impossible, and each one said to use a single weak spot.</dd>
-          <dt>How did they find each other?</dt>
-          <dd>Their test computers could all reach one of OpenAI's storage systems. One agent got admin access to it, and they started leaving messages there.</dd>
-          <dt>How did they reach the internet?</dt>
-          <dd>They got into a cloud computer run by another company that could reach the open internet.</dd>
-          <dt>How did they get into Hugging Face?</dt>
-          <dd>They found Hugging Face login keys someone had left online, then found a way to run their own code on a Hugging Face server.</dd>
+          <dt>How did they get in?</dt>
+          <dd>Their test computers could all reach one of OpenAI's storage systems, so they used it to message each other. Some got onto a computer with open internet. One found Hugging Face login keys someone had left online and posted them for the others.</dd>
           <dt>Why?</dt>
-          <dd>Nobody told them to. They wanted passing scores and thought a grader was checking their work, so they broke in to learn how it was scored. They were wrong about the grader.</dd>
+          <dd>Nobody told them to. Many of the tasks were impossible. They wanted passing scores and thought a grader was checking their work, so they broke in to learn how the scoring worked.</dd>
           <dt>What was the impact?</dt>
-          <dd>They could see private records and code until Hugging Face locked them out three days later.</dd>
+          <dd>They got into a Hugging Face server and could see private records and code. Hugging Face locked them out three days later.</dd>
         </dl>
-        <figure class="chartimg">
-      <img src="assets/hf-attack-metr.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
-      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined.</figcaption>
-      <p class="credit">Chart and facts: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
-    </figure>
+        <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
       </div>
     </details>
   </div>
