@@ -196,7 +196,7 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .chain .ch{border:1.5px solid #6F72A8;padding:.45rem .7rem;display:flex;flex-direction:column;line-height:1.25;opacity:0;transform:translateY(6px);animation:chIn .45s ease forwards}
 .chain .ch b{color:#fff;font-weight:600;font-size:.98rem;white-space:nowrap}
 .chain .ch i{font-style:normal;color:var(--sun);font-size:.74rem;font-weight:500}
-.chain .cgrp{position:relative;display:flex;flex-wrap:wrap;gap:.5rem;border:1.5px solid #fff;padding:1.2rem .55rem 2.1rem}
+.chain .cgrp{position:relative;display:flex;flex-wrap:wrap;gap:.5rem;border:1.5px solid #fff;padding:1.2rem .55rem 2.5rem}
 .chain .cgl{position:absolute;top:.25rem;left:.6rem;color:#D9D9EE;font-size:.72rem;letter-spacing:.02em}
 .chain .cgrp .ch{border-color:#9C9EC8}
 .chain .ca{width:1.2rem;height:1.5px;background:#9C9EC8;position:relative}
@@ -212,7 +212,7 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 @keyframes chIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.chain .ch{animation:none;opacity:1;transform:none}}
 @media (max-width:700px){.chain .ca{display:none}}
-.chain .cloop{position:absolute;left:1.6rem;right:1.6rem;bottom:.55rem;height:1.05rem;border:1.5px dashed var(--sun);border-top:0;opacity:0;animation:chIn .45s ease .8s forwards}
+.chain .cloop{position:absolute;left:1.6rem;right:1.6rem;bottom:.8rem;height:1.2rem;border:1.5px dashed var(--sun);border-top:0;opacity:0;animation:chIn .45s ease .8s forwards}
 .chain .cloop::before{content:"";position:absolute;left:-6.5px;top:-7px;border:5.5px solid transparent;border-bottom:7px solid var(--sun);border-top:0}
-.chain .cloop em{position:absolute;left:50%;bottom:-.62rem;transform:translateX(-50%);background:var(--dark);padding:0 .45rem;color:var(--sun);font-style:normal;font-size:.74rem;white-space:nowrap}
+.chain .cloop em{position:absolute;left:50%;bottom:-.78rem;transform:translateX(-50%);background:var(--dark);padding:0 .55rem;color:var(--sun);font-style:normal;font-size:1.05rem;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.chain .cloop{animation:none;opacity:1}}
