@@ -105,7 +105,9 @@
     </div>
   </div>
   <div class="after hide" id="loopafter">
-    <p class="line">You just ran the loop: read what you know, decide the next step, act, and go around again with the new info. Every agent does this. The AI model does the deciding.</p>
+    <h3 class="pathh">Your run</h3>
+    <div class="looppath" id="looppath"></div>
+    <p class="line" id="loopline">You just ran the loop: read what you know, decide the next step, act, and go around again with the new info. Every agent does this. The AI model does the deciding.</p>
     <p class="ask"><b>Ask the room:</b> "Where did you make a choice that a plain chatbot would have skipped?"</p>
   </div>
 </section>
@@ -113,7 +115,8 @@
 <!-- 6 -->
 <section class="stop" id="history" data-name="How we got here" aria-labelledby="t-history">
   <h2 id="t-history">How we got here</h2>
-  <p class="lead">Agents didn't appear out of nowhere. Each step needed the one before it.</p>
+  <p class="lead">Agents didn't appear out of nowhere. Each step needed the one before it, and each one came faster.</p>
+  <figure class="scale"><svg class="scalebar" viewBox="0 0 1000 110" role="img" aria-label="The timeline drawn to scale: 41 years from 1956 to 1997, 15 years to 2012, 10 years to 2022, and about 4 years to now"><line x1="40" y1="60" x2="960" y2="60" stroke="#2E3066" stroke-width="3"/><text x="309" y="42" class="gap">41 years</text><text x="677" y="42" class="gap">15 years</text><text x="842" y="42" class="gap">10</text><text x="934" y="42" class="gap">4</text><circle cx="40" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="40" y="95" class="yl">1956</text><circle cx="579" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="579" y="95" class="yl">1997</text><circle cx="776" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="776" y="95" class="yl">2012</text><circle cx="907" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="907" y="95" class="yl">2022</text><circle cx="960" cy="60" r="9" fill="#FFC94A" stroke="#2E3066" stroke-width="3"/><text x="960" y="95" class="yl">Now</text></svg><figcaption>Drawn to scale. From the first idea of AI to Deep Blue took 41 years. From ChatGPT to agents took about 4.</figcaption></figure>
   <ol class="tline">
     <li>
       <p class="yr">1956</p>
@@ -142,15 +145,18 @@
         <div class="turn" id="metrturn">
           <p class="ctx">In 2023, the best AI could finish a coding job that takes a person about 4 minutes, about half the time.</p>
           <p class="q">By late 2025, how long a job could it finish?</p>
-          <div class="row" id="metrguess" style="margin-top:.6rem">
-            <button class="opt" type="button">About 15 minutes</button>
-            <button class="opt" type="button">About 1 hour</button>
-            <button class="opt" type="button" data-right="1">About 5 hours</button>
-          </div>
+          <p class="go">Drag the yellow dot on the chart to your guess, then lock it in.</p>
         </div>
-        <figure class="chartimg hide" id="metrchart">
-          <img src="assets/real/metr-time-horizon.png" alt="METR chart: the length of coding jobs AI agents can finish half the time, by model release date, rising from about 4 minutes for GPT-4 in 2023 to about 5 hours for Claude Opus 4.5 in late 2025">
-          <figcaption>Each dot is an AI model. The higher the dot, the longer the job it can finish half the time. Blue dots are METR's latest measurements.</figcaption>
+        <figure class="chartimg" id="metrchart">
+          <div class="gc" id="gc">
+            <img src="assets/real/metr-time-horizon.png" alt="METR chart: the length of coding jobs AI agents can finish half the time, by model release date, rising from about 4 minutes for GPT-4 in 2023 to about 5 hours for Claude Opus 4.5 in late 2025">
+            <div class="gmask" id="gmask"><span>Hidden until you guess</span></div>
+            <button type="button" class="gdot" id="gdot" role="slider" aria-label="Your guess for late 2025" aria-valuetext="15 minutes"></button>
+            <span class="glabel" id="glabel">15 min</span>
+          </div>
+          <div class="row" style="margin-top:.7rem"><button class="btn sun" type="button" id="glock">Lock in my guess</button></div>
+          <p class="gans hide" id="gans"></p>
+          <figcaption class="hide" id="gcap">Each dot is an AI model. The higher the dot, the longer the job it can finish half the time. Blue dots are METR's latest measurements.</figcaption>
           <p class="credit">Chart: METR, Time Horizon 1.1 (Jan 2026), CC BY. METR's newer, harder tests from Nov 2026 put the best models at up to 27 hours on some tasks.</p>
         </figure>
       </div>
@@ -189,7 +195,7 @@
     <div>
       <h3>Back to the 700 agents</h3>
       <p>The agents were supposed to be kept apart. They found a shared storage space and used it as a message board. One of them found working login keys that someone had left online, and posted them. Within hours, most of the agents on the board had joined in.</p>
-      <p>Like the Replit agent, they could reach far more than their job needed. On Day 6, you'll learn the three risky things to watch for, and how to guard your own agent.</p>
+      
       <p class="credit">Sources: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a>, <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA on Air Canada</a>, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune on Replit</a>.</p>
     </div>
     <figure class="chartimg">
@@ -197,6 +203,25 @@
       <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined.</figcaption>
       <p class="credit">Chart: METR and Redwood Research (Aug 2026).</p>
     </figure>
+  </div>
+
+  <div class="reach">
+    <h3>Same problem, twice</h3>
+    <div class="reachrow">
+      <figure class="nest">
+        <div class="outer"><p class="ol">What it could reach</p><p class="items">The company's live database</p>
+          <div class="inner"><p class="il">What the job needed</p><p class="items">The app's code</p></div>
+        </div>
+        <figcaption>Replit's coding agent</figcaption>
+      </figure>
+      <figure class="nest">
+        <div class="outer"><p class="ol">What they could reach</p><p class="items">The open internet, a shared storage space, login keys left online</p>
+          <div class="inner"><p class="il">What the job needed</p><p class="items">One practice task, kept apart</p></div>
+        </div>
+        <figcaption>The 700 agents</figcaption>
+      </figure>
+    </div>
+    <p class="line">In both stories, the outer box was much bigger than the inner one. On Day 6, you'll learn to shrink it for your own agent.</p>
   </div>
 </section>
 

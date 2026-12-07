@@ -145,3 +145,48 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .cg li{counter-increment:cg;border-top:4px solid var(--navy);padding-top:.7rem;font-size:1.25rem;font-weight:600;line-height:1.3}
 .cg li::before{content:counter(cg);display:block;color:var(--sun);font-size:2.2rem;font-weight:700;line-height:1;margin-bottom:.4rem}
 @media (max-width:900px){.cg{grid-template-columns:1fr 1fr}}
+
+/* 1. timeline to scale */
+.scale{margin:1rem 0 .6rem;max-width:58rem}
+.scalebar{width:100%;height:auto;display:block}
+.scalebar .gap{font-family:Poppins,sans-serif;font-size:17px;font-weight:600;fill:#5B5D86;text-anchor:middle}
+.scalebar .yl{font-family:Poppins,sans-serif;font-size:17px;font-weight:700;fill:#2E3066;text-anchor:middle}
+.scale figcaption{font-size:.92rem;color:var(--soft)}
+
+/* 4. guess on the real chart */
+.gc{position:relative;max-width:44rem;touch-action:none;user-select:none}
+.gc img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.gmask{position:absolute;left:19.2%;top:13.7%;width:80.2%;height:74.4%;background:#fff;border-left:2px dashed var(--pencil);display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+.gmask span{font-size:.85rem;color:var(--soft)}
+.gmask.gone{opacity:0;pointer-events:none}
+.gdot{position:absolute;left:75.1%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%!important;background:var(--sun);border:3px solid var(--navy);cursor:grab;padding:0;z-index:2}
+.gdot:active{cursor:grabbing}
+.gdot[disabled]{cursor:default}
+.glabel{position:absolute;left:calc(75.1% + 20px);transform:translateY(-50%);background:var(--navy);color:#fff;font-size:.8rem;font-weight:600;padding:.15rem .5rem;white-space:nowrap;z-index:2}
+.gans{font-weight:600;margin:.6rem 0 .2rem}
+
+/* 2. what it needed vs what it could reach */
+.reach{margin-top:2.2rem}
+.reach h3{font-size:1.35rem}
+.reachrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;margin-top:.8rem}
+.nest{margin:0}
+.nest .outer{border:2px dashed var(--navy);padding:1rem 1rem 1.2rem;background:#fff}
+.nest .inner{border:2px solid var(--navy);background:var(--sun);padding:.7rem .9rem;margin:1rem 0 0;max-width:60%}
+.nest .ol,.nest .il{font-size:.78rem;font-weight:600;color:var(--soft);margin:0}
+.nest .il{color:var(--dark)}
+.nest .items{font-size:.95rem;font-weight:600;margin:.2rem 0 0}
+.nest figcaption{font-weight:700;margin-top:.5rem}
+
+/* 3. your run on the loop */
+.pathh{font-size:1.2rem;margin:1.6rem 0 .6rem}
+.looppath{display:flex;flex-wrap:wrap;gap:.5rem 0;align-items:stretch}
+.lp{display:flex;align-items:stretch}
+.lp .c{border:2px solid var(--navy);padding:.4rem .6rem;font-size:.8rem;min-width:6.5rem;max-width:11rem;background:#fff}
+.lp .c b{display:block;font-size:.75rem;color:var(--soft);font-weight:600}
+.lp .c.dec{background:var(--sun)}
+.lp .ar2{align-self:center;padding:0 .3rem;color:var(--navy)}
+.lp .round{align-self:center;font-size:.75rem;font-weight:700;color:var(--soft);padding:0 .5rem 0 .2rem}
+
+/* 5. sketch in the day panel */
+.daypanel .sk{grid-column:1/-1;font-size:1rem}
+@media (max-width:900px){.reachrow{grid-template-columns:1fr}.nest .inner{max-width:none}}

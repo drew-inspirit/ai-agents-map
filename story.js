@@ -7,13 +7,13 @@
 
   /* the pipeline sketch */
   var CORE = ['Trigger','Model','Instructions','Tools','Memory','Choice'], AROUND = ['Output','Human check'];
-  document.querySelectorAll('.sk').forEach(function(el){
-    var lit = (el.dataset.lit||'').split(',');
-    function box(p,i){ return (i?'<span class="ar" aria-hidden="true">&rarr;</span>':'') + '<span class="p' + (lit.indexOf(p)>-1?' lit':'') + '">' + p + '</span>'; }
+  function sketch(el, ink, lit){
+    function box(p,i){ var c = lit.indexOf(p)>-1 ? ' lit' : (ink.indexOf(p)>-1 ? ' ink' : ''); return (i?'<span class="ar" aria-hidden="true">&rarr;</span>':'') + '<span class="p' + c + '">' + p + '</span>'; }
     el.innerHTML = CORE.map(box).join('') + '<span class="around">around it:</span>' + AROUND.map(box).join('');
     el.setAttribute('role','img');
-    el.setAttribute('aria-label','The parts of an agent: trigger, model, instructions, tools, memory and choice, with output and human check around it.');
-  });
+    el.setAttribute('aria-label','The parts of an agent: trigger, model, instructions, tools, memory and choice, with output and human check around it.' + (lit.length ? ' Added this day: ' + lit.join(', ') + '.' : ''));
+  }
+  document.querySelectorAll('.sk').forEach(function(el){ sketch(el, [], (el.dataset.lit||'').split(',').filter(Boolean)); });
 
   /* nav */
   var stops = [].slice.call(document.querySelectorAll('section.stop')), pills = $('pills'), prog = $('prog'), cur = 0;
@@ -91,10 +91,25 @@
       {t:'Yes, answer them', ok:1}],
      final:'Your math test moved to Tuesday, so I added two study sessions, Sunday and Monday evening, around football. I couldn\'t tell which topics are on the test. Ask your teacher, and I\'ll adjust the plan.'}
   ];
-  var game = $('game'), gi = 0;
+  var game = $('game'), gi = 0, path = [];
   function light(n){ document.querySelectorAll('.rda .nd').forEach(function(g){ g.classList.toggle('on', g.dataset.n===n); }); }
   function add(el){ el.classList.add('step'); game.appendChild(el); game.scrollTop = game.scrollHeight; }
   function readLine(label, s){ var p = txt('div','think'); p.appendChild(txt('i','',label)); p.appendChild(document.createTextNode(' ' + s)); add(p); }
+  function drawPath(){
+    var w = $('looppath'); w.textContent = '';
+    path.forEach(function(p,i){
+      var g = txt('div','lp');
+      g.appendChild(txt('span','round', String(i+1)));
+      var r = txt('div','c'); r.appendChild(txt('b','', 'Read')); r.appendChild(document.createTextNode(i===0 ? 'The request' : 'The new info')); g.appendChild(r);
+      g.appendChild(txt('span','ar2','\u2192'));
+      var d = txt('div','c dec'); d.appendChild(txt('b','', 'Decide')); d.appendChild(document.createTextNode(p.d)); g.appendChild(d);
+      g.appendChild(txt('span','ar2','\u2192'));
+      var a = txt('div','c'); a.appendChild(txt('b','', 'Act')); a.appendChild(document.createTextNode(p.a)); g.appendChild(a);
+      if(i < path.length-1) g.appendChild(txt('span','ar2','\u21BA'));
+      w.appendChild(g);
+    });
+    $('loopline').textContent = 'You went around the loop ' + path.length + ' times: read what you know, decide the next step, act, and go around again with the new info. A plain chatbot stops after its first answer. The AI model in an agent does the deciding you just did.';
+  }
   function ask(){
     var st = GAME[gi]; light('decide');
     var box = txt('div','choice'); box.appendChild(txt('p','',st.q));
@@ -104,9 +119,10 @@
       b.onclick = function(){
         if(!o.ok){ b.disabled = true; nope.textContent = o.why; return; }
         box.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; }); b.classList.add('right'); nope.textContent = '';
+        path.push({d:o.t, a: st.final ? 'Answered them' : 'Used: ' + st.tool});
         light('act');
         setTimeout(function(){
-          if(st.final){ add(txt('div','msg agent', st.final)); light(''); show('loopafter'); return; }
+          if(st.final){ add(txt('div','msg agent', st.final)); light(''); drawPath(); show('loopafter'); return; }
           var c = txt('div','call'); c.appendChild(txt('div','hd','Tool: ' + st.tool)); c.appendChild(txt('div','bd','→ ' + st.out)); add(c);
           setTimeout(function(){ light('read'); readLine('Reading the result:', st.read); gi++; setTimeout(ask, reduce?0:900); }, reduce?0:800);
         }, reduce?0:500);
@@ -126,7 +142,28 @@
       after();
     }; });
   }
-  oneShot('metrguess', function(){ show('metrchart'); });
+  (function(){
+    var gc = $('gc'), dot = $('gdot'), lab = $('glabel'); if(!gc) return;
+    var TOP = 160/933, BOT = 551/933, SPAN = 2.982, y = 396/933, locked = false;
+    function mins(f){ return Math.pow(10, (BOT - f)/(BOT - TOP)*SPAN); }
+    function fmt(m){ if(m < 1.5) return '1 min'; if(m < 60) return Math.round(m) + ' min'; var h = m/60; return (h < 10 ? (Math.round(h*2)/2) : Math.round(h)) + (h < 1.25 ? ' hour' : ' hours'); }
+    function put(f){ y = Math.max(TOP, Math.min(BOT, f)); dot.style.top = (y*100) + '%'; lab.style.top = (y*100) + '%'; var t = fmt(mins(y)); lab.textContent = (locked ? 'Your guess: ' : '') + t; dot.setAttribute('aria-valuetext', t); }
+    function fromEvent(e){ var r = gc.querySelector('img').getBoundingClientRect(); put((e.clientY - r.top)/r.height); }
+    var drag = false;
+    dot.addEventListener('pointerdown', function(e){ if(locked) return; drag = true; dot.setPointerCapture(e.pointerId); e.preventDefault(); });
+    dot.addEventListener('pointermove', function(e){ if(drag) fromEvent(e); });
+    dot.addEventListener('pointerup', function(){ drag = false; });
+    gc.addEventListener('click', function(e){ if(!locked && e.target !== dot && e.target.closest('.gmask')) fromEvent(e); });
+    dot.addEventListener('keydown', function(e){ if(locked) return; if(e.key==='ArrowUp'){ put(y - .01); e.preventDefault(); } if(e.key==='ArrowDown'){ put(y + .01); e.preventDefault(); } });
+    $('glock').onclick = function(){
+      locked = true; dot.disabled = true; this.classList.add('hide'); put(y);
+      $('gmask').classList.add('gone');
+      var g = mins(y), ratio = 320/g;
+      $('gans').textContent = 'The real answer: about 5 hours, for Claude Opus 4.5. ' + (ratio > 1.6 ? 'That\'s about ' + Math.round(ratio) + ' times longer than your guess.' : (ratio < 0.6 ? 'You guessed higher than it got. Not bad, METR\'s newest tests go up to 27 hours.' : 'Very close!'));
+      show('gans'); $('gcap').classList.remove('hide');
+    };
+    put(y);
+  })();
   oneShot('vote', function(){ show('voteans'); });
 
   /* your 8 days: the mountain */
@@ -140,6 +177,7 @@
     ['Red Team and Demo Prep','The whole agent','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
     ['Demo Day','The whole agent','What everyone else built.','Your own demo that you\'ll present, then questions from the room.']
   ];
+  var PARTS = [['Model','Instructions'],['Tools'],['Trigger','Memory'],['Choice'],['Output'],['Human check'],[],[]];
   var PTS = [[320,632],[462,583],[574,624],[832,575],[719,497],[619,424],[517,281],[646,126]];
   var svg = $('mtnsvg'), NS = 'http://www.w3.org/2000/svg';
   function el(n, a){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); return e; }
@@ -173,7 +211,9 @@
     var b = txt('div'); b.appendChild(txt('h3','', 'Day ' + (i+1) + ': ' + D[0])); b.appendChild(txt('p','part', 'Part you add: ' + D[1]));
     var c = txt('div'); c.appendChild(txt('b','', 'You\'ll learn')); c.appendChild(txt('p','', D[2]));
     var e = txt('div'); e.appendChild(txt('b','', 'You\'ll build')); e.appendChild(txt('p','', D[3]));
-    P.appendChild(a.firstChild); P.appendChild(b); var col = txt('div'); col.appendChild(c); col.appendChild(e); col.style.display='grid'; col.style.gap='.8rem'; P.appendChild(col);
+    var ink = [], lit = PARTS[i]; for(var k=0;k<i;k++) ink = ink.concat(PARTS[k]); if(i>=6){ ink = CORE.concat(AROUND); lit = []; }
+    var sk = txt('div','sk'); sketch(sk, ink, lit);
+    P.appendChild(a.firstChild); P.appendChild(b); var col = txt('div'); col.appendChild(c); col.appendChild(e); col.style.display='grid'; col.style.gap='.8rem'; P.appendChild(col); P.appendChild(sk);
   }
   if(svg) pick(0);
 
