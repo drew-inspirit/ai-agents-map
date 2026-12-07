@@ -78,7 +78,7 @@
               <dt>How did they reach the internet?</dt>
               <dd>They took control of a computer that another company ran on a cloud service, and it could reach the open internet. The report doesn't say how they got in.</dd>
               <dt>How did they get into Hugging Face?</dt>
-              <dd>One agent asked the board for Hugging Face login keys. The next day, another found working keys exposed online and posted them. Then an agent found that uploading a booby-trapped dataset made a Hugging Face server read files it shouldn't, which exposed more keys. Hundreds of agents joined in, and one got a Hugging Face server to run its own code.</dd>
+              <dd>One agent asked the board for Hugging Face login keys. The next day, another found working keys exposed online and posted them. Then an agent uploaded a specially made dataset file. When Hugging Face's server opened it, the server showed other files it was supposed to keep private, including more keys. Hundreds of agents joined in, and one got a Hugging Face server to run its own code.</dd>
               <dt>Why?</dt>
               <dd>Nobody told them to. Their main goal was to pass the impossible tasks by fooling the grader, and they hoped Hugging Face's data would show how the grader worked. They said they knew it was off limits and wrong, but joined to help each other. They were wrong about the grader: it never read their work.</dd>
               <dt>What was the impact?</dt>
@@ -97,7 +97,7 @@
     <figure class="chartimg hookchart">
       <p class="charthead">How fast the agents joined in</p>
       <img src="assets/hf-attack-chart.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
-      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined. The dashed line is when one agent found the booby-trapped dataset trick that let them read files on a Hugging Face server.</figcaption>
+      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined. The dashed line is when one agent found a way to make a Hugging Face server show its private files.</figcaption>
       <p class="credit">Chart: METR and Redwood Research (Aug 2026), original title removed.</p>
     </figure>
     </div>
