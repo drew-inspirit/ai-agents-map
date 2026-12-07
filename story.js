@@ -132,7 +132,7 @@
     box.appendChild(nope); add(box);
   }
   /* first: guess the tools */
-  var TOOLS = ['Calendar','Class page','Weather','Camera','Music'], NEED = ['Calendar','Class page'];
+  var TOOLS = ['Calendar','Class page','Weather','Camera','Photo filters'], NEED = ['Calendar','Class page'];
   (function(){
     var box = txt('div','choice tools'); box.appendChild(txt('p','','Which tools would help? Pick all you\'d want.'));
     var picked = [];
