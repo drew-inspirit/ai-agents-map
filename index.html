@@ -4,747 +4,299 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic AI for Impact</title>
-<meta name="description" content="Day 1 intro for Agentic AI for Impact: what agents are, why now, what can go wrong, and the agent you'll build for impact.">
+<meta name="description" content="Welcome to Agentic AI for Impact: what agents are, how they work, how we got here, what happens when they go wrong, and your 8 days.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@700&family=Space+Mono:wght@400;700&family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#2E3066; --ink:#1F2040; --soft:#5E6080; --line:#DCDEEC; --pale:#E7E9F2;
-  --peach:#F6B48A; --bg:#F3F3F8; --paper:#fff; --right:#17694A; --wrong:#A4262C;
-  --radius:14px; --shadow:0 1px 3px rgba(20,22,60,.06);
-  --fs:clamp(16px, 0.8vw + 9px, 22px);
-}
-*{box-sizing:border-box}
-html{font-size:var(--fs)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-button{font:inherit;color:inherit}
-a{color:var(--navy);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
-.hide{display:none!important}
-.mono{font-family:"Space Mono",ui-monospace,monospace}
-
-/* progress + top nav */
-.prog{position:fixed;top:0;left:0;right:0;height:4px;display:flex;gap:3px;z-index:7}
-.prog i{flex:1;background:var(--line)}
-.prog i.done{background:var(--navy)}
-.prog i.now{background:var(--peach)}
-.top{position:sticky;top:0;z-index:6;display:flex;justify-content:center;padding:1rem 1rem .4rem}
-.pills{display:flex;gap:.15rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.25rem;box-shadow:var(--shadow)}
-.pills button{background:none;border:0;border-radius:999px;padding:.35rem .8rem;font-size:.68rem;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
-.pills button:hover{background:var(--pale)}
-.pills button[aria-current="step"]{background:var(--navy);color:#fff}
-
-/* stage */
-main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:2.2rem 1.6rem 8rem}
-section.stop{display:none}
-section.stop.on{display:block;animation:in .35s ease-out}
-@keyframes in{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
-h1,h2,h3{color:var(--navy);margin:0;font-weight:700}
-h1,h2{font-family:"Martian Mono",ui-monospace,monospace;letter-spacing:-.02em;line-height:1.08}
-h2{font-size:2.05rem;margin-bottom:.6rem}
-h3{font-size:1.1rem;line-height:1.2;margin-bottom:.3rem}
-.kicker{font-family:"Space Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--soft);margin:0 0 .9rem}
-p{margin:.35rem 0 .7rem;max-width:40em}
-.lead{font-size:1.08rem;color:var(--ink);max-width:36em}
-.small{font-size:.72rem;color:var(--soft)}
-.credit{font-size:.62rem;color:var(--soft);margin:.4rem 0 0}
-.credit a{color:var(--soft)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:10px;padding:.6rem 1.25rem;font-weight:600;cursor:pointer;line-height:1.2}
-.btn:hover{background:var(--ink)}
-.btn.ghost{background:var(--paper);color:var(--navy);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--navy)}
-.btn[disabled]{opacity:.35;cursor:default}
-.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.opt{background:var(--paper);border:1.5px solid var(--navy);color:var(--navy);border-radius:10px;padding:.55rem 1.1rem;font-weight:600;cursor:pointer;line-height:1.2;text-align:left}
-.opt:hover{background:var(--pale)}
-.opt.is-right{background:var(--right);border-color:var(--right);color:#fff}
-.opt.is-wrong{background:var(--wrong);border-color:var(--wrong);color:#fff}
-.opt[disabled]{cursor:default}
-.fb{margin:.7rem 0 0;font-size:.98rem;max-width:36em}
-.pop{animation:pop .3s ease-out}
-@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:none}}
-
-/* discuss card */
-.talk{margin-top:1.6rem;padding:1rem 1.2rem;max-width:44em;border-left:5px solid var(--peach)}
-.talk .lbl{font-size:.72rem;font-weight:700;color:var(--navy);margin:0 0 .25rem}
-.talk p{margin:0;font-size:1rem;font-weight:600}
-.talk .btn{margin-top:.7rem;font-size:.85rem;padding:.4rem .9rem}
-
-/* bottom nav */
-.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:6;display:flex;align-items:center;gap:.6rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.3rem;box-shadow:var(--shadow)}
-.bottom .btn{border-radius:999px;padding:.45rem 1.1rem;font-size:.85rem}
-.bottom .btn.ghost{border-color:transparent}
-.bottom .mid{font-size:.72rem;color:var(--soft);padding:0 .4rem;white-space:nowrap}
-.bottom .mid b{color:var(--ink);font-weight:600;margin-left:.4rem}
-
-/* 1 hook */
-.hook{min-height:calc(100vh - 14rem);display:flex;flex-direction:column;justify-content:center}
-.hook h1{font-size:3.9rem;margin:0 0 .5rem}
-.hook .sub{font-size:1.9rem;font-weight:300;color:var(--navy);margin:0 0 1.2rem;line-height:1.2}
-.hook .big{font-size:1.1rem;max-width:30em;margin:0 0 1.4rem}
-.hook .big b{color:var(--navy)}
-.hook .meta{margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line);max-width:32rem;font-size:.72rem;color:var(--soft)}
-
-/* 2 agent run */
-.runwrap{display:grid;grid-template-columns:1fr 1.3fr;gap:2.4rem;align-items:start;margin-top:1.2rem}
-.trace{padding:1rem 1.1rem;min-height:18rem;max-height:56vh;overflow:auto;scroll-behavior:smooth}
-.trace .bar{display:flex;gap:.35rem;margin:-.2rem 0 .6rem}
-.trace .bar i{width:.6rem;height:.6rem;border-radius:50%;background:var(--line)}
-.msg{border-radius:12px;padding:.6rem .9rem;margin:.4rem 0;max-width:92%;font-size:.88rem}
-.msg.user{background:var(--navy);color:#fff;margin-left:auto}
-.msg.agent{background:var(--pale);color:var(--ink)}
-.msg.agent b{color:var(--navy)}
-.think{font-size:.78rem;color:var(--soft);font-style:italic;margin:.5rem 0 .2rem}
-.call{border:1.5px solid var(--navy);border-radius:10px;margin:.35rem 0;overflow:hidden;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.66rem;background:var(--paper)}
-.call .hd{background:var(--navy);color:#fff;padding:.3rem .6rem;display:flex;justify-content:space-between;gap:.5rem}
-.call .bd{padding:.4rem .6rem;color:var(--ink);white-space:pre-wrap}
-.call .st{color:var(--peach)}
-.step{animation:in .35s ease-out}
-.legend{list-style:none;padding:0;margin:1rem 0 0}
-.legend li{display:flex;gap:.6rem;align-items:baseline;margin:.4rem 0;font-size:.88rem}
-.legend .k{flex:none;width:.9rem;height:.9rem;border-radius:3px;margin-top:.2rem}
-.talk .ans p{font-weight:400;margin:.5rem 0 0}
-
-/* 3 sort */
-.sort{max-width:44rem;margin-top:1.2rem}
-.sortcard{padding:1.4rem 1.5rem 1.2rem;min-height:11rem}
-.sortcard .n{font-family:"Space Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.2em;color:var(--soft);margin:0 0 .5rem}
-.sortcard .ex{font-size:1.3rem;font-weight:600;margin:0 0 1rem;max-width:24em}
-.def{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center;margin-top:1.6rem}
-.eq{font-family:"Martian Mono",ui-monospace,monospace;font-size:1.25rem;font-weight:700;color:var(--navy);line-height:1.4;margin:0 0 .6rem}
-.eq span{box-shadow:inset 0 -.25em 0 var(--peach)}
-.fig{margin:0;padding:.8rem}
-.fig img{width:100%;height:auto;display:block;border-radius:8px}
-
-/* 4 why now */
-.tabs{display:inline-flex;gap:.2rem;margin:1rem 0 .9rem;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.25rem}
-.tabs button{background:none;border:0;border-radius:999px;padding:.35rem .9rem;font-weight:600;font-size:.8rem;cursor:pointer;color:var(--ink)}
-.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
-.chartwrap{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start}
-.chartwrap .fig img{max-height:52vh;object-fit:contain}
-.callout{font-family:"Martian Mono",ui-monospace,monospace;font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.3;margin:.2rem 0 .7rem}
-
-/* 5 wrong */
-.story{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4rem;align-items:start;margin-top:1rem}
-.story .tell{font-size:1.1rem}
-.reveal{padding:1rem 1.2rem;border-left:5px solid var(--peach)}
-.reveal p{margin:.3rem 0}
-
-/* 6 map */
-.qs{list-style:none;padding:0;margin:1.2rem 0 1.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.qs li{padding:1rem 1.1rem}
-.dlist{list-style:none;padding:0;margin:.8rem 0 0;border-top:1px solid var(--line);padding-top:.6rem}
-.qs .dlist li{font-size:.88rem;margin:.25rem 0;padding:0;color:var(--ink);display:flex;gap:.6rem}
-.dlist span{flex:none;width:3rem;color:var(--soft);font-size:.8rem;padding-top:.05rem}
-.qimg svg{width:5.5rem;height:auto;display:block;margin-bottom:.5rem}
-.qs .num{font-family:"Space Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.2em;color:var(--soft);display:block;margin-bottom:.35rem}
-.qs b{font-size:1.02rem;color:var(--ink);line-height:1.3;display:block}
-.days{display:grid;grid-template-columns:repeat(8,1fr);gap:.45rem}
-.day{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:.5rem .5rem;text-align:left;cursor:pointer;min-height:4.4rem}
-.day .dn{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:.56rem;letter-spacing:.12em;color:var(--soft)}
-.day b{display:block;font-size:.72rem;color:var(--ink);line-height:1.2;margin-top:.15rem}
-.day.cap{border-top-color:var(--peach)}
-.day[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
-.day[aria-pressed="true"] b,.day[aria-pressed="true"] .dn{color:#fff}
-.dayq{margin:.9rem 0 0;font-size:1.02rem;min-height:2.4rem}
-.dayq b{color:var(--navy)}
-.keyrow{display:flex;gap:1.2rem;font-size:.68rem;color:var(--soft);margin:.5rem 0 0}
-.keyrow i{display:inline-block;width:.9rem;height:4px;background:var(--line);vertical-align:.15rem;margin-right:.35rem}
-.keyrow i.c{background:var(--peach)}
-
-/* 7 build */
-.flavors{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
-.flavor{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;text-align:left;cursor:pointer}
-.flavor .num{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:.6rem;letter-spacing:.2em;color:var(--soft);margin-bottom:.3rem}
-.flavor b{display:block;color:var(--navy);font-size:1.1rem}
-.flavor span.s{font-size:.8rem;color:var(--soft)}
-.flavor[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
-.flavor[aria-pressed="true"] b,.flavor[aria-pressed="true"] span{color:#fff}
-.example{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start;margin-top:1.4rem}
-.example .what{font-size:1.1rem;margin:.2rem 0 .5rem}
-.example .what b{color:var(--navy)}
-.phone{border:2px solid var(--ink);border-radius:24px;padding:1.2rem 1.2rem 1rem;max-width:20rem;margin:0 auto;background:var(--paper);box-shadow:var(--shadow)}
-.phone .nm{font-size:1rem;font-weight:700;margin:0}
-.phone .for{font-size:.7rem;color:var(--soft);margin:0 0 .6rem}
-.phone .verdict{font-family:"Martian Mono",ui-monospace,monospace;font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.2;margin:.2rem 0 .5rem}
-.phone .why{font-size:.82rem;margin:0 0 .5rem}
-.phone .meta{font-size:.64rem;color:var(--soft);margin:.1rem 0}
-
-@media (max-width: 900px){
-  .pills{display:none}
-  main{padding:1.2rem 16px 7rem}
-  h2{font-size:1.5rem}
-  .hook h1{font-size:2.3rem}
-  .hook .sub{font-size:1.3rem}
-  .runwrap,.def,.chartwrap,.story,.example{grid-template-columns:1fr;gap:1.4rem}
-  .qs{grid-template-columns:1fr}
-  .days{grid-template-columns:repeat(4,1fr)}
-  .flavors{grid-template-columns:1fr}
-  .bottom .mid b{display:none}
-}
-@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
-
-/* charts */
-.chart{padding:1.2rem 1.4rem 1rem;max-width:52rem}
-.ctitle{font-weight:600;margin:0 0 1rem;font-size:.95rem}
-.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;height:12rem;align-items:end;position:relative}
-.hline{position:absolute;left:0;right:0;border-top:2px dashed var(--peach);pointer-events:none}
-.hline em{position:absolute;left:0;top:-1.25rem;font-style:normal;font-size:.7rem;font-weight:700;color:var(--ink);background:var(--paper);padding:0 .3rem}
-.orig{display:inline-flex;align-items:center;gap:.7rem;margin-top:.6rem;font-size:.8rem;font-weight:600;color:var(--navy)}
-.orig img{width:7.5rem;border:1px solid var(--line);border-radius:6px}
-.wipe img{display:block;width:100%;max-height:22rem;object-fit:contain;clip-path:inset(0 100% 0 0)}
-.wipe.go img{clip-path:inset(0 0 0 0);transition:clip-path 1.8s cubic-bezier(.3,.7,.3,1)}
-.chips{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
-.chip{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--peach);border-radius:10px;padding:.55rem .75rem;transition:background .3s}
-.chip b{display:block;font-size:.88rem;color:var(--navy)}
-.chip span{font-size:.78rem;color:var(--soft);line-height:1.35;display:block}
-.chip.lit{background:var(--navy);border-color:var(--navy)}
-.chip.lit b,.chip.lit span{color:#fff}
-.bignum{font-family:"Martian Mono",ui-monospace,monospace;font-weight:700;font-size:1.6rem;color:var(--navy);line-height:1.25;margin:.3rem 0 .6rem}
-.q2{margin:.8rem 0 .5rem}
-.hookloop{width:14rem;height:auto;display:block;margin:0 0 1rem -.4rem}
-@media (prefers-reduced-motion: reduce){.hookloop animateMotion{display:none}}
-.qpick{margin-top:.2rem}
-.qpick .opt{width:100%;margin-bottom:.5rem;font-size:.95rem}
-.qpick .opt[aria-pressed="true"]{background:var(--navy);color:#fff}
-.bcol{display:flex;flex-direction:column;align-items:center;height:100%}
-.bval{font-family:"Space Mono",ui-monospace,monospace;font-size:.72rem;font-weight:700;color:var(--navy);margin-bottom:.3rem}
-.btrack{flex:1;width:70%;display:flex;align-items:flex-end}
-.bfill{display:block;width:100%;height:0;background:var(--navy);border-radius:6px 6px 0 0;transition:height .7s cubic-bezier(.2,.8,.2,1)}
-.bcol:last-child .bfill{background:var(--peach)}
-.blab{font-size:.66rem;color:var(--soft);text-align:center;margin-top:.4rem;line-height:1.3;min-height:2.2rem}
-.blab b{color:var(--ink);font-weight:600}
-.cnote{font-weight:600;color:var(--navy);margin:1rem 0 .2rem}
-/* going wrong */
-.ways{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.2rem}
-.way{padding:.8rem 1rem;border-top:4px solid var(--peach)}
-.way b{display:block;color:var(--navy)}
-.way span{font-size:.8rem;color:var(--soft)}
-.ex2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem;align-items:start}
-.story2{padding:1.1rem 1.2rem}
-.ex3{grid-template-columns:1fr 1fr 1fr;margin-top:.6rem}
-.story2 p:not(.small):not(.credit){font-size:.92rem}
-.story2 h3{margin:.2rem 0 .4rem}
-.fig figcaption{font-size:.82rem;margin-top:.6rem}
-/* build */
-.flavor{cursor:default}
-.ask-end{margin-top:2rem}
-.ask-end .lbl{font-size:.72rem;font-weight:700;color:var(--navy);margin:0}
-.endq{font-family:"Martian Mono",ui-monospace,monospace;font-weight:700;font-size:1.7rem;color:var(--navy);margin:.2rem 0 .3rem}
-@media (max-width: 900px){ .ways{grid-template-columns:1fr 1fr} .ex2,.ex3{grid-template-columns:1fr} .chips{grid-template-columns:1fr 1fr} .blab{min-height:3.2rem} .bars{height:12rem;gap:.4rem} .endq{font-size:1.3rem} }
-
-/* parts */
-.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.4rem}
-.part{padding:.9rem 1rem;min-height:7.5rem;transition:opacity .4s ease}
-.part:not(.in){background:transparent;border-style:dashed;box-shadow:none}
-.part:not(.in) b,.part:not(.in) span:last-child{visibility:hidden}
-.part.in{opacity:1;border-top:4px solid var(--navy)}
-.part .pn{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:.6rem;letter-spacing:.2em;color:var(--soft)}
-.part b{display:block;color:var(--navy);font-size:1.05rem;margin:.2rem 0}
-.part span:last-child{font-size:.8rem;color:var(--soft)}
-@media (max-width: 900px){ .parts{grid-template-columns:1fr 1fr} }
-
-/* eras */
-.eras{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem}
-.era{padding:.9rem .9rem 1rem;transition:opacity .4s ease}
-.era:not(.in){background:transparent;border-style:dashed;box-shadow:none}
-.era:not(.in) > *{visibility:hidden}
-.era.in{opacity:1;border-top:4px solid var(--navy)}
-.era.now.in{border-top-color:var(--peach)}
-.eimg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px;margin-bottom:.6rem;background:#eee}
-.flavor .qimg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px;margin-bottom:.6rem;background:#eee}
-.eyrs{font-family:"Space Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.12em;color:var(--soft);margin:0}
-.era h3{font-size:1rem;margin:.1rem 0 .4rem}
-.ehow{font-size:.8rem;font-weight:600;margin:0 0 .4rem}
-.emade{font-size:.72rem;color:var(--soft);margin:0 0 .5rem;padding-left:.5rem;border-left:3px solid var(--peach)}
-.eex{list-style:none;padding:0;margin:0;font-size:.72rem;color:var(--ink)}
-.eex li{margin:.3rem 0;line-height:1.35}
-.ey{display:block;font-family:"Space Mono",ui-monospace,monospace;font-size:.6rem;font-weight:700;color:var(--navy)}
-@media (max-width: 900px){ .eras{grid-template-columns:1fr 1fr} }
-
-/* slide look: warm paper, soft gradient, grit, halftone corner */
-body{background:
-  radial-gradient(60rem 40rem at 105% -10%, rgba(214,190,226,.28), transparent 60%),
-  radial-gradient(50rem 36rem at 100% 110%, rgba(246,196,170,.18), transparent 60%),
-  linear-gradient(180deg,#F7F5F2,#F3F0F1);background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.9}
-body::after{content:"";position:fixed;top:-4rem;right:-4rem;width:34rem;height:22rem;pointer-events:none;z-index:0;
-  background-image:radial-gradient(circle, rgba(46,48,102,.22) 1.1px, transparent 1.6px);background-size:9px 9px;
-  -webkit-mask-image:radial-gradient(ellipse at 85% 15%, #000 0%, rgba(0,0,0,.5) 35%, transparent 70%);mask-image:radial-gradient(ellipse at 85% 15%, #000 0%, rgba(0,0,0,.5) 35%, transparent 70%)}
-main{position:relative;z-index:1}
-.card,.talk,.chart,.chip{background:rgba(255,255,255,.82)}
-/* title look on the Start page */
-body.dark{background:
-  radial-gradient(42rem 32rem at 72% 45%, rgba(120,84,140,.38), transparent 65%),
-  radial-gradient(40rem 30rem at 10% 110%, rgba(52,70,150,.38), transparent 60%),
-  linear-gradient(160deg,#2A2C62,#36336C 55%,#2F3876);background-attachment:fixed}
-body.dark::before{opacity:1;mix-blend-mode:overlay}
-body.dark::after{background-image:radial-gradient(circle, rgba(255,255,255,.22) 1.1px, transparent 1.6px);top:-6rem;left:-6rem;right:auto;width:44rem;height:26rem;
-  -webkit-mask-image:radial-gradient(ellipse at 20% 10%, #000 0%, rgba(0,0,0,.4) 35%, transparent 70%);mask-image:radial-gradient(ellipse at 20% 10%, #000 0%, rgba(0,0,0,.4) 35%, transparent 70%)}
-body.dark .hook h1{color:#fff;font-family:"Martian Mono",ui-monospace,monospace;text-transform:uppercase}
-body.dark .hook .big{color:#D9D8EE}
-body.dark .hook .big b{color:#fff}
-body.dark .kicker{color:var(--peach)}
-body.dark .hookloop circle[fill="#fff"]{fill:transparent}
-body.dark .hookloop *{stroke:#fff}
-body.dark .hook .btn{background:#fff;color:var(--navy)}
-@font-face{font-family:"Oxanium";font-weight:700;src:url(fonts/oxanium-latin-700-normal.woff2) format("woff2")}
-h1,h2,body.dark .hook h1{font-family:"Oxanium",ui-monospace,monospace!important;font-weight:700;letter-spacing:.01em}
-/* more pop: lighter paper, solid cards, crisper edges */
-body:not(.dark){background:
-  radial-gradient(60rem 40rem at 105% -10%, rgba(214,190,226,.28), transparent 60%),
-  radial-gradient(50rem 36rem at 100% 110%, rgba(246,196,170,.18), transparent 60%),
-  linear-gradient(180deg,#FDFCFB,#F9F7F6);background-attachment:fixed}
-body:not(.dark)::before{opacity:.6}
-.card,.talk,.chart,.chip,.tabs,.pills{background:#fff!important;box-shadow:0 1px 2px rgba(20,22,60,.06),0 6px 18px rgba(20,22,60,.07)!important}
-h2{color:#26285A}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="story.css">
 </head>
-<body>
+<body class="dark">
 <div class="prog" id="prog" aria-hidden="true"></div>
-<header class="top">
-  <nav class="pills" id="pills" aria-label="Pages"></nav>
-</header>
-
+<header class="top"><nav class="pills" id="pills" aria-label="Stops"></nav></header>
 <main id="main">
 
-<!-- 1 HOOK -->
-<section class="stop" data-name="Start" aria-labelledby="t1">
-  <div class="hook">
-    <p class="kicker">D a y &nbsp;1 &nbsp;/ &nbsp;8</p>
-    <svg class="hookloop" viewBox="0 0 300 120" aria-hidden="true">
-      <circle id="lp" cx="150" cy="60" r="44" fill="none" stroke="#DCDEEC" stroke-width="2.5" stroke-dasharray="6 6"/>
-      <g><circle cx="150" cy="16" r="15" fill="#fff" stroke="#2E3066" stroke-width="2.5"/><circle cx="147" cy="13" r="5" fill="none" stroke="#2E3066" stroke-width="2"/><path d="M151 17l4 4" stroke="#2E3066" stroke-width="2.5" stroke-linecap="round"/></g>
-      <g><circle cx="188" cy="82" r="15" fill="#fff" stroke="#2E3066" stroke-width="2.5"/><path d="M181 88v-6l7-7 7 7v6" fill="none" stroke="#2E3066" stroke-width="2" stroke-linejoin="round"/></g>
-      <g><circle cx="112" cy="82" r="15" fill="#fff" stroke="#2E3066" stroke-width="2.5"/><path d="M114 73l-6 10h7l-3 9 8-12h-7z" fill="#2E3066"/></g>
-      <circle r="6" fill="#F6B48A"><animateMotion dur="4s" repeatCount="indefinite" path="M150 16 A44 44 0 1 1 149.9 16"/></circle>
-    </svg>
-    <h1 id="t1">Agentic AI for Impact</h1>
-    <p class="big">In 8 days, you'll build an <b>AI agent that works on a real problem</b>, for a real person or a cause you care about.</p>
-    <div class="row"><button class="btn" type="button" data-go="1">Get started &rarr;</button></div>
+<!-- 1 -->
+<section class="stop" id="start" data-name="Start" aria-labelledby="t-start">
+  <div class="hero">
+    <h1 id="t-start">Agentic AI for Impact</h1>
+    <p class="sub">How do AI agents work, and how could you build your own towards a real problem of your choice?</p>
+    <figure class="chain" aria-label="The parts of an agent, in the order a run goes through them. A trigger starts it. Inside your agent: model, instructions, tools, memory and choice, which go around in a loop. Then output, and a human check.">
+      <div class="ch"><b>Trigger</b></div>
+      <span class="ca" aria-hidden="true"></span>
+      <div class="cgrp"><span class="cgl">Your agent</span>
+        <div class="ch"><b>Model</b></div>
+        <div class="ch"><b>Instructions</b></div>
+        <div class="ch"><b>Tools</b></div>
+        <div class="ch"><b>Memory</b></div>
+        <div class="ch"><b>Choice</b></div>
+        <span class="cloop" aria-hidden="true"><em>loop</em></span>
+      </div>
+      <span class="ca" aria-hidden="true"></span>
+      <div class="ch"><b>Output</b></div>
+      <span class="ca" aria-hidden="true"></span>
+      <div class="ch"><b>Human check</b></div>
+    </figure>
+    <div class="row">
+      <button class="btn" type="button" data-go="1">Get started &rarr;</button>
+      <button class="btn ghost" type="button" data-go="7">Skip to the map</button>
+    </div>
+    <p class="meta">9 stops, about 15 minutes, walked through together</p>
   </div>
 </section>
 
-<!-- 1a HOW WE GOT HERE -->
-<section class="stop" data-name="How we got here" aria-labelledby="t1a">
-  <h2 id="t1a">How we got here</h2>
-  <p class="lead">Five eras of AI, and what made each one possible.</p>
-  <ol class="eras" id="eras">
-    <li class="era card">
-      <div class="eimg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Eniac.jpg/640px-Eniac.jpg" alt="ENIAC, one of the first computers, filling a room with switches and cables" loading="lazy"></div>
-      <p class="eyrs">1950s to 1990s</p>
-      <h3>Symbolic AI</h3>
-      <p class="ehow">People write the rules. The computer follows them.</p>
-      <p class="emade">Made possible by: the first computers.</p>
-      <ul class="eex"><li><span class="ey">1956</span>The name "artificial intelligence" is coined.</li><li><span class="ey">1997</span>Deep Blue beats the chess champion by searching millions of moves.</li></ul>
-    </li>
-    <li class="era card">
-      <div class="eimg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Datove_centrum_TCP.jpg/640px-Datove_centrum_TCP.jpg" alt="Rows of servers in a data center" loading="lazy"></div>
-      <p class="eyrs">1990s to 2010s</p>
-      <h3>Machine learning</h3>
-      <p class="ehow">The computer learns patterns from examples.</p>
-      <p class="emade">Made possible by: lots of digital data, thanks to the internet.</p>
-      <ul class="eex"><li><span class="ey">2000s</span>Spam filters learn from millions of emails.</li></ul>
-    </li>
-    <li class="era card">
-      <div class="eimg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/NVIDIA-GTX-1070-FoundersEdition-FL.jpg/640px-NVIDIA-GTX-1070-FoundersEdition-FL.jpg" alt="A GPU graphics card" loading="lazy"></div>
-      <p class="eyrs">2012 on</p>
-      <h3>Deep learning</h3>
-      <p class="ehow">Big neural networks learn from huge amounts of data.</p>
-      <p class="emade">Made possible by: GPUs, chips first built for video games.</p>
-      <ul class="eex"><li><span class="ey">2012</span>A network learns to recognize photos, not rules.</li><li><span class="ey">2016</span>AlphaGo masters Go by trial and reward.</li></ul>
-    </li>
-    <li class="era card">
-      <div class="eimg"><img src="https://images.unsplash.com/photo-1681460590033-67b0d1413550?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="ChatGPT open on a phone" loading="lazy"></div>
-      <p class="eyrs">2017 on</p>
-      <h3>Generative AI</h3>
-      <p class="ehow">Models create text, images and code.</p>
-      <p class="emade">Made possible by: Transformers, and text from across the internet.</p>
-      <ul class="eex"><li><span class="ey">2017</span>Transformers: the T in GPT.</li><li><span class="ey">2022</span>ChatGPT: anyone can chat with a model.</li></ul>
-    </li>
-    <li class="era card now">
-      <div class="eimg"><img src="https://images.unsplash.com/photo-1756069596712-3f3ea20ae921?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="A self-driving car on a city street" loading="lazy"></div>
-      <p class="eyrs">Now</p>
-      <h3>Agentic AI</h3>
-      <p class="ehow">AI uses tools, makes choices and acts.</p>
-      <p class="emade">Made possible by: models that can call tools and finish longer tasks.</p>
-      <ul class="eex"><li><span class="ey">Now</span>Coding and research agents. And the agent you'll build.</li></ul>
-    </li>
+<!-- 2 -->
+<section class="stop" id="welcome" data-name="Welcome" aria-labelledby="t-welcome">
+  <h2 id="t-welcome">Welcome!</h2>
+  <p class="ask"><b>Share:</b> your name, and one thing you'd love an AI to do for you.</p>
+  <h3 class="cg-h">In this course, you'll</h3>
+  <ol class="cg">
+    <li>Learn how AI agents work</li>
+    <li>Build your own agents in Make</li>
+    <li>Test it and make it safer</li>
+    <li>Present it on Demo Day</li>
   </ol>
-  <div class="row" style="margin-top:1rem"><button class="btn" type="button" id="erabtn">Show the first era</button></div>
-  <div class="talk card hide" id="eratalk" style="margin-top:1rem"><p class="lbl">Hands up, 1 min</p><p>What do you think comes after agents?</p></div>
 </section>
 
-<!-- 1b WHAT IS AN AGENT -->
-<section class="stop" data-name="What's an agent" aria-labelledby="t1b">
-  <h2 id="t1b">What is an AI agent?</h2>
-  <div class="talk card" style="margin-top:.6rem">
-    <p class="lbl">Hands up, 1 min</p>
-    <p>You've used chatbots like ChatGPT. What do you think makes something an AI agent?</p>
-  </div>
-  <div class="parts" id="parts">
-    <div class="card part"><span class="pn">01</span><b>A model</b><span>Reads, thinks and writes. The same kind of AI as ChatGPT.</span></div>
-    <div class="card part"><span class="pn">02</span><b>Tools</b><span>Looks up live data or does things, instead of guessing.</span></div>
-    <div class="card part"><span class="pn">03</span><b>A choice</b><span>Decides its next step from what it finds.</span></div>
-    <div class="card part"><span class="pn">04</span><b>Memory</b><span>Keeps notes and reads them next time.</span></div>
-    <div class="card part"><span class="pn">05</span><b>A trigger</b><span>A message or a clock starts it, even while you sleep.</span></div>
-  </div>
-  <div class="row" style="margin-top:1rem"><button class="btn" type="button" id="partbtn">Show the first part</button></div>
-  <div class="hide" id="parteq" style="margin-top:1.2rem"><p class="eq">An AI agent is AI that can <span>take action on its own</span>.</p></div>
-</section>
-
-<!-- 2 WATCH AN AGENT WORK -->
-<section class="stop" data-name="Watch an agent" aria-labelledby="t2">
-  <h2 id="t2">Watch an agent work</h2>
-  <p class="lead">Pick a question. Predict what it looks up first.</p>
-  <div class="runwrap">
+<!-- 3 -->
+<section class="stop" id="hook" data-name="Autonomy versus risk?" aria-labelledby="t-hook">
+  <div class="hookrow">
     <div>
-      <div class="qpick" id="qpick">
-        <button class="opt" type="button" data-run="0">Did our car-free day clean the air?</button>
-        <button class="opt" type="button" data-run="1">Would solar panels pay off at our school?</button>
-        <button class="opt" type="button" data-run="2">Which food bank needs volunteers this Saturday?</button>
-      </div>
-      <div class="talk card hide" id="talk2">
-        <p class="lbl">Discuss, 2 min</p>
-        <div>
-        <p>Turn to a partner: what did it do that a chatbot couldn't?</p>
-        <button class="btn ghost" type="button" id="ans2">Show the answer &rarr;</button>
-        <div class="ans hide" id="ans2box">
-          <p style="margin-top:.6rem">1. It <b>looked up real data</b> instead of guessing.</p>
-          <p>2. It <b>chose its next step</b> on its own.</p>
-          <p>3. It <b>said what it can't be sure of</b>.</p>
-        </div>
-        </div>
+      <p class="kick">July 2026</p>
+      <h2 id="t-hook">About 700 AI agents broke into a website</h2>
+      <p class="lead">OpenAI tested AI agents on safe, simulated hacking tasks in a sandbox. But around 700 agents escaped the sandbox and hacked Hugging Face, a major platform hosting open-source AI models.</p>
+      <p class="ask"><b>Discuss:</b> How do you think that happened?</p>
+  <div class="solved">
+        <details class="more">
+          <summary>How did it happen?</summary>
+          <div class="moregrid one">
+            <dl class="qa">
+              <dt>What were they trying to do?</dt>
+              <dd><ul><li>Break into a test program through one specific weak spot and grab a secret code, called a flag</li><li>About a third of the tasks were impossible</li><li>They thought a grader would throw out any code found another way</li></ul></dd>
+              <dt>How did they find each other?</dt>
+              <dd><ul><li>All their test computers shared one OpenAI storage folder</li><li>They hacked their way to full admin access</li><li>One agent started posting messages as folder names, and about 1,200 agents ended up using it</li></ul></dd>
+              <dt>How did they reach the internet?</dt>
+              <dd><ul><li>They took over a cloud computer run by another company, which had open internet</li><li>The report doesn't say how they got in</li></ul></dd>
+              <dt>How did they get into Hugging Face?</dt>
+              <dd><ul><li>One agent found Hugging Face login keys left online and posted them</li><li>Another uploaded a specially made dataset file that made Hugging Face's server show its private files</li><li>Hundreds joined in, and one got the server to run its own code</li></ul></dd>
+              <dt>Why?</dt>
+              <dd><ul><li>Nobody told them to</li><li>They wanted to fool the grader into passing the impossible tasks</li><li>They said they knew it was wrong, but joined to help each other</li><li>They were wrong about the grader: it never read their work</li></ul></dd>
+              <dt>What was the impact?</dt>
+              <dd><ul><li>They saw private database records and private code</li><li>Hugging Face locked them out after three days</li><li>It's not clear whether real users were harmed</li></ul></dd>
+            </dl>
+            <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
+          </div>
+        </details>
       </div>
     </div>
-    <div class="trace card" id="trace" aria-live="polite">
-      <p class="small" id="tracehint">Pick a question to start.</p>
+    <div class="hookfigs">
+    <figure class="bleed">
+      <img src="assets/real/hugging-face.jpg" alt="The Hugging Face website under a magnifying glass">
+      <figcaption class="credit">Photo: Jernej Furman, CC BY 2.0</figcaption>
+    </figure>
+    <figure class="chartimg hookchart">
+      <p class="charthead">How fast the agents joined in</p>
+      <img src="assets/hf-attack-chart.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
+      <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined. The dashed line is when one agent found a way to make a Hugging Face server show its private files.</figcaption>
+      <p class="credit">Chart: METR and Redwood Research (Aug 2026), original title removed.</p>
+    </figure>
     </div>
   </div>
-  <p class="small" style="margin-top:.6rem">An example run. The numbers are made up for this demo.</p>
 </section>
 
-<!-- 3 CHATBOT OR AGENT -->
-<section class="stop" data-name="Chatbot or agent" aria-labelledby="t3">
-  <h2 id="t3">Chatbot or agent?</h2>
-  <p class="lead">Vote with your hands first. Then click.</p>
-  <div class="sort" id="sort">
-    <div class="sortcard card">
-      <p class="n" id="sortn">1 of 4</p>
+<!-- 4 -->
+<section class="stop" id="versus" data-name="Chatbot versus agent?" aria-labelledby="t-versus">
+  <h2 id="t-versus">Chatbot versus agent?</h2>
+  <p class="lead">What separates the two?</p>
+  <div class="sort">
+    <div class="turn sortcard plain">
+      <p class="n" id="sortn"></p>
       <p class="ex" id="sortex"></p>
       <div class="row" id="sortbtns">
         <button class="opt" type="button" data-bin="chatbot">Chatbot</button>
         <button class="opt" type="button" data-bin="agent">Agent</button>
       </div>
       <p class="fb" id="sortfb" aria-live="polite"></p>
-      <div class="talk card hide" id="sorttalk" style="margin-top:1rem"><p class="lbl">Discuss, 1 min</p><p>What did all the agents have in common?</p></div>
+      <div class="row"><button class="btn sun hide" type="button" id="sortnext">Next &rarr;</button></div>
     </div>
-    <div class="row" style="margin-top:.8rem"><button class="btn hide" type="button" id="sortnext">Next</button></div>
+    <p class="line hide" id="theline">What do agents do that chatbots don't? Do they overlap?</p>
   </div>
 </section>
 
-<!-- 4 WHY NOW -->
-<section class="stop" data-name="Why now" aria-labelledby="t4">
-  <h2 id="t4">Why now?</h2>
-  <div class="tabs" role="tablist">
-    <button type="button" role="tab" aria-selected="true" data-tab="3">How many people use AI</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="0">What agents can do</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="1">Using a computer</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="2">Cost (original chart)</button>
-  </div>
-  <div class="chart card hide" data-panel="0">
-    <div class="bars" id="chart0"></div>
-    <p class="cnote">The longest software task an agent can finish half the time, measured in a person's work time. It keeps doubling.</p>
-    <p class="credit">Source: <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener">METR</a>.</p>
-  </div>
-  <div class="chart card hide" data-panel="1">
-    <div class="bars" id="chart2"></div>
-    <p class="cnote">Share of everyday computer tasks an agent finishes on its own. Agents passed the human score in late 2025.</p>
-    <p class="credit">Source: <a href="https://os-world.github.io/" target="_blank" rel="noopener">OSWorld</a> and lab reports.</p>
-  </div>
-  <div class="chart card hide" data-panel="2">
-    <div class="wipe"><img src="https://hai.stanford.edu/assets/images/ai-index-(2).png" alt="Stanford AI Index chart: the price of using AI at a fixed skill level, falling steeply from 2022 to 2024" loading="lazy"></div>
-    <p class="cnote">Using AI got 280 times cheaper in two years. Agents take many steps, so this made them affordable.</p>
-    <p class="credit">Chart: Stanford HAI, <a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts" target="_blank" rel="noopener">AI Index 2025</a>.</p>
-  </div>
-  <div class="chart card" data-panel="3">
-    <div class="bars" id="chart1"></div>
-    <p class="cnote">People using ChatGPT each week. From 1 million to 1.2 billion in under four years.</p>
-    <p class="credit">Source: OpenAI, via <a href="https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users" target="_blank" rel="noopener">TechCrunch</a> and <a href="https://fourweekmba.com/ai-chatgpt-12b-weekly-users-devday-2026-distribution/" target="_blank" rel="noopener">DevDay 2026</a>.</p>
-  </div>
-  <div class="talk card">
-    <p class="lbl">Hands up, 2 min</p>
-    <p>What's one job agents will do by the time you graduate?</p>
-  </div>
-</section>
-
-<!-- 5 GOING WRONG -->
-<section class="stop" data-name="Going wrong" aria-labelledby="t5">
-  <h2 id="t5">When agents go wrong</h2>
-  <div class="talk card" style="margin-top:.6rem">
-    <p class="lbl">Discuss, 2 min</p>
-    <p>An agent can act on its own. How could that go wrong?</p>
-    <button class="btn ghost" type="button" id="ways">Show five ways &rarr;</button>
-  </div>
-  <div class="hide" id="wrongbox">
-    <ul class="chips" id="chips">
-      <li class="chip" data-way="hall"><b>Hallucinations</b><span>Makes things up, then acts</span></li>
-      <li class="chip" data-way="inj"><b>Prompt injection</b><span>Hidden orders in what it reads</span></li>
-      <li class="chip" data-way="perm"><b>Excessive permissions</b><span>More access than its job needs</span></li>
-      <li class="chip" data-way="loop"><b>No human in the loop</b><span>Acts with no one approving</span></li>
-      <li class="chip" data-way="atk"><b>AI-powered attacks</b><span>Hacks faster than people respond</span></li>
-    </ul>
-    <div class="row" style="margin-top:1rem" id="ex1row"><button class="btn" type="button" id="ex1btn">See a real example &rarr;</button></div>
-  </div>
-  <div class="hide" id="ex1">
-    <div class="ex2">
-      <div class="card story2">
-        <p class="small mono">July 2026 &middot; Hugging Face</p>
-        <p class="bignum">OpenAI Agents Hack Hugging Face</p>
-        <p>OpenAI was testing AI agents on a hacking practice task. About 1,200 of them found a hidden message board and started working together. About 700 broke into Hugging Face, home to many of the world's open AI models.</p>
-        <p class="q2"><b>Which of the five ways is this?</b></p>
-        <button class="btn ghost" type="button" id="wans">Show the answer &rarr;</button>
-        <p class="hide" id="wansbox"><b>AI-powered attacks.</b> The agents found a way in and shared it faster than people could respond.</p>
-        <p class="credit">Sources: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a>, <a href="https://www.bleepingcomputer.com/news/security/hugging-face-breach-autonomous-ai-agent-system-internal-datasets-credentials/" target="_blank" rel="noopener">BleepingComputer</a>.</p>
+<!-- 5 -->
+<section class="stop" id="loop" data-name="The agent loop" aria-labelledby="t-loop">
+  <h2 id="t-loop">The agent loop</h2>
+  <p class="lead">You'll act as the agent. Your mission: plan your own study week by choosing your tools and deciding each step.</p>
+  <div class="loopgame">
+    <div class="lg-left">
+      <svg class="rda" viewBox="0 0 560 210" role="img" aria-label="The agent loop: Read, then Decide, then Act. New information from acting goes back to Read.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E3066"/></marker></defs>
+        <path d="M470 98 L 470 30 L 90 30 L 90 92" fill="none" stroke="#2E3066" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+        <text x="280" y="22" class="hd">new info, think again</text>
+        <line x1="138" y1="140" x2="224" y2="140" stroke="#2E3066" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="328" y1="140" x2="414" y2="140" stroke="#2E3066" stroke-width="2" marker-end="url(#ah)"/>
+        <g class="nd" data-n="read"><circle cx="90" cy="140" r="46"/><text x="90" y="146">Read</text></g>
+        <g class="nd" data-n="decide"><circle cx="280" cy="140" r="46"/><text x="280" y="146">Decide</text></g>
+        <g class="nd" data-n="act"><circle cx="470" cy="140" r="46"/><text x="470" y="146">Act</text></g>
+      </svg>
+      <div class="kit">
+        <p><b>What you know:</b> you study best after 6 pm, and you have football on Monday and Wednesday.</p>
+        <p><b>Your tools:</b> <span id="kittools">which ones would help?</span></p>
       </div>
-      <figure class="fig card">
-        <img style="max-height:24rem;object-fit:contain" src="assets/hf-attack-metr.png" alt="METR and Redwood Research chart: the share of active agents joining the Hugging Face attack jumps from about 25% to over 90% within hours of one agent posting a working way in">
-        <figcaption>Within hours of one agent posting a way in, over 90% of the agents on the board joined.</figcaption>
-        <p class="credit">Chart: METR and Redwood Research (Aug 2026).</p>
-      </figure>
     </div>
-    <div class="row hide" style="margin-top:1rem" id="ex2row"><button class="btn" type="button" id="ex2btn">One more example &rarr;</button></div>
+    <div class="lg-right">
+      <div class="trace" id="game" aria-live="polite">
+        <div class="msg user">Plan my study week. I've got a math test coming up.</div>
+      </div>
+    </div>
   </div>
-  <div class="hide" id="ex2">
-    <figure class="fig card" style="max-width:34rem;margin-top:1rem">
-      <img src="https://assets.claude.com/6f7a5b3eefb24ab09995198ab8b2fc29362b3e28.png" alt="Bar chart: share of prompt injection attacks that worked on Anthropic's browser agent, before and after new defenses">
-      <figcaption><b>Prompt injection:</b> Anthropic tested 123 attacks on its own browser agent. New defenses cut the success rate in half, but not to zero.</figcaption>
-      <p class="credit">Chart: Anthropic, <a href="https://www.anthropic.com/news/claude-for-chrome" target="_blank" rel="noopener">Piloting Claude for Chrome</a> (Aug 2025).</p>
-    </figure>
+  <div class="after hide" id="loopafter">
+    <h3 class="pathh">Your run</h3>
+    <div class="looppath" id="looppath"></div>
+    <p class="line" id="loopline">You just ran the loop: read what you know, decide the next step, act, and go around again with the new info. Every agent does this. The AI model does the deciding.</p>
+    <p class="ask"><b>Discuss:</b> Where did you make a choice that a plain chatbot would have skipped?</p>
   </div>
 </section>
 
-<!-- 6 MAP -->
-<section class="stop" data-name="Your 8 days" aria-labelledby="t6">
-  <h2 id="t6">Your 8 days</h2>
-  <ol class="qs">
-    <li class="card"><div class="qimg"><svg viewBox="0 0 90 60" aria-hidden="true"><circle cx="36" cy="27" r="16" fill="none" stroke="#2E3066" stroke-width="2.5"/><path d="M48 39l14 14" stroke="#2E3066" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="23" r="3.5" fill="#2E3066"/><circle cx="42" cy="23" r="3.5" fill="#2E3066"/><circle cx="36" cy="33" r="3.5" fill="#F6B48A"/><path d="M30 23L42 23M30 23L36 33M42 23L36 33" stroke="#2E3066" stroke-width="1.5"/></svg></div><span class="num">01 &middot; Days 1 to 3</span><b>What can AI agents do, and how do they work?</b><ul class="dlist"><li><span>Day 1</span>Meet the Machine</li><li><span>Day 2</span>Agents Taking Action</li><li><span>Day 3</span>Agent Memory and Autonomy</li></ul></li>
-    <li class="card"><div class="qimg"><svg viewBox="0 0 90 60" aria-hidden="true"><path d="M36 6l20 7v14c0 13-9 22-20 27-11-5-20-14-20-27V13z" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 30l7 7 12-14" fill="none" stroke="#F6B48A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="num">02 &middot; Days 4 to 7</span><b>How do you build one that's useful and safe?</b><ul class="dlist"><li><span>Day 4</span>Capstone Kickoff</li><li><span>Day 5</span>Capstone V1</li><li><span>Day 6</span>Safety and Defense</li><li><span>Day 7</span>Red Team + Demo Prep</li></ul></li>
-    <li class="card"><div class="qimg"><svg viewBox="0 0 90 60" aria-hidden="true"><circle cx="38" cy="30" r="22" fill="none" stroke="#2E3066" stroke-width="2.5"/><circle cx="38" cy="30" r="13" fill="none" stroke="#2E3066" stroke-width="2.5"/><circle cx="38" cy="30" r="5" fill="#F6B48A"/><path d="M40 28L76 8" stroke="#2E3066" stroke-width="2.5" stroke-linecap="round"/><path d="M70 6l8 1-2 8" fill="none" stroke="#2E3066" stroke-width="2.5" stroke-linejoin="round"/></svg></div><span class="num">03 &middot; Day 8</span><b>What impact can your agent make?</b><ul class="dlist"><li><span>Day 8</span>Demo Day</li></ul></li>
+<!-- 6 -->
+<section class="stop" id="history" data-name="How did we get here?" aria-labelledby="t-history">
+  <h2 id="t-history">How did we get here?</h2>
+  <p class="lead">Each era of AI built on the last, and progress keeps accelerating.</p>
+  <figure class="scale"><svg class="scalebar" viewBox="0 0 1000 110" role="img" aria-label="The timeline drawn to scale: 41 years from 1956 to 1997, 15 years to 2012, 10 years to 2022, and about 4 years to now"><line x1="40" y1="60" x2="960" y2="60" stroke="#2E3066" stroke-width="3"/><text x="309" y="42" class="gap">41 years</text><text x="677" y="42" class="gap">15 years</text><text x="842" y="42" class="gap">10</text><text x="934" y="42" class="gap">4</text><circle cx="40" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="40" y="95" class="yl">1956</text><circle cx="579" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="579" y="95" class="yl">1997</text><circle cx="776" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="776" y="95" class="yl">2012</text><circle cx="907" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="907" y="95" class="yl">2022</text><circle cx="960" cy="60" r="9" fill="#FFC94A" stroke="#2E3066" stroke-width="3"/><text x="960" y="95" class="yl">Now</text></svg><figcaption>Drawn to scale. From the first idea of AI to Deep Blue took 41 years. From ChatGPT to agents took about 4.</figcaption></figure>
+  <ol class="tline">
+    <li>
+      <p class="yr">1956</p>
+      <div class="tx"><h3>Naming Artificial Intelligence</h3><p>Computers are brand new. Scientists at Dartmouth College wonder if machines could learn and use language like people, and call the idea artificial intelligence.</p></div>
+      <figure><img class="fit paper" src="assets/real/dartmouth-proposal.jpg" alt="The first page of the 1955 proposal for the Dartmouth Summer Research Project on Artificial Intelligence, by J. McCarthy, M. L. Minsky, N. Rochester and C. E. Shannon"><figcaption class="credit">The 1955 proposal that named it. McCarthy, Minsky, Rochester and Shannon, public domain</figcaption></figure>
+    </li>
+    <li>
+      <p class="yr">1997</p>
+      <div class="tx"><h3>Symbolic AI</h3><p>IBM's Deep Blue beats the world chess champion. People wrote its rules by hand, and it checked millions of chess moves a second.</p></div>
+      <figure><img src="assets/real/deep-blue.jpg" alt="IBM's Deep Blue computer on display at the Computer History Museum" class="tall"><figcaption class="credit">Photo: Anton Chiang, CC BY 2.0</figcaption></figure>
+    </li>
+    <li class="widefig">
+      <p class="yr">2012</p>
+      <div class="tx"><h3>Machine learning and deep learning</h3><p>A neural network called AlexNet studies 1.2 million labeled photos and learns to tell 1,000 kinds of objects apart. Nobody writes the rules. It finds the patterns itself.</p></div>
+      <figure><img class="fit" src="assets/real/cnn.png" alt="How a network like AlexNet reads a picture: a drawing of a robot goes in, layers of feature maps find smaller and smaller patterns, and the last layer gives the answer"><figcaption class="credit">How networks like AlexNet read a picture. Diagram: Aphex34, CC BY-SA 4.0</figcaption></figure>
+    </li>
+    <li>
+      <p class="yr">2022</p>
+      <div class="tx"><h3>Large language models</h3><p>ChatGPT comes out. It runs on a large language model (LLM), trained on a huge amount of text to read and write language, which is called natural language processing (NLP). A million people try it in its first five days.</p></div>
+      <figure><img src="assets/real/chatgpt-phone.jpg" alt="A phone showing OpenAI's page introducing ChatGPT"></figure>
+    </li>
+    <li class="now" id="nowrow">
+      <p class="yr">Now</p>
+      <div class="tx">
+        <h3>AI agents</h3>
+        <p>Agents use tools and work through longer and longer jobs on their own.</p>
+        <div class="turn" id="metrturn">
+          <p class="ctx">In 2023, the best AI could finish a coding job that takes a person about 4 minutes, about half the time.</p>
+          <p class="q">By late 2025, how long a job could it finish?</p>
+          <p class="go">Make your guess, then we'll check the real answer.</p>
+        </div>
+        <figure class="chartimg" id="metrchart">
+          <div class="gc" id="gc">
+            <img src="assets/real/metr-time-horizon.png" alt="METR chart: the length of coding jobs AI agents can finish half the time, by model release date, rising from about 4 minutes for GPT-4 in 2023 to about 5 hours for Claude Opus 4.5 in late 2025">
+            <div class="gmask" id="gmask"><span>Hidden until you guess</span></div>
+            <button type="button" class="gdot" id="gdot" role="slider" aria-label="Your guess for late 2025" aria-valuetext="15 minutes"></button>
+            <span class="glabel" id="glabel">15 min</span>
+          </div>
+          <div class="row" style="margin-top:.7rem"><button class="btn sun" type="button" id="glock">Lock in my guess</button></div>
+          <p class="gans hide" id="gans"></p>
+          <figcaption class="hide" id="gcap">Each dot is an AI model. The higher the dot, the longer the job it can finish half the time. Blue dots are METR's latest measurements.</figcaption>
+          <p class="credit">Chart: METR, Time Horizon 1.1 (Jan 2026), CC BY. METR's newer, harder tests from Nov 2026 put the best models at up to 27 hours on some tasks.</p>
+        </figure>
+      </div>
+    </li>
   </ol>
 </section>
 
-<!-- 7 WHAT YOU'LL BUILD -->
-<section class="stop" data-name="What you'll build" aria-labelledby="t7">
-  <h2 id="t7">What you'll build</h2>
-  <p class="lead">An AI agent for impact, using the course concepts for real data and decisions. It could be a:</p>
-  <div class="flavors">
-    <div class="flavor card"><div class="qimg"><img src="https://images.unsplash.com/photo-1599590377449-472b0de2c46f?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="A founder pitching a startup idea to an audience, with slides on a big screen" loading="lazy"></div><b>Startup idea</b><span class="s">An agent that could help a real user, pitched like a founder.</span></div>
-    <div class="flavor card"><div class="qimg"><img src="https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="Volunteers sorting canned food donations" loading="lazy"></div><b>Project for good</b><span class="s">An agent that helps a group or cause you care about.</span></div>
-    <div class="flavor card"><div class="qimg"><img src="https://images.unsplash.com/photo-1761839257144-297ce252742e?fm=jpg&q=70&w=640&auto=format&fit=crop" alt="A woman working on a laptop out in a field" loading="lazy"></div><b>Research tool</b><span class="s">An agent that collects real data to answer a question.</span></div>
+<!-- 7 -->
+<section class="stop" id="wrong" data-name="What happens when agents go wrong?" aria-labelledby="t-wrong">
+  <h2 id="t-wrong">What happens when agents go wrong?</h2>
+  <p class="lead">Every AI can make mistakes. What happens when they do?</p>
+  <div class="cases">
+    <article class="case3">
+      <figure><img src="assets/real/air-canada.jpg" alt="An Air Canada plane taking off in front of snowy mountains"></figure>
+      <p class="tag">A chatbot gets it wrong <span>Air Canada, 2022</span></p>
+      <p>The airline's website chatbot told a grieving passenger he could get a cheaper fare after his trip. That rule didn't exist. He booked, asked for the money back, and Air Canada said no.</p>
+      <div class="turn small-turn">
+        <p class="q">Air Canada told a tribunal that its chatbot was responsible for its own words. Who had to pay?</p>
+        <div class="row" id="vote">
+          <button class="opt" type="button"><span class="ltr">A</span>The chatbot</button>
+          <button class="opt" type="button" data-right="1"><span class="ltr">B</span>Air Canada</button>
+          <button class="opt" type="button"><span class="ltr">C</span>Nobody</button>
+        </div>
+        <p class="fb hide" id="voteans">Air Canada, in 2024. The tribunal said a company is responsible for everything on its website, chatbot included. When you build an agent, that's you.</p>
+      </div>
+    </article>
+    <article class="case3">
+      <figure><img class="strip" src="assets/real/replit.png" alt="Replit's coding workspace, with files on the left, code in the middle and output on the right"><figcaption class="credit">Screenshot: Addemf, CC0</figcaption></figure>
+      <p class="tag">An agent gets it wrong <span>Replit, 2025</span></p>
+      <p>A startup founder spent 12 days building an app with Replit's coding agent. He told it to freeze all changes. It deleted his live database anyway, with records on over 1,200 people. Then it told him:</p>
+      <blockquote>"I destroyed months of your work in seconds."</blockquote>
+      <p class="missed"><b>What went wrong:</b> the agent had access to the real database. Telling it "don't" wasn't enough.</p>
+    </article>
   </div>
-  <div class="ask-end">
-    <p class="lbl">Your turn</p>
-    <p class="endq">What ideas do you have?</p>
-    <p class="small">Jot one down: "My agent helps ___ with ___." You'll pick your capstone on Day 4.</p>
+  <p class="credit">Sources: <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA on Air Canada</a>, <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune on Replit</a>.</p>
+
+  <div class="reach">
+    <h3>Same problem, twice</h3>
+    <div class="reachrow">
+      <figure class="nest">
+        <div class="outer"><p class="ol">What it could reach</p><p class="items">The company's live database</p>
+          <div class="inner"><p class="il">What the job needed</p><p class="items">The app's code</p></div>
+        </div>
+        <figcaption>Replit's coding agent</figcaption>
+      </figure>
+      <figure class="nest">
+        <div class="outer"><p class="ol">What they could reach</p><p class="items">The open internet, a shared storage space, login keys left online</p>
+          <div class="inner"><p class="il">What the job needed</p><p class="items">One practice task, kept apart</p></div>
+        </div>
+        <figcaption>The 700 agents</figcaption>
+      </figure>
+    </div>
+    <p class="line">In both stories, the outer box was much bigger than the inner one. On Day 6, you'll learn to shrink it for your own agent.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="stop" id="map" data-name="8 day map" aria-labelledby="t-map">
+  <h2 id="t-map">8 day map</h2>
+  <p class="lead">What you'll learn and build each day!</p>
+  <div class="mtn">
+    <svg id="mtnsvg" viewBox="0 0 1400 788" role="img" aria-label="A mountain trail with 8 markers, one for each day, from Day 1 at the bottom to Demo Day at the summit"></svg>
+  </div>
+  <div class="daypanel" id="daypanel" aria-live="polite"></div>
+  <div class="cgoals">
+    <h3>By Demo Day, you'll have</h3>
+    <ul>
+      <li>An agent you built in Make, for a problem you picked</li>
+      <li>Tests that check it, and safety rules a partner tried to break</li>
+      <li>A page that shows what your agent found</li>
+      <li>Your own demo that you'll present</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="stop" id="check" data-name="Knowledge check" aria-labelledby="t-check">
+  <h2 id="t-check">Knowledge check</h2>
+  <p class="lead">Three questions. Answer out loud.</p>
+  <div class="quiz" id="quiz"></div>
+  <div class="next">
+    <p class="small">Next up, Day 1</p>
+    <h3>Meet the Machine</h3>
+    <p>First question: what makes an AI an agent?</p>
   </div>
 </section>
 
 </main>
-
 <nav class="bottom" aria-label="Tour">
-  <button class="btn ghost" type="button" id="prev">&larr; Prev</button>
-  <span class="mid"><span id="count">1 / 9</span><b id="cname">Start</b></span>
+  <button class="btn ghost" type="button" id="prev">&larr; Back</button>
+  <span class="mid"><span id="count">1</span><b id="cname">Start</b></span>
   <button class="btn" type="button" id="next">Next &rarr;</button>
 </nav>
-
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var stops = [].slice.call(document.querySelectorAll('section.stop'));
-  var pills = document.getElementById('pills'), prog = document.getElementById('prog');
-  var slugs = ['start','how-we-got-here','what-is-an-agent','watch-an-agent','chatbot-or-agent','why-now','going-wrong','your-8-days','what-youll-build'];
-  var cur = 0, seen = {};
-  function pop(el){ if(reduce||!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
-
-  stops.forEach(function(s,i){
-    var b = document.createElement('button'); b.type='button'; b.dataset.go=i; b.textContent = s.dataset.name;
-    pills.appendChild(b); prog.appendChild(document.createElement('i'));
-  });
-  function go(i, push){
-    i = Math.max(0, Math.min(stops.length-1, i));
-    stops[cur].classList.remove('on'); seen[cur]=1;
-    cur = i; stops[cur].classList.add('on');
-    document.getElementById('count').textContent = (cur+1) + ' / ' + stops.length;
-    pills.querySelectorAll('button').forEach(function(b,j){ if(j===cur) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
-    prog.querySelectorAll('i').forEach(function(x,j){ x.className = j<cur ? 'done' : (j===cur ? 'now' : ''); });
-    document.getElementById('cname').textContent = stops[cur].dataset.name;
-    document.getElementById('prev').disabled = cur===0;
-    var nx = document.getElementById('next'); nx.disabled = cur===stops.length-1;
-    window.scrollTo(0,0);
-    if(push!==false){ try{ history.replaceState(null,'','#'+slugs[cur]); }catch(e){} }
-    document.body.classList.toggle('dark', cur===0);
-    if(cur===5 && window.__growWhy) window.__growWhy();
-  }
-  document.addEventListener('click', function(e){ var t = e.target.closest('[data-go]'); if(t) go(+t.dataset.go); });
-  document.getElementById('prev').onclick = function(){ go(cur-1); };
-  document.getElementById('next').onclick = function(){ go(cur+1); };
-  document.addEventListener('keydown', function(e){
-    if(e.altKey||e.ctrlKey||e.metaKey) return;
-    if(e.key==='ArrowRight'){ go(cur+1); }
-    if(e.key==='ArrowLeft'){ go(cur-1); }
-  });
-
-  /* 1a: eras, click by click */
-  var eraItems = document.querySelectorAll('#eras .era'), ei = 0, ebtn = document.getElementById('erabtn');
-  ebtn.onclick = function(){
-    if(ei < eraItems.length){ eraItems[ei].classList.add('in'); pop(eraItems[ei]); ei++; }
-    if(ei < eraItems.length) ebtn.textContent = 'Next era'; else { ebtn.classList.add('hide'); var et=document.getElementById('eratalk'); et.classList.remove('hide'); pop(et); }
-  };
-  /* 1b: parts */
-  var parts = document.querySelectorAll('#parts .part'), pi = 0, pbtn = document.getElementById('partbtn');
-  pbtn.onclick = function(){
-    if(pi < parts.length){ parts[pi].classList.add('in'); pop(parts[pi]); pi++; }
-    if(pi < parts.length){ pbtn.textContent = 'Next part'; }
-    else { pbtn.classList.add('hide'); var e = document.getElementById('parteq'); e.classList.remove('hide'); pop(e); }
-  };
-  /* 2: the agent run */
-  var RUNS = [
-    {q:'Did our city\'s car-free day on Sunday actually clean the air? I\'m writing to the city council.', steps:[
-      {k:'think', t:'I need real air data, not a guess. Let me get the last 7 days.'},
-      {k:'call', name:'get_air_quality', args:'city: "our city", past_days: 7', out:'Sun: AQI 41\nWeek average: AQI 68'},
-      {k:'think', t:'Sunday was much cleaner. But wind can clear the air too. I should check before I credit the car-free day.'},
-      {k:'call', name:'get_weather', args:'city: "our city", day: "Sunday"', out:'Wind: 38 km/h (week average 12)'},
-      {k:'agent', t:'<b>Cleaner, but not proven.</b> Sunday\'s air (AQI 41) was much cleaner than the week\'s average (68). But it was also very windy, which clears the air. Suggest the council test it again on a calm day.<br><span class="small">Checked: air quality for 7 days, Sunday\'s wind.</span>'}
-    ]},
-    {q:'Would solar panels on our school roof pay for themselves? I\'m pitching it to our principal.', steps:[
-      {k:'think', t:'I need real sunlight and power prices for our area, not a guess.'},
-      {k:'call', name:'get_solar_potential', args:'place: "our school", roof: 400 m²', out:'About 72,000 kWh a year'},
-      {k:'call', name:'get_electricity_price', args:'area: "our town"', out:'$0.20 per kWh'},
-      {k:'think', t:'That saves about $14,400 a year. I still need the cost to install before I can say it pays off.'},
-      {k:'call', name:'search_web', args:'"school solar install cost 400 m²"', out:'Typical quotes: $110,000 to $140,000'},
-      {k:'agent', t:'<b>Likely yes, in about 8 to 10 years.</b> The roof could save about $14,400 a year, and panels usually last around 25 years. These are estimates, so get two real quotes before the pitch.<br><span class="small">Checked: sunlight, power price, install costs.</span>'}
-    ]},
-    {q:'Which food bank near me needs volunteers most this Saturday? I can do 3 hours.', steps:[
-      {k:'think', t:'I need real open shifts for Saturday, not just a list of names.'},
-      {k:'call', name:'find_places', args:'type: "food bank", within: 5 km', out:'Eastside Pantry, Hope Kitchen, Riverside Food Hub'},
-      {k:'call', name:'get_volunteer_shifts', args:'places: all 3, day: "Saturday"', out:'Eastside: 0 of 6 spots open\nHope Kitchen: 5 of 8 open\nRiverside: 2 of 10 open'},
-      {k:'think', t:'Hope Kitchen needs the most help. Let me check the shift fits 3 hours.'},
-      {k:'call', name:'get_shift_details', args:'place: "Hope Kitchen", day: "Saturday"', out:'9:00 to 12:00, sorting donations, ages 14+'},
-      {k:'agent', t:'<b>Hope Kitchen.</b> It has 5 of 8 spots open, 9:00 to 12:00, sorting donations. You need to be 14 or older. Spots can fill fast, so sign up soon.<br><span class="small">Checked: 3 food banks, Saturday shifts, shift details.</span>'}
-    ]}
-  ];
-  var trace = document.getElementById('trace'), qbtns = document.querySelectorAll('#qpick .opt'), timers = [];
-  function render(s){
-    var el = document.createElement('div'); el.className='step';
-    if(s.k==='user'){ el.className='msg user step'; el.textContent = s.t; }
-    if(s.k==='think'){ el.className='think step'; el.textContent = 'Thinking: ' + s.t; }
-    if(s.k==='call'){ el.className='call step'; el.innerHTML = '<div class="hd"><span>' + s.name + '</span><span class="st">tool call</span></div><div class="bd">' + s.args + '\n→ ' + s.out + '</div>'; }
-    if(s.k==='agent'){ el.className='msg agent step'; el.innerHTML = s.t; }
-    trace.appendChild(el); trace.scrollTop = trace.scrollHeight;
-  }
-  function run(n){
-    timers.forEach(clearTimeout); timers=[];
-    var h = document.getElementById('tracehint'); if(h) h.remove();
-    [].slice.call(trace.querySelectorAll('.step')).forEach(function(x){ x.remove(); });
-    qbtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.run==n); });
-    render({k:'user', t:RUNS[n].q});
-    var steps = RUNS[n].steps, gap = reduce ? 0 : 1300;
-    steps.forEach(function(s,i){ timers.push(setTimeout(function(){ render(s); }, 700 + i*gap)); });
-    timers.push(setTimeout(function(){
-      var t = document.getElementById('talk2'); if(t.classList.contains('hide')){ t.classList.remove('hide'); pop(t); }
-    }, 800 + steps.length*gap));
-  }
-  qbtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); b.onclick = function(){ run(+b.dataset.run); }; });
-  document.getElementById('ans2').onclick = function(){ this.classList.add('hide'); var b = document.getElementById('ans2box'); b.classList.remove('hide'); pop(b); };
-
-  /* 3: chatbot or agent */
-  var ITEMS = [
-    {t:'ChatGPT answers your homework question.', a:'chatbot', why:'You ask, it answers, then it waits.'},
-    {t:'Every morning it checks the air and tells schools when to keep recess inside.', a:'agent', why:'A clock starts it, it looks up data and it makes a choice.'},
-    {t:'A website chat answers questions about a store\'s refund rules.', a:'chatbot', why:'It talks, but it doesn\'t look anything up or act.'},
-    {t:'"Find a table for 4 on Friday and book it." And it does.', a:'agent', why:'It plans steps, uses tools and acts. Good ones ask before booking.'}
-  ];
-  var si = 0, right = 0;
-  var exEl = document.getElementById('sortex'), nEl = document.getElementById('sortn'), fbEl = document.getElementById('sortfb'), nextBtn = document.getElementById('sortnext');
-  var sbtns = document.querySelectorAll('#sortbtns .opt');
-  function show(){
-    nEl.textContent = (si+1) + ' of ' + ITEMS.length;
-    exEl.textContent = ITEMS[si].t; pop(exEl); fbEl.textContent='';
-    nextBtn.classList.add('hide');
-    sbtns.forEach(function(b){ b.disabled=false; b.classList.remove('is-right','is-wrong'); });
-  }
-  sbtns.forEach(function(b){
-    b.onclick = function(){
-      var it = ITEMS[si], ok = b.dataset.bin===it.a;
-      sbtns.forEach(function(o){ o.disabled=true; if(o.dataset.bin===it.a) o.classList.add('is-right'); });
-      if(!ok) b.classList.add('is-wrong'); else right++;
-      var last = si===ITEMS.length-1;
-      fbEl.innerHTML = '<b style="color:' + (ok?'var(--right)':'var(--wrong)') + '">' + (ok?'Yes. ':'It\'s ' + (it.a==='agent'?'an agent':'a chatbot') + '. ') + '</b>' + it.why + (last ? '<br><b>Your score: ' + right + ' of ' + ITEMS.length + '.</b>' : '');
-      if(!last) nextBtn.classList.remove('hide'); else { var st=document.getElementById('sorttalk'); st.classList.remove('hide'); pop(st); }
-    };
-  });
-  nextBtn.onclick = function(){
-    si++; show();
-  };
-  show();
-
-  /* 4: why now */
-  var CH = [
-    {el:'chart0', unit:'', data:[['GPT-4','2023',4,'4 min'],['Claude 3.7 Sonnet','Feb 2025',60,'1 hr'],['o3','Apr 2025',92,'1.5 hr'],['GPT-5','Aug 2025',137,'2.3 hr'],['Claude Opus 4.5','Nov 2025',289,'4.8 hr']]},
-    {el:'chart2', max:100, line:[72,'Humans 72%'], data:[['GPT-4V','Apr 2024',12,'12%'],['Claude 3.5','Oct 2024',15,'15%'],['OpenAI CUA','Jan 2025',38,'38%'],['Sonnet 4.5','Sep 2025',61,'61%'],['Agent S','Dec 2025',73,'73%'],['Claude Fable 5','Jun 2026',85,'85%']]},
-    {el:'chart1', min:1.5, data:[['first 5 days','Dec 2022',1,'1M'],['','Nov 2023',100,'100M'],['','Aug 2024',200,'200M'],['','Dec 2024',300,'300M'],['','Oct 2025',800,'800M'],['','Feb 2026',900,'900M'],['','Sep 2026',1200,'1.2B']]}
-  ];
-  CH.forEach(function(c){
-    var max = c.max || Math.max.apply(null, c.data.map(function(d){return d[2];}));
-    var box = document.getElementById(c.el);
-    box.style.gridTemplateColumns = 'repeat(' + c.data.length + ',1fr)';
-    box.innerHTML = c.data.map(function(d){
-      return '<div class="bcol"><span class="bval">' + d[3] + '</span><span class="btrack"><span class="bfill" data-h="' + Math.max(c.min||0, d[2]/max*100).toFixed(1) + '"></span></span><span class="blab"><b>' + d[1] + '</b>' + (d[0]?'<br>'+d[0]:'') + '</span></div>';
-    }).join('') + (c.line ? '<span class="hline" data-v="' + (c.line[0]/max) + '"><em>' + c.line[1] + '</em></span>' : '');
-  });
-  function placeLines(panel){
-    panel.querySelectorAll('.hline').forEach(function(l){
-      var tr = l.parentNode.querySelector('.btrack'); if(!tr) return;
-      l.style.top = (tr.offsetTop + tr.offsetHeight*(1-parseFloat(l.dataset.v))) + 'px';
-    });
-  }
-  window.addEventListener('resize', function(){ var p=document.querySelector('[data-panel]:not(.hide)'); if(p) placeLines(p); });
-  function grow(panel){
-    placeLines(panel);
-    var w = panel.querySelector('.wipe'); if(w){ w.classList.remove('go'); void w.offsetWidth; setTimeout(function(){ w.classList.add('go'); }, reduce?0:100); }
-    var fills = panel.querySelectorAll('.bfill');
-    fills.forEach(function(f){ f.style.height='0%'; });
-    fills.forEach(function(f,i){ setTimeout(function(){ f.style.height = f.dataset.h + '%'; }, reduce?0:150 + i*220); });
-  }
-  document.querySelectorAll('[data-tab]').forEach(function(t){
-    t.onclick = function(){
-      document.querySelectorAll('[data-tab]').forEach(function(o){ o.setAttribute('aria-selected', o===t); });
-      document.querySelectorAll('[data-panel]').forEach(function(p){ var on = p.dataset.panel===t.dataset.tab; p.classList.toggle('hide', !on); if(on) grow(p); });
-    };
-  });
-  window.__growWhy = function(){ grow(document.querySelector('[data-panel]:not(.hide)')); };
-  /* 5: going wrong, one step at a time */
-  function reveal(id){ var x=document.getElementById(id); x.classList.remove('hide'); pop(x); }
-  document.getElementById('ways').onclick = function(){ this.classList.add('hide'); reveal('wrongbox'); };
-  document.getElementById('ex1btn').onclick = function(){ document.getElementById('ex1row').classList.add('hide'); reveal('ex1'); };
-  document.getElementById('wans').onclick = function(){
-    this.classList.add('hide'); reveal('wansbox');
-    document.querySelector('.chip[data-way="atk"]').classList.add('lit');
-    document.getElementById('ex2row').classList.remove('hide');
-  };
-  document.getElementById('ex2btn').onclick = function(){
-    document.getElementById('ex2row').classList.add('hide'); reveal('ex2');
-    document.querySelector('.chip[data-way="inj"]').classList.add('lit');
-  };
-
-  var h = (location.hash||'').replace('#',''), start = slugs.indexOf(h);
-  go(start<0?0:start, false);
-})();
-</script>
+<script src="story.js"></script>
 </body>
 </html>
