@@ -75,9 +75,9 @@
       {t:'Check the calendar', ok:1},
       {t:'Answer now: "Study an hour every night"', why:'You don\'t know when the test is yet.'},
       {t:'Check the weather', why:'The weather won\'t tell you anything about a math test.'}],
-     tool:'calendar', out:'Math test: Thursday\nFootball: Monday and Wednesday, 4 to 6 pm', read:'The test is Thursday. That leaves three evenings.'},
+     tool:'calendar', out:'Math test: Thursday\nFootball: Monday and Wednesday, 4 to 6 pm', read:'The test is Thursday. That leaves a few evenings.'},
     {q:'What next?', opts:[
-      {t:'Write the plan now', why:'You could. But teachers move tests, and checking takes a second.'},
+      {t:'Write the plan now', why:'You could, but teachers move tests. Checking takes a second.'},
       {t:'Check the class page for updates', ok:1},
       {t:'Text a friend to ask', why:'You can only use the tools you have. Look at your list.'}],
      tool:'class page', out:'Update: the test moved to Tuesday', read:'Tuesday! Only two evenings left, so the plan has to change.'},
@@ -189,14 +189,14 @@
 
   /* your 8 days: the mountain */
   var DAYS = [
-    ['Meet the Machine','Model and instructions','How a language model learns, why it can be confidently wrong, and how to write instructions that work.','Your first agent in Make, with a strategy for the Trust Game. It plays your classmates\' agents in the Arena.'],
+    ['Meet the Machine','Model and Instructions','How a language model learns, why it can be confidently wrong, and how to write instructions that work.','Your first agent in Make, with a strategy for the Trust Game. Tomorrow it plays your classmates\' agents in the Arena.'],
     ['Agents Taking Action','Tools','The agent loop, and how an agent calls a tool to look things up.','A drinks-stand agent that checks the real weather before it decides what to sell.'],
-    ['Agent Memory and Autonomy','Trigger and memory','How an agent starts on its own and remembers between runs, and when a workflow is enough.','A scheduled job that runs tonight and saves notes for tomorrow.'],
+    ['Agent Memory and Autonomy','Trigger and Memory','How an agent starts on its own and remembers between runs, and when a workflow is enough.','A scheduled job that runs tonight and saves notes for tomorrow.'],
     ['Capstone Kickoff','Choice','How to pick a real problem and plan an agent for it.','The first version of your own agent, making one real choice.'],
     ['Capstone, version one','Output','How to put your agent\'s answer where people will see it.','A page that shows what your agent found. You reach Level 2.'],
     ['Agent Safety and Defense','Human check','The three risky things, and five ways to defend against them.','Safety rules, attack tests and a human check. You reach Level 3, so it can run on its own.'],
     ['Red Team and Demo Prep','Human check','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
-    ['Demo Day','The whole agent','What everyone else built.','Your own demo that you\'ll present, then questions from the room.']
+    ['Demo Day','The whole agent','What everyone else built.','A demo you\'ll present, followed by questions from the room.']
   ];
   var PARTS = [['Model','Instructions'],['Tools'],['Trigger','Memory'],['Choice'],['Output'],['Human check'],['Human check'],['Trigger','Model','Instructions','Tools','Memory','Choice','Output','Human check']];
   var PTS = [[320,632],[462,583],[574,624],[832,575],[719,497],[619,424],[517,281],[646,126]];

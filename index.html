@@ -20,7 +20,7 @@
 <section class="stop" id="start" data-name="Start" aria-labelledby="t-start">
   <div class="hero">
     <h1 id="t-start">Agentic AI for Impact</h1>
-    <p class="sub">How do AI agents work, and how could you build your own towards a real problem of your choice?</p>
+    <p class="sub">How do AI agents work, and how could you build your own to tackle a real problem you choose?</p>
     <figure class="chain" aria-label="The parts of an agent, in the order a run goes through them. A trigger starts it. Inside your agent: model, instructions, tools, memory and choice, which go around in a loop. Then output, and a human check.">
       <div class="ch"><b>Trigger</b></div>
       <span class="ca" aria-hidden="true"></span>
@@ -153,7 +153,7 @@
   <div class="after hide" id="loopafter">
     <h3 class="pathh">Your run</h3>
     <div class="looppath" id="looppath"></div>
-    <p class="line" id="loopline">You just ran the loop: read what you know, decide the next step, act, and go around again with the new info. Every agent does this. The AI model does the deciding.</p>
+    <p class="line" id="loopline">You just ran the loop: Read what you know, Decide what to do next, Act, then repeat with the new info. Every agent does this. The AI model decides.</p>
     <p class="ask"><b>Discuss:</b> Where did you make a choice that a plain chatbot would have skipped?</p>
   </div>
 </section>
@@ -162,7 +162,7 @@
 <section class="stop" id="history" data-name="How did we get here?" aria-labelledby="t-history">
   <h2 id="t-history">How did we get here?</h2>
   <p class="lead">Each era of AI built on the last, and progress keeps accelerating.</p>
-  <figure class="scale"><svg class="scalebar" viewBox="0 0 1000 110" role="img" aria-label="The timeline drawn to scale: 41 years from 1956 to 1997, 15 years to 2012, 10 years to 2022, and about 4 years to now"><line x1="40" y1="60" x2="960" y2="60" stroke="#2E3066" stroke-width="3"/><text x="309" y="42" class="gap">41 years</text><text x="677" y="42" class="gap">15 years</text><text x="842" y="42" class="gap">10</text><text x="934" y="42" class="gap">4</text><circle cx="40" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="40" y="95" class="yl">1956</text><circle cx="579" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="579" y="95" class="yl">1997</text><circle cx="776" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="776" y="95" class="yl">2012</text><circle cx="907" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="907" y="95" class="yl">2022</text><circle cx="960" cy="60" r="9" fill="#FFC94A" stroke="#2E3066" stroke-width="3"/><text x="960" y="95" class="yl">Now</text></svg><figcaption>Drawn to scale. From the first idea of AI to Deep Blue took 41 years. From ChatGPT to agents took about 4.</figcaption></figure>
+  <figure class="scale"><svg class="scalebar" viewBox="0 0 1000 110" role="img" aria-label="The timeline drawn to scale: 41 years from 1956 to 1997, 15 years to 2012, 10 years to 2022, and about 4 years to now"><line x1="40" y1="60" x2="960" y2="60" stroke="#2E3066" stroke-width="3"/><text x="309" y="42" class="gap">41 years</text><text x="677" y="42" class="gap">15 years</text><text x="842" y="42" class="gap">10</text><text x="934" y="42" class="gap">4</text><circle cx="40" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="40" y="95" class="yl">1956</text><circle cx="579" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="579" y="95" class="yl">1997</text><circle cx="776" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="776" y="95" class="yl">2012</text><circle cx="907" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="907" y="95" class="yl">2022</text><circle cx="960" cy="60" r="9" fill="#FFC94A" stroke="#2E3066" stroke-width="3"/><text x="960" y="95" class="yl">Now</text></svg><figcaption>To scale: 41 years from the first idea of AI to Deep Blue. About 4 from ChatGPT to agents.</figcaption></figure>
   <ol class="tline">
     <li>
       <p class="yr">1956</p>
@@ -190,7 +190,7 @@
         <h3>AI agents</h3>
         <p>Agents use tools and work through longer and longer jobs on their own.</p>
         <div class="turn" id="metrturn">
-          <p class="ctx">In 2023, the best AI could finish a coding job that takes a person about 4 minutes, about half the time.</p>
+          <p class="ctx">In 2023, the best AI had a roughly 50% chance of doing a coding job that takes a person about 4 minutes.</p>
           <p class="q">By late 2025, how long a job could it finish?</p>
           <p class="go">Make your guess, then we'll check the real answer.</p>
         </div>
@@ -203,7 +203,7 @@
           </div>
           <div class="row" style="margin-top:.7rem"><button class="btn sun" type="button" id="glock">Lock in my guess</button></div>
           <p class="gans hide" id="gans"></p>
-          <figcaption class="hide" id="gcap">Each dot is an AI model. The higher the dot, the longer the job it can finish half the time. Blue dots are METR's latest measurements.</figcaption>
+          <figcaption class="hide" id="gcap">Each dot is an AI model. Higher dots mean longer jobs with a 50% success rate. Blue dots are METR's latest measurements.</figcaption>
           <p class="credit">Chart: METR, Time Horizon 1.1 (Jan 2026), CC BY. METR's newer, harder tests from Nov 2026 put the best models at up to 27 hours on some tasks.</p>
         </figure>
       </div>
@@ -251,18 +251,18 @@
       </figure>
       <figure class="nest">
         <div class="outer"><p class="ol">What they could reach</p><p class="items">The open internet, a shared storage space, login keys left online</p>
-          <div class="inner"><p class="il">What the job needed</p><p class="items">One practice task, kept apart</p></div>
+          <div class="inner"><p class="il">What the job needed</p><p class="items">One isolated practice task</p></div>
         </div>
         <figcaption>The 700 agents</figcaption>
       </figure>
     </div>
-    <p class="line">In both stories, the outer box was much bigger than the inner one. On Day 6, you'll learn to shrink it for your own agent.</p>
+    <p class="line">In both stories, the outer box was much bigger than the inner one. On Day 6, you'll learn to limit your agent's access.</p>
   </div>
 </section>
 
 <!-- 8 -->
-<section class="stop" id="map" data-name="8 day map" aria-labelledby="t-map">
-  <h2 id="t-map">8 day map</h2>
+<section class="stop" id="map" data-name="8-day map" aria-labelledby="t-map">
+  <h2 id="t-map">8-day map</h2>
   <p class="lead">What you'll learn and build each day!</p>
   <div class="mtn">
     <svg id="mtnsvg" viewBox="0 0 1400 788" role="img" aria-label="A mountain trail with 8 markers, one for each day, from Day 1 at the bottom to Demo Day at the summit"></svg>
