@@ -390,3 +390,5 @@ details.more .qa{padding:.8rem 1rem 1rem}
 .call .hd{display:flex;align-items:center}
 .call .hd .tico{background:#fff;padding:2px;width:1.25rem;height:1.25rem}
 .keyhint{font-size:.72rem;color:var(--soft);margin:.4rem 0 0}
+
+.rc .rbk img.rlogo{object-fit:contain;background:#fff;padding:1.4rem}

@@ -151,7 +151,7 @@
 
   /* what could go wrong: seven parts, flip for a real case */
   var RISKS = [
-    {p:'Trigger', x:'What starts it: a time, a message or a voice command.', r:'Starts when it shouldn\'t', img:'echo.jpg', cr:'Photo: Mack Male, CC BY-SA 2.0', s:'A TV anchor said "Alexa ordered me a dollhouse" on air. Echo speakers in viewers\' homes heard it and tried to order dollhouses.', w:'Amazon Alexa, 2017', d:'Day 3: you choose exactly what starts your agent.', src:['The Register','https://www.theregister.co.uk/2017/01/07/tv_anchor_says_alexa_buy_me_a_dollhouse_and_she_does/']},
+    {p:'Trigger', x:'What starts it: a time, a message or a button.', r:'Anyone can start it', logo:'cline.svg', cr:'Logo: Simple Icons, CC0', s:'An AI coding tool\'s agent ran every time anyone opened a bug report on GitHub. So any stranger could start it, including one hiding orders in the title.', w:'Cline, 2025', d:'Day 3: you choose who and what can start your agent.', src:['Adnan Khan','https://adnanthekhan.com/posts/clinejection/']},
     {p:'Model', x:'The AI that reads and decides.', r:'Makes things up, and sounds sure', img:'air-canada.jpg', cr:'', s:'Its website chatbot invented a refund rule for a grieving passenger. A tribunal made Air Canada pay.', w:'Air Canada, 2022', d:'Today: why a model sounds sure and can still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
     {p:'Instructions', x:'Your rules for how it behaves.', r:'Follows orders hidden in other text', img:'perplexity.jpg', cr:'Screenshot: PresoPoint, CC0', s:'Hidden words in a Reddit comment told Perplexity\'s AI browser to grab the user\'s email and a login code. It obeyed.', w:'Perplexity Comet, 2025', d:'Day 6: you attack your own agent with hidden orders.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
     {p:'Tools', x:'What it can use, like search or a calendar.', r:'Reaches more than the job needs', img:'hugging-face.jpg', cr:'Photo: Jernej Furman, CC BY 2.0', s:'Remember the 700 agents? The job was one practice challenge. They could reach a shared folder and the open internet.', w:'The 700 agents, 2026', d:'Day 6: you give your agent only the tools it needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
@@ -165,7 +165,7 @@
       var b = txt('button','rc'); b.type = 'button'; b.setAttribute('aria-pressed','false');
       var f = txt('span','rf'); f.appendChild(txt('b','',R.p)); f.appendChild(txt('span','rx',R.x)); f.appendChild(txt('span','rq','What could go wrong?')); b.appendChild(f);
       var k = txt('span','rbk');
-      var im = document.createElement('img'); im.src = 'assets/real/' + R.img; im.alt = ''; im.loading = 'lazy'; k.appendChild(im);
+      var im = document.createElement('img'); im.src = R.logo ? 'assets/logos/' + R.logo : 'assets/real/' + R.img; if(R.logo) im.className = 'rlogo'; im.alt = ''; im.loading = 'lazy'; k.appendChild(im);
       var body = txt('span','rbb');
       body.appendChild(txt('span','rp', R.p)); body.appendChild(txt('b','rr', R.r)); body.appendChild(txt('span','rs', R.s));
       body.appendChild(txt('span','rw', R.w + ' · ' + R.d));
