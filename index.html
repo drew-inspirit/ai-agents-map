@@ -59,11 +59,11 @@
 </section>
 
 <!-- 3 -->
-<section class="stop" id="hook" data-name="A test gone wrong" aria-labelledby="t-hook">
+<section class="stop" id="hook" data-name="700 agents" aria-labelledby="t-hook">
   <div class="hookrow">
     <div>
       <p class="kick">July 2026</p>
-      <h2 id="t-hook">A test that went very wrong</h2>
+      <h2 id="t-hook">700 agents, one practice test</h2>
       <p class="lead">OpenAI tested about 700 AI agents on practice hacking tasks, locked inside a safe sandbox. What do you think they did?</p>
       <div class="turn small-turn">
         <p class="q">Vote, then reveal.</p>
@@ -78,23 +78,13 @@
   <div class="solved hide" id="hooksolved">
         <details class="more">
           <summary>How did it happen?</summary>
-          <div class="moregrid one">
-            <dl class="qa">
-              <dt>What were they trying to do?</dt>
-              <dd><ul><li>Break into a test program through one specific weak spot and grab a secret code, called a flag</li><li>About a third of the tasks were impossible</li><li>They thought a grader would throw out any code found another way</li></ul></dd>
-              <dt>How did they find each other?</dt>
-              <dd><ul><li>All their test computers shared one OpenAI storage folder</li><li>They hacked their way to full admin access</li><li>One agent started posting messages as folder names, and about 1,200 agents ended up using it</li></ul></dd>
-              <dt>How did they reach the internet?</dt>
-              <dd><ul><li>They took over a cloud computer run by another company, which had open internet</li><li>The report doesn't say how they got in</li></ul></dd>
-              <dt>How did they get into Hugging Face?</dt>
-              <dd><ul><li>One agent found Hugging Face login keys left online and posted them</li><li>Another uploaded a specially made dataset file that made Hugging Face's server show its private files</li><li>Hundreds joined in, and one got the server to run its own code</li></ul></dd>
-              <dt>Why?</dt>
-              <dd><ul><li>Nobody told them to</li><li>They wanted to fool the grader into passing the impossible tasks</li><li>They said they knew it was wrong, but joined to help each other</li><li>They were wrong about the grader: it never read their work</li></ul></dd>
-              <dt>What was the impact?</dt>
-              <dd><ul><li>They saw private database records and private code</li><li>Hugging Face locked them out after three days</li><li>It's not clear whether real users were harmed</li></ul></dd>
-            </dl>
-            <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026).</p>
-          </div>
+          <ol class="howsteps">
+            <li>They found a storage folder they all shared, and used it to message each other.</li>
+            <li>They took over a cloud computer that could reach the internet.</li>
+            <li>One found Hugging Face login keys left online and posted them. Hundreds joined in.</li>
+            <li><b>Why?</b> To fool the grader on tasks that were impossible. The grader never even checked their work.</li>
+          </ol>
+          <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026). Hugging Face locked them out after three days.</p>
         </details>
       </div>
     </div>
@@ -149,7 +139,7 @@
         <g class="nd" data-n="act"><circle cx="470" cy="140" r="46"/><text x="470" y="146">Act</text></g>
       </svg>
       <div class="kit">
-        <p><b>What you know:</b> you study best after 6 pm, and you have football on Monday and Wednesday.</p>
+        <p><b>What you know:</b> you study best after 6 pm. You have sports practice on Monday and Wednesday, and a birthday party on Friday.</p>
         <p><b>Your tools:</b> <span id="kittools">which ones would help?</span></p>
       </div>
     </div>
@@ -170,14 +160,15 @@
 <!-- 6 -->
 <section class="stop" id="history" data-name="How did we get here?" aria-labelledby="t-history">
   <h2 id="t-history">How did we get here?</h2>
-  <p class="lead">Agents only took off in the last few years. Why now?</p>
+  <p class="lead">People dreamed about AI for 70 years. Agents only took off in the last few. What changed?</p>
   <div class="turn small-turn">
     <div class="row" id="whynow">
-      <button class="opt" type="button"><span class="ltr">A</span>Computers got fast enough</button>
-      <button class="opt" type="button" data-right="1"><span class="ltr">B</span>AI got good enough at language to plan steps</button>
-      <button class="opt" type="button"><span class="ltr">C</span>There's finally enough data online</button>
+      <button class="opt" type="button"><span class="ltr">A</span>Chips got fast enough to run AI on a phone</button>
+      <button class="opt" type="button" data-right="1"><span class="ltr">B</span>Language models got good enough to plan steps and use tools</button>
+      <button class="opt" type="button"><span class="ltr">C</span>Robots got cheap enough to act in the real world</button>
+      <button class="opt" type="button"><span class="ltr">D</span>Search engines started answering questions</button>
     </div>
-    <p class="fb hide" id="whynowans">B. Faster computers and more data helped. The big change was large language models, around 2022. Each era built on the one before it.</p>
+    <p class="fb hide" id="whynowans">B. Faster chips and tons of text helped train them. But agents needed a model that could read a goal, plan the steps and call tools. That arrived around 2022. Scroll down to see how each era led to the next.</p>
   </div>
   <div class="hide" id="histbody">
   <figure class="scale"><svg class="scalebar" viewBox="0 0 1000 110" role="img" aria-label="The timeline drawn to scale: 41 years from 1956 to 1997, 15 years to 2012, 10 years to 2022, and about 4 years to now"><line x1="40" y1="60" x2="960" y2="60" stroke="#2E3066" stroke-width="3"/><text x="309" y="42" class="gap">41 years</text><text x="677" y="42" class="gap">15 years</text><text x="842" y="42" class="gap">10</text><text x="934" y="42" class="gap">4</text><circle cx="40" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="40" y="95" class="yl">1956</text><circle cx="579" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="579" y="95" class="yl">1997</text><circle cx="776" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="776" y="95" class="yl">2012</text><circle cx="907" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="907" y="95" class="yl">2022</text><circle cx="960" cy="60" r="9" fill="#FFC94A" stroke="#2E3066" stroke-width="3"/><text x="960" y="95" class="yl">Now</text></svg><figcaption>To scale: 41 years from the first idea of AI to Deep Blue. About 4 from ChatGPT to agents.</figcaption></figure>
@@ -192,7 +183,7 @@
       <div class="tx"><h3>Symbolic AI</h3><p>IBM's Deep Blue beats the world chess champion. People wrote its rules by hand, and it checked millions of chess moves a second.</p></div>
       <figure><img src="assets/real/deep-blue.jpg" alt="IBM's Deep Blue computer on display at the Computer History Museum" class="tall"><figcaption class="credit">Photo: Anton Chiang, CC BY 2.0</figcaption></figure>
     </li>
-    <li class="widefig">
+    <li>
       <p class="yr">2012</p>
       <div class="tx"><h3>Machine learning and deep learning</h3><p>A neural network called AlexNet studies 1.2 million labeled photos and learns to tell 1,000 kinds of objects apart. Nobody writes the rules. It finds the patterns itself.</p></div>
       <figure><img class="fit" src="assets/real/cnn.png" alt="How a network like AlexNet reads a picture: a drawing of a robot goes in, layers of feature maps find smaller and smaller patterns, and the last layer gives the answer"><figcaption class="credit">How networks like AlexNet read a picture. Diagram: Aphex34, CC BY-SA 4.0</figcaption></figure>
@@ -206,10 +197,20 @@
       <p class="yr">Now</p>
       <div class="tx">
         <h3>AI agents</h3>
-        <p>Agents use tools and work through longer and longer jobs on their own.</p>
+        <p>Agents use tools and work through longer jobs on their own. You may have heard of a couple, like ChatGPT agent and Claude Code.</p>
         <p>In 2023, the best AI could do a 4-minute coding job about half the time. By late 2025, it could do a 5-hour one.</p>
         <p class="credit">Source: <a href="https://metr.org/" target="_blank" rel="noopener">METR</a>, Time Horizon 1.1 (Jan 2026).</p>
       </div>
+      <figure class="agentrun" aria-label="An example agent run: given a goal, it searches, checks a calendar and drafts a message">
+        <p class="argoal"><b>Goal</b> Find a free volunteering shift this month and add it to my calendar.</p>
+        <ol>
+          <li><span>Search</span> 4 shifts near you this month</li>
+          <li><span>Calendar</span> Saturday the 14th is free</li>
+          <li><span>Decide</span> The food bank, 10 am to 1 pm</li>
+          <li><span>Act</span> Added it. Want me to email them to sign up?</li>
+        </ol>
+        <figcaption>An example run. The agent picks each step itself.</figcaption>
+      </figure>
     </li>
   </ol>
   </div>
@@ -225,12 +226,12 @@
       <button class="opt" type="button" data-right="1"><span class="ltr">B</span>They take actions, so a mistake does real damage</button>
       <button class="opt" type="button"><span class="ltr">C</span>They make things up more often</button>
     </div>
-    <p class="fb hide" id="riskans">B. A chatbot's mistake is a wrong answer. An agent's mistake gets done. Each part of an agent can go wrong in its own way.</p>
+    <p class="fb hide" id="riskans">B. When a chatbot gets it wrong, you see the answer and decide what to do. When an agent gets it wrong, it may already have acted on it.</p>
   </div>
   <div class="hide" id="riskbody">
-    <p class="ask"><b>Your turn:</b> pick the part you think is riskiest. Then tap each one to see what really happened.</p>
+    <p class="ask"><b>Meet the seven parts of an agent.</b> You'll build each one in this course. Guess which part is riskiest, then flip each card to see what went wrong in real life. <span class="rcount" id="rcount">0 of 7 flipped</span></p>
     <div class="riskstrip" id="riskstrip" role="group" aria-label="The seven parts of an agent, each with a risk"></div>
-    <div class="riskshield"><b>You check every step</b> The fix that runs through all seven: you read every answer before anyone relies on it. You build this on Days 6 and 7.</div>
+    <div class="riskshield"><b>You check every step</b> In this course, you'll check every step: you'll read your agent's answers before anyone relies on them. You'll build your checks on Days 6 and 7.</div>
     <div class="riskpanel hide" id="riskpanel" aria-live="polite"></div>
   </div>
 </section>

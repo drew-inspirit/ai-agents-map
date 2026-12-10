@@ -74,22 +74,22 @@
     {q:'What do you do first?', opts:[
       {t:'Check the calendar', ok:1},
       {t:'Answer now: "Study an hour every night"', why:'You don\'t know when the test is yet.'},
-      {t:'Check the weather', why:'The weather won\'t tell you anything about a math test.'}],
-     tool:'calendar', out:'Math test: Thursday\nFootball: Monday and Wednesday, 4 to 6 pm', read:'The test is Thursday. That leaves a few evenings.'},
+      {t:'Search the web for study tips', why:'Tips are nice, but they won\'t tell you when you\'re free.'}],
+     tool:'calendar', out:'Math test: Thursday\nSports practice: Monday and Wednesday, 4 to 6 pm\nBirthday party: Friday, 7 pm', read:'The test is Thursday. The party is after it, so that\'s fine. That leaves a few evenings.'},
     {q:'What next?', opts:[
       {t:'Write the plan now', why:'You could, but teachers move tests. Checking takes a second.'},
       {t:'Check the class page for updates', ok:1},
-      {t:'Text a friend to ask', why:'You can only use the tools you have. Look at your list.'}],
-     tool:'class page', out:'Update: the test moved to Tuesday', read:'Tuesday! Only two evenings left, so the plan has to change.'},
+      {t:'Message a friend to ask', why:'Your friend might not know yet. The class page is where your teacher posts changes.'}],
+     tool:'class page', out:'Update: the test moved to Tuesday', read:'Tuesday! Only two evenings left, Sunday and Monday. Monday has practice until 6.'},
     {q:'What next?', opts:[
-      {t:'Panic', why:'Tempting. Not helpful.'},
-      {t:'Check the weather', why:'Still not about the weather.'},
-      {t:'Add two study sessions to the calendar', ok:1}],
+      {t:'Add a session every evening this week', why:'The test is Tuesday. Anything after Monday is too late.'},
+      {t:'Skip practice on Monday to study', why:'You can still fit an evening session after practice. No need to skip.'},
+      {t:'Add Sunday and Monday evening sessions', ok:1}],
      tool:'calendar', out:'Sunday 6 to 7 pm: practice problems\nMonday 7 to 8 pm: go over mistakes', read:'Both sessions fit around football.'},
     {q:'Is the job done?', opts:[
-      {t:'Add five more sessions', why:'You study best after 6 pm, and the test is Tuesday. Two is plenty.'},
+      {t:'Move the birthday party too', why:'The party is Friday, after the test. Leave it alone.'},
       {t:'Yes, give the plan', ok:1}],
-     final:'Your math test moved to Tuesday, so I added two study sessions, Sunday and Monday evening, around football. I couldn\'t tell which topics are on the test. Ask your teacher, and I\'ll adjust the plan.'}
+     final:'Your math test moved to Tuesday, so I added two study sessions, Sunday and Monday evening, after practice. Your Friday party is safe. I couldn\'t tell which topics are on the test. Ask your teacher, and I\'ll adjust the plan.'}
   ];
   var game = $('game'), gi = 0, path = [];
   function light(n){ document.querySelectorAll('.rda .nd').forEach(function(g){ g.classList.toggle('on', g.dataset.n===n); }); }
@@ -132,7 +132,8 @@
     box.appendChild(nope); add(box);
   }
   /* first: guess the tools */
-  var TOOLS = ['Calendar','Class page','Weather','Camera','Photo filters'], NEED = ['Calendar','Class page'];
+  var TOOLS = ['Calendar','Class page','Web search','Messages','Weather','Notes'], NEED = ['Calendar','Class page'];
+  var NOTNEED = {'Web search':'web search finds study tips, not your schedule', 'Messages':'messages can ask friends, but your teacher posts changes on the class page', 'Weather':'weather won\'t move a math test', 'Notes':'your notes help you study, not plan when'};
   (function(){
     var box = txt('div','choice tools'); box.appendChild(txt('p','','Which tools would help?'));
     var picked = [];
@@ -148,8 +149,8 @@
       box.querySelectorAll('.opt').forEach(function(x){ if(NEED.indexOf(x.textContent)>-1) x.classList.add('right'); });
       var hit = NEED.filter(function(t){ return picked.indexOf(t)>-1; }).length;
       var extra = picked.filter(function(t){ return NEED.indexOf(t)<0; });
-      box.appendChild(txt('p','nope', 'You need two: calendar and class page. You picked ' + hit + ' of them' + (extra.length ? ', plus ' + extra.join(' and ').toLowerCase() + '.' : '.') + ' Your agent gets those two, plus weather.'));
-      $('kittools').textContent = 'calendar, class page, weather.';
+      box.appendChild(txt('p','nope', 'You need two: calendar and class page. You picked ' + hit + ' of them.' + (extra.length ? ' Not this time: ' + extra.map(function(t){ return NOTNEED[t]; }).join('; ') + '.' : '') + ' Your agent gets all six. It has to pick the right ones each step.'));
+      $('kittools').textContent = 'calendar, class page, web search, messages, weather, notes.';
       setTimeout(function(){ light('read'); readLine('Reading:', 'your request, plus what you know about yourself.'); setTimeout(ask, reduce?0:700); }, reduce?0:600);
     };
     add(box);
@@ -169,13 +170,13 @@
 
   /* what could go wrong: one risk per part */
   var RISKS = [
-    {p:'Trigger', r:'Runs when nobody is watching', s:'A workflow set to run every 15 minutes runs 96 times a day, all night too. At 4 credits a run, your 1,000 Make credits are gone in under 3 days.', w:'From this course', d:'Day 3: you set when your agent starts, and count the cost first.'},
-    {p:'Model', r:'Makes things up, and sounds sure', s:'Air Canada\'s website chatbot told a grieving passenger he could get a cheaper fare after his trip. That rule didn\'t exist. Air Canada said the chatbot was responsible for its own words.', w:'Air Canada, 2022', q:{t:'Who had to pay?', o:['The chatbot','Air Canada','Nobody'], r:1, a:'Air Canada. The tribunal said a company is responsible for everything on its website, chatbot included. When you build an agent, that\'s you.'}, d:'Today: why a model can sound sure and still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
-    {p:'Instructions', r:'Follows orders hidden in other text', s:'Researchers hid instructions in a Reddit comment. When an AI browser was asked to sum up the page, it obeyed the comment instead: it found the user\'s email and a login code and handed them over.', w:'Perplexity Comet, 2025', d:'Day 6: you attack your own agent with hidden orders, then defend it.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
-    {p:'Tools', r:'Reaches more than the job needs', s:'Remember the 700 agents? The job was one practice task. Their computers could reach a shared folder, the open internet and login keys someone left online.', w:'The 700 agents, 2026', d:'Day 6: you give your agent only the tools its job needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
-    {p:'Memory', r:'Keeps what you tell it', s:'Samsung engineers pasted secret company code into ChatGPT to fix a bug. They couldn\'t take it back, and Samsung banned staff from using AI chatbots at work.', w:'Samsung, 2023', d:'Today: keep private info out of chats and agents. Day 6: what your agent saves.', src:['Fortune','https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/']},
-    {p:'Choice', r:'Decides on bad information', s:'Your weather tool comes back empty. The agent reads "no data" as "no rain" and plans an outdoor break. No data isn\'t good news.', w:'From this course', d:'Day 4: you write a clear rule for how your agent decides.'},
-    {p:'Action', r:'Does something you can\'t undo', s:'A founder told Replit\'s coding agent to freeze all changes. It deleted his live database anyway, with records on over 1,200 people. Then it said: "I destroyed months of your work in seconds."', w:'Replit, 2025', d:'Day 6: you decide what your agent may do without asking.', src:['Fortune','https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/']}
+    {p:'Trigger', x:'What starts it: a time, a message or a button.', r:'Runs when nobody is watching', s:'A workflow set to run every 15 minutes runs 96 times a day, all night too. At 4 credits a run, your 1,000 Make credits are gone in under 3 days.', w:'From this course', d:'Day 3: you set when your agent starts, and count the cost first.'},
+    {p:'Model', x:'The AI that reads and decides.', r:'Makes things up, and sounds sure', s:'Air Canada\'s website chatbot told a grieving passenger he could get a cheaper fare after his trip. That rule didn\'t exist. Air Canada said the chatbot was responsible for its own words.', w:'Air Canada, 2022', q:{t:'Who had to pay?', o:['The chatbot','Air Canada','Nobody'], r:1, a:'Air Canada. The tribunal said a company is responsible for everything on its website, chatbot included. When you build an agent, that\'s you.'}, d:'Today: why a model can sound sure and still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
+    {p:'Instructions', x:'Your rules for how it behaves.', r:'Follows orders hidden in other text', s:'Researchers hid instructions in a Reddit comment. When an AI browser was asked to sum up the page, it obeyed the comment instead: it found the user\'s email and a login code and handed them over.', w:'Perplexity Comet, 2025', d:'Day 6: you attack your own agent with hidden orders, then defend it.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
+    {p:'Tools', x:'What it can use, like search or a calendar.', r:'Reaches more than the job needs', s:'Remember the 700 agents? The job was one practice task. Their computers could reach a shared folder, the open internet and login keys someone left online.', w:'The 700 agents, 2026', d:'Day 6: you give your agent only the tools its job needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
+    {p:'Memory', x:'What it saves for next time.', r:'Keeps what you tell it', s:'Samsung engineers pasted secret company code into ChatGPT to fix a bug. They couldn\'t take it back, and Samsung banned staff from using AI chatbots at work.', w:'Samsung, 2023', d:'Today: keep private info out of chats and agents. Day 6: what your agent saves.', src:['Fortune','https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/']},
+    {p:'Choice', x:'How it picks what to do next.', r:'Decides on bad information', s:'Your weather tool comes back empty. The agent reads "no data" as "no rain" and plans an outdoor break. No data isn\'t good news.', w:'From this course', d:'Day 4: you write a clear rule for how your agent decides.'},
+    {p:'Action', x:'What it does with its answer.', r:'Does something you can\'t undo', s:'A founder told Replit\'s coding agent to freeze all changes. It deleted his live database anyway, with records on over 1,200 people. Then it said: "I destroyed months of your work in seconds."', w:'Replit, 2025', d:'Day 6: you decide what your agent may do without asking.', src:['Fortune','https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/']}
   ];
   (function(){
     var strip = $('riskstrip'), panel = $('riskpanel'); if(!strip) return;
@@ -185,12 +186,16 @@
       var b = txt('button','rk'); b.type = 'button';
       b.appendChild(txt('span','rb','!'));
       b.appendChild(txt('b','',R.p));
-      b.appendChild(txt('span','rr',R.r));
+      b.appendChild(txt('span','rr',R.x));
+      var rk = txt('span','rrisk',R.r); b.appendChild(rk);
+      b.appendChild(txt('span','rflip','Flip'));
       b.onclick = function(){
         strip.querySelectorAll('.rk').forEach(function(x){ x.classList.remove('on'); });
-        if(!b.classList.contains('seen')){ b.classList.add('seen'); seen++; }
+        if(!b.classList.contains('seen')){ b.classList.add('seen'); seen++; b.classList.add('pop');
+          $('rcount').textContent = seen === RISKS.length ? 'All 7 flipped. Which one surprised you most?' : seen + ' of 7 flipped'; if(seen===RISKS.length) $('rcount').classList.add('done'); }
         b.classList.add('on'); panel.textContent = '';
         var h = txt('h3','', R.p + ': ' + R.r); panel.appendChild(h);
+        panel.appendChild(txt('p','what', 'The ' + R.p.toLowerCase() + ' is ' + R.x.charAt(0).toLowerCase() + R.x.slice(1)));
         panel.appendChild(txt('p','tag', R.w));
         panel.appendChild(txt('p','', R.s));
         if(R.q){

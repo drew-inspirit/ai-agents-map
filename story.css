@@ -302,3 +302,29 @@ details.more .qa{padding:.8rem 1rem 1rem}
 .riskpanel .fix{border-left:4px solid var(--sun);padding-left:.7rem;font-weight:600;margin-top:.8rem}
 .riskpanel .turn{margin:.6rem 0}
 @media (max-width:900px){.riskstrip{flex-wrap:wrap}.riskstrip .rar{display:none}.rk{flex:1 1 40%}}
+
+/* Dec 10 pass: neat eras, short how, example run, flip cards */
+.tline li{grid-template-columns:4.6rem minmax(0,1fr) 17rem;align-items:start}
+.tline figure img,.tline figure img.fit,.tline figure img.paper,.tline figure img.tall{width:100%;height:11rem;max-height:none;aspect-ratio:auto;object-fit:contain;background:var(--pale);border:1px solid var(--line);padding:.4rem}
+.tline figure img.tall{object-fit:cover;padding:0}
+.tline li.now{grid-template-columns:4.6rem minmax(0,1fr) 17rem}
+.agentrun{margin:0;background:var(--dark);color:#fff;padding:.9rem 1rem;font-size:.82rem}
+.agentrun .argoal{margin:0 0 .6rem;color:#fff}
+.agentrun .argoal b{display:block;color:var(--sun);font-size:.72rem}
+.agentrun ol{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.agentrun li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.5rem;padding:0;align-items:start}
+.agentrun li::before{display:none}
+.agentrun li span{background:var(--sun);color:var(--dark);font-weight:700;font-size:.7rem;text-align:center;padding:.1rem 0}
+.agentrun figcaption{color:var(--mist);font-size:.72rem;margin-top:.6rem}
+.howsteps{margin:.6rem 0 .4rem;padding-left:1.3rem;font-size:.95rem}
+.howsteps li{margin:.3rem 0}
+.rcount{display:inline-block;margin-left:.4rem;font-weight:600;color:var(--navy)}
+.rcount.done{background:var(--sun);padding:0 .4rem}
+.rk .rflip{margin-top:auto;font-size:.68rem;font-weight:600;color:var(--navy);text-decoration:underline}
+.rk.seen .rflip{display:none}
+.rk.seen{border-color:#E5484D}
+.rk .rrisk{display:none;font-size:.74rem;line-height:1.3;color:#B3262B;font-weight:600;border-top:1px solid var(--line);padding-top:.3rem;margin-top:.2rem}
+.rk.seen .rrisk{display:block}
+.rk.on .rrisk{color:var(--sun);border-top-color:#4A4D85}
+.riskpanel .what{font-size:.9rem;color:var(--soft);margin:0 0 .2rem}
+@media (max-width:900px){.tline li,.tline li.now{grid-template-columns:minmax(0,1fr)}}
