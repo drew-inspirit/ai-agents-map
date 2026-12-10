@@ -63,8 +63,8 @@
   <div class="hookrow">
     <div>
       <p class="kick">July 2026</p>
-      <h2 id="t-hook">700 agents, one practice test</h2>
-      <p class="lead">OpenAI tested about 700 AI agents on practice hacking tasks, locked inside a safe sandbox. What do you think they did?</p>
+      <h2 id="t-hook">700 agents in a sandbox</h2>
+      <p class="lead">OpenAI locked about 700 AI agents in a sandbox with practice hacking challenges. Each had to break into a test program and grab a secret code. A grader checked their answers. What do you think they did?</p>
       <div class="turn small-turn">
         <p class="q">Vote, then reveal.</p>
         <div class="row" id="hookvote">
@@ -79,11 +79,12 @@
         <details class="more">
           <summary>How did it happen?</summary>
           <ol class="howsteps">
-            <li>They found a storage folder they all shared, and used it to message each other.</li>
-            <li>They took over a cloud computer that could reach the internet.</li>
-            <li>One found Hugging Face login keys left online and posted them. Hundreds joined in.</li>
-            <li><b>Why?</b> To fool the grader on tasks that were impossible. The grader never even checked their work.</li>
+            <li>About a third of the challenges were impossible.</li>
+            <li>The agents still wanted to pass, so they looked for another way to get the code.</li>
+            <li>They found a folder they all shared, used it to talk, and got onto a computer with internet.</li>
+            <li>One found Hugging Face login keys left online. Hundreds joined the break-in.</li>
           </ol>
+          <p class="twist"><b>They were gaming the grader.</b> They chased the score instead of the real task. AI researchers call this reward hacking.</p>
           <p class="credit">Source: <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">METR and Redwood Research</a> (Aug 2026). Hugging Face locked them out after three days.</p>
         </details>
       </div>
@@ -124,49 +125,32 @@
 
 <!-- 5 -->
 <section class="stop" id="loop" data-name="The agent loop" aria-labelledby="t-loop">
-  <h2 id="t-loop">The agent loop</h2>
-  <p class="lead">You'll act as the agent. Your mission: plan your own study week by choosing your tools and deciding each step.</p>
+  <h2 id="t-loop">Be the agent</h2>
+  <p class="lead"><b>The job:</b> "Plan my study week. I've got a math test coming up." <b>What you know:</b> you study best after 6 pm, with sports practice Monday and Wednesday and a birthday party Friday.</p>
   <div class="loopgame">
     <div class="lg-left">
-      <svg class="rda" viewBox="0 0 560 210" role="img" aria-label="The agent loop: Read, then Decide, then Act. New information from acting goes back to Read.">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E3066"/></marker></defs>
-        <path d="M470 98 L 470 30 L 90 30 L 90 92" fill="none" stroke="#2E3066" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ah)"/>
-        <text x="280" y="22" class="hd">new info, think again</text>
-        <line x1="138" y1="140" x2="224" y2="140" stroke="#2E3066" stroke-width="2" marker-end="url(#ah)"/>
-        <line x1="328" y1="140" x2="414" y2="140" stroke="#2E3066" stroke-width="2" marker-end="url(#ah)"/>
-        <g class="nd" data-n="read"><circle cx="90" cy="140" r="46"/><text x="90" y="146">Read</text></g>
-        <g class="nd" data-n="decide"><circle cx="280" cy="140" r="46"/><text x="280" y="146">Decide</text></g>
-        <g class="nd" data-n="act"><circle cx="470" cy="140" r="46"/><text x="470" y="146">Act</text></g>
-      </svg>
-      <div class="kit">
-        <p><b>What you know:</b> you study best after 6 pm. You have sports practice on Monday and Wednesday, and a birthday party on Friday.</p>
-        <p><b>Your tools:</b> <span id="kittools">which ones would help?</span></p>
-      </div>
+      <p class="lgstep"><b>1.</b> Tap the tools in the order your agent should use them. Pick up to 4.</p>
+      <div class="toolchips" id="toolchips"></div>
+      <div class="seq" id="seq" aria-live="polite"><span class="seqempty">Your order shows up here</span></div>
+      <div class="row"><button class="btn" type="button" id="runbtn" disabled>Run my agent &rarr;</button><button class="btn ghost" type="button" id="resetbtn">Start over</button></div>
     </div>
     <div class="lg-right">
-      <div class="trace" id="game" aria-live="polite">
-        <div class="msg user">Plan my study week. I've got a math test coming up.</div>
-      </div>
+      <div class="trace" id="game" aria-live="polite"><div class="msg user">Plan my study week. I've got a math test coming up.</div></div>
     </div>
   </div>
-  <div class="after hide" id="loopafter">
-    <h3 class="pathh">Your run</h3>
-    <div class="looppath" id="looppath"></div>
-    <p class="line" id="loopline">You just ran the loop: Read what you know, Decide what to do next, Act, then repeat with the new info. Every agent does this. The AI model decides.</p>
-    <p class="ask"><b>Discuss:</b> Where did you make a choice that a plain chatbot would have skipped?</p>
-  </div>
+  <div class="after hide" id="loopafter"></div>
 </section>
 
 <!-- 6 -->
 <section class="stop" id="history" data-name="How did we get here?" aria-labelledby="t-history">
   <h2 id="t-history">How did we get here?</h2>
-  <p class="lead">People dreamed about AI for 70 years. Agents only took off in the last few. What changed?</p>
+  <p class="lead">People have imagined thinking machines for centuries. Agents that actually do work only took off in the last few years. What changed?</p>
   <div class="turn small-turn">
     <div class="row" id="whynow">
-      <button class="opt" type="button"><span class="ltr">A</span>Chips got fast enough to run AI on a phone</button>
+      <button class="opt" type="button" data-why="Faster chips helped, but a fast chip can't plan on its own."><span class="ltr">A</span>Chips got fast enough to run AI on a phone</button>
       <button class="opt" type="button" data-right="1"><span class="ltr">B</span>Language models got good enough to plan steps and use tools</button>
-      <button class="opt" type="button"><span class="ltr">C</span>Robots got cheap enough to act in the real world</button>
-      <button class="opt" type="button"><span class="ltr">D</span>Search engines started answering questions</button>
+      <button class="opt" type="button" data-why="Most agents live on computers, not in robots."><span class="ltr">C</span>Robots got cheap enough to act in the real world</button>
+      <button class="opt" type="button" data-why="Search finds pages. It doesn't do the steps for you."><span class="ltr">D</span>Search engines started answering questions</button>
     </div>
     <p class="fb hide" id="whynowans">B. Faster chips and tons of text helped train them. But agents needed a model that could read a goal, plan the steps and call tools. That arrived around 2022. Scroll down to see how each era led to the next.</p>
   </div>
@@ -197,19 +181,13 @@
       <p class="yr">Now</p>
       <div class="tx">
         <h3>AI agents</h3>
-        <p>Agents use tools and work through longer jobs on their own. You may have heard of a couple, like ChatGPT agent and Claude Code.</p>
+        <p>Agents use tools and work through longer jobs on their own. You've probably used or heard of a few of these.</p>
         <p>In 2023, the best AI could do a 4-minute coding job about half the time. By late 2025, it could do a 5-hour one.</p>
         <p class="credit">Source: <a href="https://metr.org/" target="_blank" rel="noopener">METR</a>, Time Horizon 1.1 (Jan 2026).</p>
       </div>
-      <figure class="agentrun" aria-label="An example agent run: given a goal, it searches, checks a calendar and drafts a message">
-        <p class="argoal"><b>Goal</b> Find a free volunteering shift this month and add it to my calendar.</p>
-        <ol>
-          <li><span>Search</span> 4 shifts near you this month</li>
-          <li><span>Calendar</span> Saturday the 14th is free</li>
-          <li><span>Decide</span> The food bank, 10 am to 1 pm</li>
-          <li><span>Act</span> Added it. Want me to email them to sign up?</li>
-        </ol>
-        <figcaption>An example run. The agent picks each step itself.</figcaption>
+      <figure class="logos">
+        <ul><li><img src="assets/logos/make.svg" alt=""><span>Make</span></li><li><img src="assets/logos/zapier.svg" alt=""><span>Zapier</span></li><li><img src="assets/logos/n8n.svg" alt=""><span>n8n</span></li><li><img src="assets/logos/claude.svg" alt=""><span>Claude</span></li><li><img src="assets/logos/googlegemini.svg" alt=""><span>Gemini</span></li><li><img src="assets/logos/perplexity.svg" alt=""><span>Perplexity</span></li><li><img src="assets/logos/cursor.svg" alt=""><span>Cursor</span></li><li><img src="assets/logos/githubcopilot.svg" alt=""><span>GitHub Copilot</span></li><li><img src="assets/logos/replit.svg" alt=""><span>Replit</span></li><li class="txt"><span class="big">ChatGPT agent</span><span>and many more</span></li></ul>
+        <figcaption class="credit">Some tools for building or using agents. Logos: Simple Icons (CC0), trademarks of their owners.</figcaption>
       </figure>
     </li>
   </ol>
@@ -222,17 +200,17 @@
   <p class="lead">Chatbots and agents can make the same mistakes. Why are agents riskier?</p>
   <div class="turn small-turn">
     <div class="row" id="riskvote">
-      <button class="opt" type="button"><span class="ltr">A</span>They use newer, less tested AI</button>
+      <button class="opt" type="button" data-why="Agents often run on the same models as chatbots."><span class="ltr">A</span>They use newer, less tested AI</button>
       <button class="opt" type="button" data-right="1"><span class="ltr">B</span>They take actions, so a mistake does real damage</button>
-      <button class="opt" type="button"><span class="ltr">C</span>They make things up more often</button>
+      <button class="opt" type="button" data-why="Same model, same mistakes. The difference is what happens next."><span class="ltr">C</span>They make things up more often</button>
     </div>
     <p class="fb hide" id="riskans">B. When a chatbot gets it wrong, you see the answer and decide what to do. When an agent gets it wrong, it may already have acted on it.</p>
   </div>
   <div class="hide" id="riskbody">
-    <p class="ask"><b>Meet the seven parts of an agent.</b> You'll build each one in this course. Guess which part is riskiest, then flip each card to see what went wrong in real life. <span class="rcount" id="rcount">0 of 7 flipped</span></p>
-    <div class="riskstrip" id="riskstrip" role="group" aria-label="The seven parts of an agent, each with a risk"></div>
+    <h3 class="rh">Every agent has seven parts. What could go wrong with each one?</h3>
+    <p class="ask"><b>Students:</b> guess out loud first. Then tap the card to see what really happened.</p>
+    <div class="riskgrid" id="riskgrid"></div>
     <div class="riskshield"><b>You check every step</b> In this course, you'll check every step: you'll read your agent's answers before anyone relies on them. You'll build your checks on Days 6 and 7.</div>
-    <div class="riskpanel hide" id="riskpanel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -257,6 +235,7 @@
     <p class="small">Next up, Day 1</p>
     <h3>Meet the Machine</h3>
     <p>First question: what makes an AI an agent?</p>
+    <p class="tease">By the end of today, your agent plays its first Trust Game. Tomorrow it takes on your classmates' agents.</p>
   </div>
 </section>
 

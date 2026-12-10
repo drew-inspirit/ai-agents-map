@@ -328,3 +328,57 @@ details.more .qa{padding:.8rem 1rem 1rem}
 .rk.on .rrisk{color:var(--sun);border-top-color:#4A4D85}
 .riskpanel .what{font-size:.9rem;color:var(--soft);margin:0 0 .2rem}
 @media (max-width:900px){.tline li,.tline li.now{grid-template-columns:minmax(0,1fr)}}
+
+/* Dec 10 pass 2 */
+/* clear right answers */
+.opt.right::after{content:"\2713";margin-left:.5rem;font-weight:700}
+.opt.wrongpick{opacity:.6!important;text-decoration:line-through}
+.whyno{margin:.6rem 0 0;font-size:.92rem;color:var(--mist)}
+.whyno b{color:#fff}
+.twist{background:var(--sun);color:var(--dark);padding:.5rem .8rem;font-size:.92rem;margin:.6rem 0 .3rem}
+.next .tease{color:#fff;margin-top:.5rem;font-size:.95rem}
+/* be the agent */
+.lgstep{font-weight:600;margin:.2rem 0 .5rem}
+.toolchips{display:flex;flex-wrap:wrap;gap:.45rem}
+.toolchips .opt{font-size:.9rem;padding:.45rem .9rem;min-height:44px}
+.toolchips .opt[disabled]{opacity:.35}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;min-height:3.2rem;border:2px dashed var(--pencil);padding:.5rem .7rem;margin:.9rem 0}
+.seq .seqempty{color:var(--soft);font-size:.85rem}
+.seq .sq{background:var(--navy);color:#fff;padding:.3rem .6rem;font-size:.85rem;font-weight:600}
+.seq .sq b{color:var(--sun)}
+.seq .ar{color:var(--pencil)}
+#loopafter{margin-top:1.2rem;border-top:3px solid var(--navy);padding-top:.8rem}
+#loopafter .miss2{color:#B3262B;font-weight:600;margin:.2rem 0}
+#loopafter .line{font-size:1.2rem}
+/* logos */
+.tline figure.logos{margin:0}
+.logos ul{list-style:none;margin:0;padding:.6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;background:var(--pale);border:1px solid var(--line)}
+.tline .logos li{display:flex;align-items:center;gap:.45rem;padding:.25rem .3rem;background:#fff;font-size:.78rem;font-weight:600;grid-template-columns:none}
+.tline .logos li::before{display:none}
+.logos img{width:1.3rem!important;height:1.3rem!important;border:0!important;padding:0!important;background:none!important;flex:none}
+.logos li.txt{flex-direction:column;align-items:flex-start;gap:0}
+.logos li.txt .big{font-weight:700}
+.logos li.txt span:last-child{font-weight:400;color:var(--soft);font-size:.7rem}
+/* risk flip cards */
+.rh{font-size:1.4rem;margin:1.4rem 0 .2rem}
+.riskgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1rem 0 .4rem}
+.rc{position:relative;height:22rem;border:0;background:none;padding:0;cursor:pointer;perspective:900px;text-align:left;font:inherit}
+.rc .rf,.rc .rbk{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;transition:transform .45s ease;border:2px solid var(--navy)}
+.rc .rf{background:#fff;padding:1rem;gap:.4rem}
+.rc .rf b{font-size:1.35rem;color:var(--navy)}
+.rc .rf .rx{font-size:.92rem;color:var(--soft)}
+.rc .rf .rq{margin-top:auto;font-weight:700;color:var(--navy);background:var(--sun);padding:.35rem .6rem;align-self:flex-start;font-size:.85rem}
+.rc .rbk{background:var(--dark);color:#fff;transform:rotateY(180deg)}
+.rc .rbk img{width:100%;height:6.5rem;object-fit:cover;display:block;flex:none}
+.rc .rbb{display:flex;flex-direction:column;gap:.25rem;padding:.6rem .75rem;font-size:.8rem;line-height:1.35}
+.rc .rp{font-size:.7rem;color:var(--mist);text-transform:none}
+.rc .rr{color:var(--sun);font-size:.98rem;line-height:1.25}
+.rc .rw{color:var(--mist);font-size:.7rem;margin-top:.15rem}
+.rc.flipped .rf{transform:rotateY(180deg)}
+.rc.flipped .rbk{transform:rotateY(360deg)}
+.rc:hover .rf{border-color:var(--sun)}
+.riskcred{margin:.6rem 0 1rem}
+.riskcred a{color:#A9ABC6}
+@media (max-width:1100px){.riskgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.riskgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.rc .rf,.rc .rbk{transition:none}}

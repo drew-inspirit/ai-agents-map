@@ -69,149 +69,110 @@
   $('sortnext').onclick = function(){ si++; card(); };
   card();
 
-  /* the agent loop: you be the agent */
-  var GAME = [
-    {q:'What do you do first?', opts:[
-      {t:'Check the calendar', ok:1},
-      {t:'Answer now: "Study an hour every night"', why:'You don\'t know when the test is yet.'},
-      {t:'Search the web for study tips', why:'Tips are nice, but they won\'t tell you when you\'re free.'}],
-     tool:'calendar', out:'Math test: Thursday\nSports practice: Monday and Wednesday, 4 to 6 pm\nBirthday party: Friday, 7 pm', read:'The test is Thursday. The party is after it, so that\'s fine. That leaves a few evenings.'},
-    {q:'What next?', opts:[
-      {t:'Write the plan now', why:'You could, but teachers move tests. Checking takes a second.'},
-      {t:'Check the class page for updates', ok:1},
-      {t:'Message a friend to ask', why:'Your friend might not know yet. The class page is where your teacher posts changes.'}],
-     tool:'class page', out:'Update: the test moved to Tuesday', read:'Tuesday! Only two evenings left, Sunday and Monday. Monday has practice until 6.'},
-    {q:'What next?', opts:[
-      {t:'Add a session every evening this week', why:'The test is Tuesday. Anything after Monday is too late.'},
-      {t:'Skip practice on Monday to study', why:'You can still fit an evening session after practice. No need to skip.'},
-      {t:'Add Sunday and Monday evening sessions', ok:1}],
-     tool:'calendar', out:'Sunday 6 to 7 pm: practice problems\nMonday 7 to 8 pm: go over mistakes', read:'Both sessions fit around football.'},
-    {q:'Is the job done?', opts:[
-      {t:'Move the birthday party too', why:'The party is Friday, after the test. Leave it alone.'},
-      {t:'Yes, give the plan', ok:1}],
-     final:'Your math test moved to Tuesday, so I added two study sessions, Sunday and Monday evening, after practice. Your Friday party is safe. I couldn\'t tell which topics are on the test. Ask your teacher, and I\'ll adjust the plan.'}
-  ];
-  var game = $('game'), gi = 0, path = [];
-  function light(n){ document.querySelectorAll('.rda .nd').forEach(function(g){ g.classList.toggle('on', g.dataset.n===n); }); }
+  /* be the agent: pick tools in order, then run */
+  var TOOLS = {
+    'Class page': {out:'Math test moved to Tuesday!\nTopics: fractions and ratios', note:'Test is Tuesday, not Thursday. Fractions and ratios.'},
+    'Notes': {out:'Last quiz: ratios 4/10, fractions 9/10', note:'Ratios need the most work.'},
+    'Calendar': {out:'Sun: free\nMon: practice until 6\nFri: birthday party, 7 pm', note:'Sunday and Monday evenings are free before the test.'},
+    'Web search': {out:'Found 20 ratio practice problems', note:'Good practice for the weak spot.'},
+    'Messages': {out:'Sam: wait the test moved??', note:'Sam doesn\'t know much. That step didn\'t help.', waste:1},
+    'Weather': {out:'Sunny all week', note:'Nice, but it doesn\'t change the plan. Wasted step.', waste:1}
+  };
+  var order = [], chips = $('toolchips'), seq = $('seq'), runb = $('runbtn'), game = $('game');
+  function drawSeq(){
+    seq.textContent = '';
+    if(!order.length){ seq.appendChild(txt('span','seqempty','Your order shows up here')); }
+    order.forEach(function(t,i){ if(i) seq.appendChild(txt('span','ar','→')); var c = txt('span','sq'); c.appendChild(txt('b','',String(i+1))); c.appendChild(document.createTextNode(' ' + t)); seq.appendChild(c); });
+    runb.disabled = !order.length;
+    chips.querySelectorAll('.opt').forEach(function(b){ b.disabled = order.indexOf(b.textContent)>-1 || order.length>=4; });
+  }
+  Object.keys(TOOLS).forEach(function(t){ var b = txt('button','opt',t); b.type='button'; b.onclick = function(){ if(order.length<4 && order.indexOf(t)<0){ order.push(t); drawSeq(); } }; chips.appendChild(b); });
   function add(el){ el.classList.add('step'); game.appendChild(el); game.scrollTop = game.scrollHeight; }
-  function readLine(label, s){ var p = txt('div','think'); p.appendChild(txt('i','',label)); p.appendChild(document.createTextNode(' ' + s)); add(p); }
-  function drawPath(){
-    var w = $('looppath'); w.textContent = '';
-    path.forEach(function(p,i){
-      var g = txt('div','lp');
-      g.appendChild(txt('span','round', String(i+1)));
-      var r = txt('div','c'); r.appendChild(txt('b','', 'Read')); r.appendChild(document.createTextNode(i===0 ? 'The request' : 'The new info')); g.appendChild(r);
-      g.appendChild(txt('span','ar2','\u2192'));
-      var d = txt('div','c dec'); d.appendChild(txt('b','', 'Decide')); d.appendChild(document.createTextNode(p.d)); g.appendChild(d);
-      g.appendChild(txt('span','ar2','\u2192'));
-      var a = txt('div','c'); a.appendChild(txt('b','', 'Act')); a.appendChild(document.createTextNode(p.a)); g.appendChild(a);
-      if(i < path.length-1) g.appendChild(txt('span','ar2','\u21BA'));
-      w.appendChild(g);
-    });
-    $('loopline').textContent = 'You went around the loop ' + path.length + ' times: read what you know, decide the next step, act, and go around again with the new info. A plain chatbot stops after its first answer. The AI model in an agent does the deciding you just did.';
-  }
-  function ask(){
-    var st = GAME[gi]; light('decide');
-    var box = txt('div','choice'); box.appendChild(txt('p','',st.q));
-    var nope = txt('p','nope');
-    st.opts.forEach(function(o){
-      var b = txt('button','opt',o.t); b.type='button';
-      b.onclick = function(){
-        if(!o.ok){ b.disabled = true; nope.textContent = o.why; return; }
-        box.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; }); b.classList.add('right'); nope.textContent = '';
-        path.push({d:o.t, a: st.final ? 'Gave the plan' : 'Used: ' + st.tool});
-        light('act');
-        setTimeout(function(){
-          if(st.final){ add(txt('div','msg agent', st.final)); light(''); drawPath(); show('loopafter'); return; }
-          var c = txt('div','call'); c.appendChild(txt('div','hd','Tool: ' + st.tool)); c.appendChild(txt('div','bd','→ ' + st.out)); add(c);
-          setTimeout(function(){ light('read'); readLine('Reading the result:', st.read); gi++; setTimeout(ask, reduce?0:900); }, reduce?0:800);
-        }, reduce?0:500);
-      };
-      box.appendChild(b);
-    });
-    box.appendChild(nope); add(box);
-  }
-  /* first: guess the tools */
-  var TOOLS = ['Calendar','Class page','Web search','Messages','Weather','Notes'], NEED = ['Calendar','Class page'];
-  var NOTNEED = {'Web search':'web search finds study tips, not your schedule', 'Messages':'messages can ask friends, but your teacher posts changes on the class page', 'Weather':'weather won\'t move a math test', 'Notes':'your notes help you study, not plan when'};
-  (function(){
-    var box = txt('div','choice tools'); box.appendChild(txt('p','','Which tools would help?'));
-    var picked = [];
-    TOOLS.forEach(function(t){
-      var b = txt('button','opt',t); b.type='button'; b.setAttribute('aria-pressed','false');
-      b.onclick = function(){ var k = picked.indexOf(t); if(k>-1){ picked.splice(k,1); b.classList.remove('sel'); b.setAttribute('aria-pressed','false'); } else { picked.push(t); b.classList.add('sel'); b.setAttribute('aria-pressed','true'); } go.disabled = !picked.length; };
-      box.appendChild(b);
-    });
-    var go = txt('button','btn small','Lock in my tools'); go.type='button'; go.disabled = true;
-    var row = txt('div','gorow'); row.appendChild(go); box.appendChild(row);
-    go.onclick = function(){
-      box.querySelectorAll('button').forEach(function(x){ x.disabled = true; });
-      box.querySelectorAll('.opt').forEach(function(x){ if(NEED.indexOf(x.textContent)>-1) x.classList.add('right'); });
-      var hit = NEED.filter(function(t){ return picked.indexOf(t)>-1; }).length;
-      var extra = picked.filter(function(t){ return NEED.indexOf(t)<0; });
-      box.appendChild(txt('p','nope', 'You need two: calendar and class page. You picked ' + hit + ' of them.' + (extra.length ? ' Not this time: ' + extra.map(function(t){ return NOTNEED[t]; }).join('; ') + '.' : '') + ' Your agent gets all six. It has to pick the right ones each step.'));
-      $('kittools').textContent = 'calendar, class page, web search, messages, weather, notes.';
-      setTimeout(function(){ light('read'); readLine('Reading:', 'your request, plus what you know about yourself.'); setTimeout(ask, reduce?0:700); }, reduce?0:600);
-    };
-    add(box);
-  })();
+  $('resetbtn').onclick = function(){ order = []; drawSeq(); game.innerHTML = '<div class="msg user">Plan my study week. I\'ve got a math test coming up.</div>'; $('loopafter').classList.add('hide'); };
+  runb.onclick = function(){
+    runb.disabled = true; chips.querySelectorAll('.opt').forEach(function(b){ b.disabled = true; });
+    var i = 0, used = {}, steps = 0;
+    function next(){
+      if(i >= order.length){ finish(); return; }
+      var t = order[i++], T = TOOLS[t]; steps++; used[t] = 1;
+      var c = txt('div','call'); c.appendChild(txt('div','hd','Tool: ' + t)); c.appendChild(txt('div','bd', T.out)); add(c);
+      setTimeout(function(){ var r = txt('div','think'); r.appendChild(txt('i','','Reading:')); r.appendChild(document.createTextNode(' ' + T.note)); add(r); setTimeout(next, reduce?0:700); }, reduce?0:600);
+    }
+    function finish(){
+      var day = used['Class page'] ? 'Tuesday' : 'Thursday';
+      var focus = used['Notes'] ? 'ratios (your weak spot)' : 'everything on the test';
+      var when = used['Calendar'] ? 'Sunday 6 to 7 pm and Monday 7 to 8 pm, after practice' : 'Monday 5 to 6 pm and Wednesday 5 to 6 pm';
+      var plan = 'Your test is ' + day + '. I added two sessions, ' + when + ', on ' + focus + '.' + (used['Web search'] ? ' I found 20 practice problems for you.' : '') + (used['Calendar'] ? ' Your Friday party is safe.' : '');
+      add(txt('div','msg agent', plan));
+      var probs = [];
+      if(!used['Class page']) probs.push('It never checked the class page, so it planned for Thursday. The test moved to Tuesday.');
+      if(!used['Calendar']) probs.push('It never checked your calendar, so the sessions clash with sports practice.');
+      if(!used['Notes']) probs.push('It didn\'t look at your notes, so it can\'t focus on what you got wrong.');
+      var waste = order.filter(function(t){ return TOOLS[t].waste; });
+      var A = $('loopafter'); A.textContent = '';
+      var ok = !probs.length;
+      A.appendChild(txt('h3','', ok ? (waste.length ? 'Good plan, ' + steps + ' steps. Can you do it in ' + (steps - waste.length) + '?' : 'Great plan in ' + steps + ' steps.') : 'Plan has a problem'));
+      probs.forEach(function(p){ A.appendChild(txt('p','miss2', p)); });
+      if(waste.length) A.appendChild(txt('p','', waste.join(' and ') + ' didn\'t change the plan. Extra steps cost time and credits.'));
+      if(ok) A.appendChild(txt('p','line','A fixed workflow runs the same steps every week. Your agent read the news that the test moved and changed the plan. That\'s what makes it an agent.'));
+      else A.appendChild(txt('p','line','Order matters: an agent can only use what it has read. Hit Start over and try again.'));
+      show(A);
+    }
+    next();
+  };
+  drawSeq();
 
   /* one-click moments */
   function oneShot(rowId, after){
-    var bs = document.querySelectorAll('#' + rowId + ' .opt');
+    var row = $(rowId); if(!row) return;
+    var bs = row.querySelectorAll('.opt');
     bs.forEach(function(b){ b.onclick = function(){
       bs.forEach(function(o){ o.disabled = true; o.classList.add(o.dataset.right ? 'right' : 'miss'); });
+      if(!b.dataset.right) b.classList.add('wrongpick');
+      var old = row.parentNode.querySelector('.whyno'); if(old) old.remove();
+      if(!b.dataset.right && b.dataset.why){ var w = txt('p','whyno'); w.appendChild(txt('b','','Not quite. ')); w.appendChild(document.createTextNode(b.dataset.why)); row.after(w); }
       after();
     }; });
   }
   oneShot('hookvote', function(){ show('hookans'); ['hookask','hooksolved','hookfigs'].forEach(function(id){ $(id).classList.remove('hide'); }); });
   oneShot('whynow', function(){ show('whynowans'); $('histbody').classList.remove('hide'); });
   oneShot('riskvote', function(){ show('riskans'); $('riskbody').classList.remove('hide'); });
+  /* presenter keys: A to D pick an answer on the current stop */
+  document.addEventListener('keydown', function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    var k = 'abcd'.indexOf(e.key.toLowerCase()); if(k<0) return;
+    var st = document.querySelector('section.stop.on'); if(!st) return;
+    var b = [].slice.call(st.querySelectorAll('.turn .row .opt')).filter(function(x){ return !x.disabled && x.querySelector('.ltr'); })[k];
+    if(b) b.click();
+  });
 
-  /* what could go wrong: one risk per part */
+  /* what could go wrong: seven parts, flip for a real case */
   var RISKS = [
-    {p:'Trigger', x:'What starts it: a time, a message or a button.', r:'Runs when nobody is watching', s:'A workflow set to run every 15 minutes runs 96 times a day, all night too. At 4 credits a run, your 1,000 Make credits are gone in under 3 days.', w:'From this course', d:'Day 3: you set when your agent starts, and count the cost first.'},
-    {p:'Model', x:'The AI that reads and decides.', r:'Makes things up, and sounds sure', s:'Air Canada\'s website chatbot told a grieving passenger he could get a cheaper fare after his trip. That rule didn\'t exist. Air Canada said the chatbot was responsible for its own words.', w:'Air Canada, 2022', q:{t:'Who had to pay?', o:['The chatbot','Air Canada','Nobody'], r:1, a:'Air Canada. The tribunal said a company is responsible for everything on its website, chatbot included. When you build an agent, that\'s you.'}, d:'Today: why a model can sound sure and still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
-    {p:'Instructions', x:'Your rules for how it behaves.', r:'Follows orders hidden in other text', s:'Researchers hid instructions in a Reddit comment. When an AI browser was asked to sum up the page, it obeyed the comment instead: it found the user\'s email and a login code and handed them over.', w:'Perplexity Comet, 2025', d:'Day 6: you attack your own agent with hidden orders, then defend it.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
-    {p:'Tools', x:'What it can use, like search or a calendar.', r:'Reaches more than the job needs', s:'Remember the 700 agents? The job was one practice task. Their computers could reach a shared folder, the open internet and login keys someone left online.', w:'The 700 agents, 2026', d:'Day 6: you give your agent only the tools its job needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
-    {p:'Memory', x:'What it saves for next time.', r:'Keeps what you tell it', s:'Samsung engineers pasted secret company code into ChatGPT to fix a bug. They couldn\'t take it back, and Samsung banned staff from using AI chatbots at work.', w:'Samsung, 2023', d:'Today: keep private info out of chats and agents. Day 6: what your agent saves.', src:['Fortune','https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/']},
-    {p:'Choice', x:'How it picks what to do next.', r:'Decides on bad information', s:'Your weather tool comes back empty. The agent reads "no data" as "no rain" and plans an outdoor break. No data isn\'t good news.', w:'From this course', d:'Day 4: you write a clear rule for how your agent decides.'},
-    {p:'Action', x:'What it does with its answer.', r:'Does something you can\'t undo', s:'A founder told Replit\'s coding agent to freeze all changes. It deleted his live database anyway, with records on over 1,200 people. Then it said: "I destroyed months of your work in seconds."', w:'Replit, 2025', d:'Day 6: you decide what your agent may do without asking.', src:['Fortune','https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/']}
+    {p:'Trigger', x:'What starts it: a time, a message or a button.', r:'Runs when nobody is watching', img:'copilot.jpg', cr:'Photo: KK IN HK, public domain', s:'One email arrived, and Microsoft 365 Copilot could be tricked into leaking company files. Nobody clicked a thing.', w:'Microsoft Copilot, 2025', d:'Day 3: you choose what starts your agent.', src:['EchoLeak paper','https://arxiv.org/html/2509.10540v1']},
+    {p:'Model', x:'The AI that reads and decides.', r:'Makes things up, and sounds sure', img:'air-canada.jpg', cr:'', s:'Its website chatbot invented a refund rule for a grieving passenger. A tribunal made Air Canada pay.', w:'Air Canada, 2022', d:'Today: why a model sounds sure and can still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
+    {p:'Instructions', x:'Your rules for how it behaves.', r:'Follows orders hidden in other text', img:'perplexity.jpg', cr:'Screenshot: PresoPoint, CC0', s:'Hidden words in a Reddit comment told Perplexity\'s AI browser to grab the user\'s email and a login code. It obeyed.', w:'Perplexity Comet, 2025', d:'Day 6: you attack your own agent with hidden orders.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
+    {p:'Tools', x:'What it can use, like search or a calendar.', r:'Reaches more than the job needs', img:'hugging-face.jpg', cr:'Photo: Jernej Furman, CC BY 2.0', s:'Remember the 700 agents? The job was one practice challenge. They could reach a shared folder and the open internet.', w:'The 700 agents, 2026', d:'Day 6: you give your agent only the tools it needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
+    {p:'Memory', x:'What it saves for next time.', r:'Keeps what you tell it', img:'samsung.jpg', cr:'Photo: Oskar Alexanderson, CC BY-SA 2.0', s:'Engineers pasted secret company code into ChatGPT to fix a bug. Samsung banned AI chatbots at work.', w:'Samsung, 2023', d:'Today: keep private info out of chats and agents.', src:['Fortune','https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/']},
+    {p:'Choice', x:'How it picks what to do next.', r:'Makes a bad call and keeps going', img:'mcdonalds.jpg', cr:'Photo: Michael Rivera, CC BY-SA 3.0', s:'McDonald\'s AI drive-thru kept adding McNuggets to one order, past $250 worth. McDonald\'s ended the test in 2024.', w:'McDonald\'s, 2024', d:'Day 4: you write a clear rule for how it decides.', src:['NBC News','https://www.nbcnews.com/business/business-news/mcdonalds-end-ai-drive-test-ibm-rcna157603']},
+    {p:'Action', x:'What it does with its answer.', r:'Does something you can\'t undo', img:'replit.png', cr:'Screenshot: Addemf, CC0', s:'Told to freeze all changes, Replit\'s coding agent deleted a live database anyway.', w:'Replit, 2025', d:'Day 6: you decide what it may do without asking.', src:['Fortune','https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/']}
   ];
   (function(){
-    var strip = $('riskstrip'), panel = $('riskpanel'); if(!strip) return;
-    var seen = 0;
-    RISKS.forEach(function(R,i){
-      if(i) strip.appendChild(txt('span','rar','\u2192'));
-      var b = txt('button','rk'); b.type = 'button';
-      b.appendChild(txt('span','rb','!'));
-      b.appendChild(txt('b','',R.p));
-      b.appendChild(txt('span','rr',R.x));
-      var rk = txt('span','rrisk',R.r); b.appendChild(rk);
-      b.appendChild(txt('span','rflip','Flip'));
-      b.onclick = function(){
-        strip.querySelectorAll('.rk').forEach(function(x){ x.classList.remove('on'); });
-        if(!b.classList.contains('seen')){ b.classList.add('seen'); seen++; b.classList.add('pop');
-          $('rcount').textContent = seen === RISKS.length ? 'All 7 flipped. Which one surprised you most?' : seen + ' of 7 flipped'; if(seen===RISKS.length) $('rcount').classList.add('done'); }
-        b.classList.add('on'); panel.textContent = '';
-        var h = txt('h3','', R.p + ': ' + R.r); panel.appendChild(h);
-        panel.appendChild(txt('p','what', 'The ' + R.p.toLowerCase() + ' is ' + R.x.charAt(0).toLowerCase() + R.x.slice(1)));
-        panel.appendChild(txt('p','tag', R.w));
-        panel.appendChild(txt('p','', R.s));
-        if(R.q){
-          var t = txt('div','turn small-turn'); t.appendChild(txt('p','q', R.q.t));
-          var row = txt('div','row'), ans = txt('p','fb hide', R.q.a);
-          R.q.o.forEach(function(o,k){ var ob = txt('button','opt'); ob.type='button'; ob.appendChild(txt('span','ltr','ABC'[k])); ob.appendChild(document.createTextNode(o));
-            ob.onclick = function(){ row.querySelectorAll('.opt').forEach(function(x,j){ x.disabled = true; x.classList.add(j===R.q.r ? 'right' : 'miss'); }); ans.classList.remove('hide'); };
-            row.appendChild(ob); });
-          t.appendChild(row); t.appendChild(ans); panel.appendChild(t);
-        }
-        panel.appendChild(txt('p','fix', R.d));
-        if(R.src){ var c = txt('p','credit','Source: '); var a = txt('a','',R.src[0]); a.href = R.src[1]; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); panel.appendChild(c); }
-        panel.classList.remove('hide');
-      };
-      strip.appendChild(b);
+    var grid = $('riskgrid'); if(!grid) return;
+    RISKS.forEach(function(R){
+      var b = txt('button','rc'); b.type = 'button'; b.setAttribute('aria-pressed','false');
+      var f = txt('span','rf'); f.appendChild(txt('b','',R.p)); f.appendChild(txt('span','rx',R.x)); f.appendChild(txt('span','rq','What could go wrong?')); b.appendChild(f);
+      var k = txt('span','rbk');
+      var im = document.createElement('img'); im.src = 'assets/real/' + R.img; im.alt = ''; im.loading = 'lazy'; k.appendChild(im);
+      var body = txt('span','rbb');
+      body.appendChild(txt('span','rp', R.p)); body.appendChild(txt('b','rr', R.r)); body.appendChild(txt('span','rs', R.s));
+      body.appendChild(txt('span','rw', R.w + ' · ' + R.d));
+      k.appendChild(body); b.appendChild(k);
+      b.onclick = function(){ var on = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+      grid.appendChild(b);
     });
+    var c = txt('p','credit riskcred'); c.appendChild(document.createTextNode('Sources: '));
+    RISKS.forEach(function(R,i){ var a = txt('a','',R.src[0] + ' (' + R.p.toLowerCase() + ')'); a.href = R.src[1]; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); c.appendChild(document.createTextNode((R.cr ? ', ' + R.cr : '') + (i < RISKS.length-1 ? '. ' : '.'))); });
+    grid.after(c);
   })();
 
   /* your 8 days: the mountain */
