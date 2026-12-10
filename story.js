@@ -6,12 +6,12 @@
   function txt(tag, cls, s){ var e = document.createElement(tag); if(cls) e.className = cls; if(s!=null) e.textContent = s; return e; }
 
   /* the pipeline sketch */
-  var CORE = ['Trigger','Model','Instructions','Tools','Memory','Choice'], AROUND = ['Output','Human check'];
+  var CORE = ['Trigger','Model','Instructions','Tools','Memory','Choice','Action'], CHECK = 'You check every step';
   function sketch(el, ink, lit){
     function box(p,i){ var c = lit.indexOf(p)>-1 ? ' lit' : (ink.indexOf(p)>-1 ? ' ink' : ''); return (i?'<span class="ar" aria-hidden="true">&rarr;</span>':'') + '<span class="p' + c + '">' + p + '</span>'; }
-    el.innerHTML = CORE.map(box).join('') + '<span class="around">around it:</span>' + AROUND.map(box).join('');
+    el.innerHTML = CORE.map(box).join('') + box(CHECK, 1);
     el.setAttribute('role','img');
-    el.setAttribute('aria-label','The parts of an agent: trigger, model, instructions, tools, memory and choice, with output and human check around it.' + (lit.length ? ' Added this day: ' + lit.join(', ') + '.' : ''));
+    el.setAttribute('aria-label','The seven parts of an agent: trigger, model, instructions, tools, memory, choice and action. You check every step.' + (lit.length ? ' Added this day: ' + lit.join(', ') + '.' : ''));
   }
   document.querySelectorAll('.sk').forEach(function(el){ sketch(el, [], (el.dataset.lit||'').split(',').filter(Boolean)); });
 
@@ -163,29 +163,51 @@
       after();
     }; });
   }
+  oneShot('hookvote', function(){ show('hookans'); ['hookask','hooksolved','hookfigs'].forEach(function(id){ $(id).classList.remove('hide'); }); });
+  oneShot('whynow', function(){ show('whynowans'); $('histbody').classList.remove('hide'); });
+  oneShot('riskvote', function(){ show('riskans'); $('riskbody').classList.remove('hide'); });
+
+  /* what could go wrong: one risk per part */
+  var RISKS = [
+    {p:'Trigger', r:'Runs when nobody is watching', s:'A workflow set to run every 15 minutes runs 96 times a day, all night too. At 4 credits a run, your 1,000 Make credits are gone in under 3 days.', w:'From this course', d:'Day 3: you set when your agent starts, and count the cost first.'},
+    {p:'Model', r:'Makes things up, and sounds sure', s:'Air Canada\'s website chatbot told a grieving passenger he could get a cheaper fare after his trip. That rule didn\'t exist. Air Canada said the chatbot was responsible for its own words.', w:'Air Canada, 2022', q:{t:'Who had to pay?', o:['The chatbot','Air Canada','Nobody'], r:1, a:'Air Canada. The tribunal said a company is responsible for everything on its website, chatbot included. When you build an agent, that\'s you.'}, d:'Today: why a model can sound sure and still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
+    {p:'Instructions', r:'Follows orders hidden in other text', s:'Researchers hid instructions in a Reddit comment. When an AI browser was asked to sum up the page, it obeyed the comment instead: it found the user\'s email and a login code and handed them over.', w:'Perplexity Comet, 2025', d:'Day 6: you attack your own agent with hidden orders, then defend it.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
+    {p:'Tools', r:'Reaches more than the job needs', s:'Remember the 700 agents? The job was one practice task. Their computers could reach a shared folder, the open internet and login keys someone left online.', w:'The 700 agents, 2026', d:'Day 6: you give your agent only the tools its job needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
+    {p:'Memory', r:'Keeps what you tell it', s:'Samsung engineers pasted secret company code into ChatGPT to fix a bug. They couldn\'t take it back, and Samsung banned staff from using AI chatbots at work.', w:'Samsung, 2023', d:'Today: keep private info out of chats and agents. Day 6: what your agent saves.', src:['Fortune','https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/']},
+    {p:'Choice', r:'Decides on bad information', s:'Your weather tool comes back empty. The agent reads "no data" as "no rain" and plans an outdoor break. No data isn\'t good news.', w:'From this course', d:'Day 4: you write a clear rule for how your agent decides.'},
+    {p:'Action', r:'Does something you can\'t undo', s:'A founder told Replit\'s coding agent to freeze all changes. It deleted his live database anyway, with records on over 1,200 people. Then it said: "I destroyed months of your work in seconds."', w:'Replit, 2025', d:'Day 6: you decide what your agent may do without asking.', src:['Fortune','https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/']}
+  ];
   (function(){
-    var gc = $('gc'), dot = $('gdot'), lab = $('glabel'); if(!gc) return;
-    var TOP = 160/933, BOT = 551/933, SPAN = 2.982, y = 396/933, locked = false;
-    function mins(f){ return Math.pow(10, (BOT - f)/(BOT - TOP)*SPAN); }
-    function fmt(m){ if(m < 1.5) return '1 min'; if(m < 60) return Math.round(m) + ' min'; var h = m/60; return (h < 10 ? (Math.round(h*2)/2) : Math.round(h)) + (h < 1.25 ? ' hour' : ' hours'); }
-    function put(f){ y = Math.max(TOP, Math.min(BOT, f)); dot.style.top = (y*100) + '%'; lab.style.top = (y*100) + '%'; var t = fmt(mins(y)); lab.textContent = (locked ? 'Your guess: ' : '') + t; dot.setAttribute('aria-valuetext', t); }
-    function fromEvent(e){ var r = gc.querySelector('img').getBoundingClientRect(); put((e.clientY - r.top)/r.height); }
-    var drag = false;
-    dot.addEventListener('pointerdown', function(e){ if(locked) return; drag = true; dot.setPointerCapture(e.pointerId); e.preventDefault(); });
-    dot.addEventListener('pointermove', function(e){ if(drag) fromEvent(e); });
-    dot.addEventListener('pointerup', function(){ drag = false; });
-    gc.addEventListener('click', function(e){ if(!locked && e.target !== dot && e.target.closest('.gmask')) fromEvent(e); });
-    dot.addEventListener('keydown', function(e){ if(locked) return; if(e.key==='ArrowUp'){ put(y - .01); e.preventDefault(); } if(e.key==='ArrowDown'){ put(y + .01); e.preventDefault(); } });
-    $('glock').onclick = function(){
-      locked = true; dot.disabled = true; this.classList.add('hide'); put(y);
-      $('gmask').classList.add('gone');
-      var g = mins(y), ratio = 320/g;
-      $('gans').textContent = 'The real answer: about 5 hours, for Claude Opus 4.5. ' + (ratio > 1.6 ? 'That\'s about ' + Math.round(ratio) + ' times longer than your guess.' : (ratio < 0.6 ? 'You guessed higher than it got. Not bad, METR\'s newest tests go up to 27 hours.' : 'Very close!'));
-      show('gans'); $('gcap').classList.remove('hide');
-    };
-    put(y);
+    var strip = $('riskstrip'), panel = $('riskpanel'); if(!strip) return;
+    var seen = 0;
+    RISKS.forEach(function(R,i){
+      if(i) strip.appendChild(txt('span','rar','\u2192'));
+      var b = txt('button','rk'); b.type = 'button';
+      b.appendChild(txt('span','rb','!'));
+      b.appendChild(txt('b','',R.p));
+      b.appendChild(txt('span','rr',R.r));
+      b.onclick = function(){
+        strip.querySelectorAll('.rk').forEach(function(x){ x.classList.remove('on'); });
+        if(!b.classList.contains('seen')){ b.classList.add('seen'); seen++; }
+        b.classList.add('on'); panel.textContent = '';
+        var h = txt('h3','', R.p + ': ' + R.r); panel.appendChild(h);
+        panel.appendChild(txt('p','tag', R.w));
+        panel.appendChild(txt('p','', R.s));
+        if(R.q){
+          var t = txt('div','turn small-turn'); t.appendChild(txt('p','q', R.q.t));
+          var row = txt('div','row'), ans = txt('p','fb hide', R.q.a);
+          R.q.o.forEach(function(o,k){ var ob = txt('button','opt'); ob.type='button'; ob.appendChild(txt('span','ltr','ABC'[k])); ob.appendChild(document.createTextNode(o));
+            ob.onclick = function(){ row.querySelectorAll('.opt').forEach(function(x,j){ x.disabled = true; x.classList.add(j===R.q.r ? 'right' : 'miss'); }); ans.classList.remove('hide'); };
+            row.appendChild(ob); });
+          t.appendChild(row); t.appendChild(ans); panel.appendChild(t);
+        }
+        panel.appendChild(txt('p','fix', R.d));
+        if(R.src){ var c = txt('p','credit','Source: '); var a = txt('a','',R.src[0]); a.href = R.src[1]; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); panel.appendChild(c); }
+        panel.classList.remove('hide');
+      };
+      strip.appendChild(b);
+    });
   })();
-  oneShot('vote', function(){ show('voteans'); });
 
   /* your 8 days: the mountain */
   var DAYS = [
@@ -193,12 +215,12 @@
     ['Agents Taking Action','Tools','The agent loop, and how an agent calls a tool to look things up.','A drinks-stand agent that checks the real weather before it decides what to sell.'],
     ['Agent Memory and Autonomy','Trigger and Memory','How an agent starts on its own and remembers between runs, and when a workflow is enough.','A scheduled job that runs tonight and saves notes for tomorrow.'],
     ['Capstone Kickoff','Choice','How to pick a real problem and plan an agent for it.','The first version of your own agent, making one real choice.'],
-    ['Capstone, version one','Output','How to put your agent\'s answer where people will see it.','A page that shows what your agent found. You reach Level 2.'],
-    ['Agent Safety and Defense','Human check','The three risky things, and five ways to defend against them.','Safety rules, attack tests and a human check. You reach Level 3, so it can run on its own.'],
-    ['Red Team and Demo Prep','Human check','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
+    ['Capstone, version one','Action','How to put your agent\'s answer where people will see it.','A page that shows what your agent found. You reach Level 2.'],
+    ['Agent Safety and Defense','You check every step','The three risky things, and five ways to defend against them.','Safety rules, attack tests and a Checker. You reach Level 3, so it can run on its own.'],
+    ['Red Team and Demo Prep','You check every step','How to find weak spots, and how to tell your agent\'s story.','Fixes for everything a partner broke, and a rehearsed demo.'],
     ['Demo Day','The whole agent','What everyone else built.','A demo you\'ll present, followed by questions from the room.']
   ];
-  var PARTS = [['Model','Instructions'],['Tools'],['Trigger','Memory'],['Choice'],['Output'],['Human check'],['Human check'],['Trigger','Model','Instructions','Tools','Memory','Choice','Output','Human check']];
+  var PARTS = [['Model','Instructions'],['Tools'],['Trigger','Memory'],['Choice'],['Action'],['You check every step'],['You check every step'],['Trigger','Model','Instructions','Tools','Memory','Choice','Action','You check every step']];
   var PTS = [[320,632],[462,583],[574,624],[832,575],[719,497],[619,424],[517,281],[646,126]];
   var svg = $('mtnsvg'), NS = 'http://www.w3.org/2000/svg';
   function el(n, a){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); return e; }
@@ -232,29 +254,11 @@
     var b = txt('div'); b.appendChild(txt('h3','', 'Day ' + (i+1) + ': ' + D[0])); b.appendChild(txt('p','part', 'Part you add: ' + D[1]));
     var c = txt('div'); c.appendChild(txt('b','', 'You\'ll learn')); c.appendChild(txt('p','', D[2]));
     var e = txt('div'); e.appendChild(txt('b','', 'You\'ll build')); e.appendChild(txt('p','', D[3]));
-    var ink = [], lit = PARTS[i]; for(var k=0;k<i;k++) ink = ink.concat(PARTS[k]); if(i===6){ ink = CORE.concat(AROUND).filter(function(p){ return p!=='Human check'; }); }
+    var ink = [], lit = PARTS[i]; for(var k=0;k<i;k++) ink = ink.concat(PARTS[k]); if(i===6){ ink = CORE.slice(); }
     var sk = txt('div','sk'); sketch(sk, ink, lit);
     P.appendChild(a.firstChild); P.appendChild(b); var col = txt('div','dcol'); col.appendChild(c); col.appendChild(e); col.style.display='grid'; col.style.gap='.8rem'; P.appendChild(col); P.appendChild(sk);
   }
   if(svg) pick(0);
-
-  /* quick check */
-  var QUIZ = [
-    {q:'What separates a chatbot from an agent?', o:['An agent is a smarter AI model.','An agent can use tools and decide its next step, again and again, until the job is done.','An agent talks more like a person.'], r:1, why:'Both can run on the same kind of AI model. The agent uses tools, reads what comes back and decides what to do next.'},
-    {q:'Why are agents possible now?', o:['Computers finally got fast enough to run them.','AI models got good enough at language to plan steps.','There\'s finally enough data on the internet.'], r:1, why:'Faster computers and more data helped. The big change was large language models, which got good enough around 2022. Each era of AI built on the one before it.'},
-    {q:'What makes agents riskier than chatbots?', o:['They run on newer, less tested AI models.','They take actions on their own, so mistakes can do real damage.','They make things up more often.'], r:1, why:'Agents can run on the same models as chatbots and make the same mistakes. The difference is what happens next. A chatbot\'s mistake is a wrong answer. An agent\'s can wipe a database, like Replit\'s did. That\'s why your agent gets a human check.'}
-  ];
-  var qz = $('quiz');
-  QUIZ.forEach(function(Q,n){
-    var w = txt('div','qz' + (n ? ' hide' : '')); w.appendChild(txt('p','q', (n+1) + '. ' + Q.q));
-    var why = txt('p','why hide', Q.why);
-    var bs = Q.o.map(function(o,i){ var b = txt('button','opt'); b.appendChild(txt('span','ltr','ABCD'[i])); b.appendChild(txt('span','otx',o)); b.type='button'; b.onclick = function(){
-      bs.forEach(function(x,j){ x.disabled = true; x.classList.add(j===Q.r ? 'right' : 'miss'); });
-      if(i!==Q.r) b.classList.add('wrongpick');
-      why.textContent = ''; why.appendChild(txt('b','', i===Q.r ? 'Right! ' : 'Not quite. ')); why.appendChild(document.createTextNode(Q.why));
-      why.classList.toggle('ok', i===Q.r); why.classList.remove('hide'); var nx = w.nextElementSibling; if(nx){ nx.classList.remove('hide'); nx.classList.add('qin'); } }; w.appendChild(b); return b; });
-    w.appendChild(why); qz.appendChild(w);
-  });
 
   go(Math.max(0, stops.findIndex(function(s){ return '#'+s.id === location.hash; })));
 })();
