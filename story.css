@@ -249,7 +249,8 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 
 /* final polish */
 .turn.sortcard.plain{display:block}
-.chain .cgl{font-size:.85rem}
+.chain .cgl{font-size:.85rem;line-height:1;top:.4rem}
+.chain .cgrp{padding-top:1.85rem}
 .choice .opt{font-size:.95rem}
 .daypanel p{font-size:1rem}
 .daypanel .part{font-size:.92rem}
