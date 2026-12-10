@@ -393,3 +393,32 @@ details.more .qa{padding:.8rem 1rem 1rem}
 .keyhint{font-size:.72rem;color:var(--soft);margin:.4rem 0 0}
 
 .rc .rbk img.rlogo{object-fit:contain;background:#fff;padding:1.4rem}
+
+/* start chain v2: all seven parts inside the agent, like the slides (Dec 10) */
+.chain{max-width:none}
+.chain .cgrp{padding:1.85rem .8rem .9rem;width:fit-content;max-width:100%}
+.chain .crow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.chain .cin{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding-bottom:2.3rem}
+.chain .cin .ch{border-color:#9C9EC8}
+.chain .crow>.ch{border-color:#9C9EC8}
+.chain .cloop{left:1.2rem;right:1.2rem;bottom:.55rem}
+.chain .cloop::before{left:-6.5px}
+.chain .cchk{margin:.2rem 0 0;padding:.5rem .7rem;border-top:1.5px dashed #6F72A8;color:var(--sun);font-weight:600;font-size:1rem;opacity:0;animation:chIn .45s ease 1.1s forwards;transition:color .5s}
+.chain .cchk.on{color:#fff}
+.chain .crow>.ch{animation-delay:.1s}
+.chain .cin .ch:nth-of-type(1){animation-delay:.25s}
+.chain .cin .ch:nth-of-type(2){animation-delay:.35s}
+.chain .cin .ch:nth-of-type(3){animation-delay:.45s}
+.chain .cin .ch:nth-of-type(4){animation-delay:.55s}
+.chain .cin .ch:nth-of-type(5){animation-delay:.65s}
+.chain .cin .ch:nth-of-type(6){animation-delay:.75s}
+@media (prefers-reduced-motion:reduce){.chain .cchk{animation:none;opacity:1}}
+@media (max-width:700px){.chain .cloop{left:.6rem;right:.6rem}}
+.chain .cgrp{display:block}
+.chain .crow{align-items:flex-start}
+.chain .crow>.ca{margin-top:1.3rem}
+.chain .cchk{display:block}
+.chain{display:block}
+.chain .cgrp{display:inline-block;width:auto}
+.chain .cchk{width:100%;box-sizing:border-box}
+.chain .cchk{max-width:none}.chain .cgrp{padding-bottom:.6rem}
