@@ -232,14 +232,14 @@
   go(Math.max(0, stops.findIndex(function(s){ return '#'+s.id === location.hash; })));
 })();
 
-/* start chain: a quiet run through the seven parts, looping once, then the check */
+/* start chain: a quiet run through the seven parts, loop twice, then the check */
 (function(){
   var fig = document.querySelector('.chain'); if(!fig) return;
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var row = fig.querySelector('.crow'); var cin = fig.querySelector('.cin'); var chk = fig.querySelector('.cchk');
-  var trig = row.querySelector(':scope > .ch'); var a1 = row.querySelector(':scope > .ca');
-  var inner = Array.prototype.slice.call(cin.children).filter(function(e){ return e.classList.contains('ch') || e.classList.contains('ca'); });
-  var seq = [[trig],[a1]].concat(inner.map(function(e){return [e];}), [['loop']], inner.map(function(e){return [e];}), [[chk],[],[]]);
+  var row = fig.querySelector('.crow'); var chk = fig.querySelector('.cchk');
+  var items = Array.prototype.slice.call(row.children).filter(function(e){ return e.classList.contains('ch') || e.classList.contains('ca'); });
+  var trig = items.slice(0,2), inner = items.slice(2);
+  var seq = trig.map(function(e){return [e];}).concat(inner.map(function(e){return [e];}), [['loop']], inner.map(function(e){return [e];}), [[chk],[],[]]);
   var i = 0, prev = [];
   function step(){
     prev.forEach(function(e){ if(e==='loop') fig.classList.remove('looping'); else e.classList.remove('on'); });

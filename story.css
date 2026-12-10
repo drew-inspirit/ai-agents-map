@@ -422,3 +422,12 @@ details.more .qa{padding:.8rem 1rem 1rem}
 .chain .cgrp{display:inline-block;width:auto}
 .chain .cchk{width:100%;box-sizing:border-box}
 .chain .cchk{max-width:none}.chain .cgrp{padding-bottom:.6rem}
+
+/* start chain v3: one strip, like the slides */
+.chain.strip .crow{align-items:center}
+.chain.strip .crow>.ca{margin-top:0}
+.chain.strip .cre{color:var(--sun);font-size:1.5rem;font-weight:700;line-height:1;margin:0 .1rem 0 .2rem;transition:transform .6s}
+.chain.strip.looping .cre{transform:rotate(360deg)}
+.chain.strip .cchk{border:0;padding:0 .2rem;margin:0;width:auto;font-size:1rem;white-space:nowrap}
+.chain.strip .cgrp{padding:1.85rem .8rem .8rem}
+.chain.strip .crow{gap:.35rem}.chain.strip .ch{padding:.4rem .55rem}.chain.strip .ch b{font-size:.92rem}.chain.strip .ca{width:.9rem}.chain.strip .cchk{font-size:.95rem}
