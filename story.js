@@ -71,22 +71,23 @@
 
   /* be the agent: pick tools in order, then run */
   var TOOLS = {
-    'Class page': {out:'Math test moved to Tuesday!\nTopics: fractions and ratios', note:'Test is Tuesday, not Thursday. Fractions and ratios.'},
-    'Notes': {out:'Last quiz: ratios 4/10, fractions 9/10', note:'Ratios need the most work.'},
-    'Calendar': {out:'Sun: free\nMon: practice until 6\nFri: birthday party, 7 pm', note:'Sunday and Monday evenings are free before the test.'},
-    'Web search': {out:'Found 20 ratio practice problems', note:'Good practice for the weak spot.'},
-    'Messages': {out:'Sam: wait the test moved??', note:'Sam doesn\'t know much. That step didn\'t help.', waste:1},
-    'Weather': {out:'Sunny all week', note:'Nice, but it doesn\'t change the plan. Wasted step.', waste:1}
+    'Class page': {ico:'googleclassroom', app:'Google Classroom', out:'Math test moved to Tuesday!\nTopics: fractions and ratios', note:'Test is Tuesday, not Thursday. Fractions and ratios.'},
+    'Notes': {ico:'googlekeep', app:'Google Keep', out:'Last quiz: ratios 4/10, fractions 9/10', note:'Ratios need the most work.'},
+    'Calendar': {ico:'googlecalendar', app:'Google Calendar', out:'Sun: free\nMon: practice until 6\nFri: birthday party, 7 pm', note:'Sunday and Monday evenings are free before the test.'},
+    'Web search': {ico:'google', app:'Google Search', out:'Found 20 ratio practice problems', note:'Good practice for the weak spot.'},
+    'Messages': {ico:'whatsapp', app:'WhatsApp', out:'Sam: wait the test moved??', note:'Sam doesn\'t know much. That step didn\'t help.', waste:1},
+    'Weather': {ico:'accuweather', app:'AccuWeather', out:'Sunny all week', note:'Nice, but it doesn\'t change the plan. Wasted step.', waste:1}
   };
   var order = [], chips = $('toolchips'), seq = $('seq'), runb = $('runbtn'), game = $('game');
   function drawSeq(){
     seq.textContent = '';
     if(!order.length){ seq.appendChild(txt('span','seqempty','Your order shows up here')); }
-    order.forEach(function(t,i){ if(i) seq.appendChild(txt('span','ar','→')); var c = txt('span','sq'); c.appendChild(txt('b','',String(i+1))); c.appendChild(document.createTextNode(' ' + t)); seq.appendChild(c); });
+    order.forEach(function(t,i){ if(i) seq.appendChild(txt('span','ar','→')); var c = txt('span','sq'); c.appendChild(txt('b','',String(i+1))); c.appendChild(icon(t)); c.appendChild(document.createTextNode(t)); seq.appendChild(c); });
     runb.disabled = !order.length;
-    chips.querySelectorAll('.opt').forEach(function(b){ b.disabled = order.indexOf(b.textContent)>-1 || order.length>=4; });
+    chips.querySelectorAll('.opt').forEach(function(b){ b.disabled = order.indexOf(b.dataset.tool)>-1 || order.length>=4; });
   }
-  Object.keys(TOOLS).forEach(function(t){ var b = txt('button','opt',t); b.type='button'; b.onclick = function(){ if(order.length<4 && order.indexOf(t)<0){ order.push(t); drawSeq(); } }; chips.appendChild(b); });
+  function icon(t){ var i = document.createElement('img'); i.src = 'assets/logos/' + TOOLS[t].ico + '.svg'; i.alt = ''; i.className = 'tico'; return i; }
+  Object.keys(TOOLS).forEach(function(t){ var b = txt('button','opt'); b.type='button'; b.dataset.tool = t; b.appendChild(icon(t)); b.appendChild(document.createTextNode(t)); b.onclick = function(){ if(order.length<4 && order.indexOf(t)<0){ order.push(t); drawSeq(); } }; chips.appendChild(b); });
   function add(el){ el.classList.add('step'); game.appendChild(el); game.scrollTop = game.scrollHeight; }
   $('resetbtn').onclick = function(){ order = []; drawSeq(); game.innerHTML = '<div class="msg user">Plan my study week. I\'ve got a math test coming up.</div>'; $('loopafter').classList.add('hide'); };
   runb.onclick = function(){
@@ -95,7 +96,7 @@
     function next(){
       if(i >= order.length){ finish(); return; }
       var t = order[i++], T = TOOLS[t]; steps++; used[t] = 1;
-      var c = txt('div','call'); c.appendChild(txt('div','hd','Tool: ' + t)); c.appendChild(txt('div','bd', T.out)); add(c);
+      var c = txt('div','call'); var hd = txt('div','hd'); hd.appendChild(icon(t)); hd.appendChild(document.createTextNode(T.app + ' \u00b7 ' + t.toLowerCase())); c.appendChild(hd); c.appendChild(txt('div','bd', T.out)); add(c);
       setTimeout(function(){ var r = txt('div','think'); r.appendChild(txt('i','','Reading:')); r.appendChild(document.createTextNode(' ' + T.note)); add(r); setTimeout(next, reduce?0:700); }, reduce?0:600);
     }
     function finish(){
@@ -140,15 +141,17 @@
   /* presenter keys: A to D pick an answer on the current stop */
   document.addEventListener('keydown', function(e){
     if(e.altKey||e.ctrlKey||e.metaKey) return;
-    var k = 'abcd'.indexOf(e.key.toLowerCase()); if(k<0) return;
+    if(e.target.tagName==='INPUT') return;
     var st = document.querySelector('section.stop.on'); if(!st) return;
+    if(e.key.toLowerCase()==='r'){ var rb = [].slice.call(st.querySelectorAll('.turn .row .opt[data-right]')).filter(function(x){ return !x.disabled; })[0]; if(rb) rb.click(); return; }
+    var k = 'abcd'.indexOf(e.key.toLowerCase()); if(k<0) return;
     var b = [].slice.call(st.querySelectorAll('.turn .row .opt')).filter(function(x){ return !x.disabled && x.querySelector('.ltr'); })[k];
     if(b) b.click();
   });
 
   /* what could go wrong: seven parts, flip for a real case */
   var RISKS = [
-    {p:'Trigger', x:'What starts it: a time, a message or a button.', r:'Runs when nobody is watching', img:'copilot.jpg', cr:'Photo: KK IN HK, public domain', s:'One email arrived, and Microsoft 365 Copilot could be tricked into leaking company files. Nobody clicked a thing.', w:'Microsoft Copilot, 2025', d:'Day 3: you choose what starts your agent.', src:['EchoLeak paper','https://arxiv.org/html/2509.10540v1']},
+    {p:'Trigger', x:'What starts it: a time, a message or a voice command.', r:'Starts when it shouldn\'t', img:'echo.jpg', cr:'Photo: Mack Male, CC BY-SA 2.0', s:'A TV anchor said "Alexa ordered me a dollhouse" on air. Echo speakers in viewers\' homes heard it and tried to order dollhouses.', w:'Amazon Alexa, 2017', d:'Day 3: you choose exactly what starts your agent.', src:['The Register','https://www.theregister.co.uk/2017/01/07/tv_anchor_says_alexa_buy_me_a_dollhouse_and_she_does/']},
     {p:'Model', x:'The AI that reads and decides.', r:'Makes things up, and sounds sure', img:'air-canada.jpg', cr:'', s:'Its website chatbot invented a refund rule for a grieving passenger. A tribunal made Air Canada pay.', w:'Air Canada, 2022', d:'Today: why a model sounds sure and can still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
     {p:'Instructions', x:'Your rules for how it behaves.', r:'Follows orders hidden in other text', img:'perplexity.jpg', cr:'Screenshot: PresoPoint, CC0', s:'Hidden words in a Reddit comment told Perplexity\'s AI browser to grab the user\'s email and a login code. It obeyed.', w:'Perplexity Comet, 2025', d:'Day 6: you attack your own agent with hidden orders.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
     {p:'Tools', x:'What it can use, like search or a calendar.', r:'Reaches more than the job needs', img:'hugging-face.jpg', cr:'Photo: Jernej Furman, CC BY 2.0', s:'Remember the 700 agents? The job was one practice challenge. They could reach a shared folder and the open internet.', w:'The 700 agents, 2026', d:'Day 6: you give your agent only the tools it needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
