@@ -150,6 +150,7 @@ main *,main *::before,main *::after,.top *,.bottom,.bottom *,.prog i{border-radi
 .scale{margin:1rem 0 .6rem;max-width:58rem}
 .scalebar{width:100%;height:auto;display:block}
 .scalebar .gap{font-family:Poppins,sans-serif;font-size:17px;font-weight:600;fill:#5B5D86;text-anchor:middle}
+.scalebar .ev{font-family:Poppins,sans-serif;font-size:16px;font-weight:500;fill:#5B5D86;text-anchor:middle}
 .scalebar .yl{font-family:Poppins,sans-serif;font-size:17px;font-weight:700;fill:#2E3066;text-anchor:middle}
 .scale figcaption{font-size:.92rem;color:var(--soft)}
 
