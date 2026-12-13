@@ -97,7 +97,7 @@
       if(i >= order.length){ finish(); return; }
       var t = order[i++], T = TOOLS[t]; steps++; used[t] = 1;
       var c = txt('div','call'); var hd = txt('div','hd'); hd.appendChild(icon(t)); hd.appendChild(document.createTextNode(T.app + ' \u00b7 ' + t.toLowerCase())); c.appendChild(hd); c.appendChild(txt('div','bd', T.out)); add(c);
-      setTimeout(function(){ var r = txt('div','think'); r.appendChild(txt('i','','Reading:')); r.appendChild(document.createTextNode(' ' + T.note)); add(r); setTimeout(next, reduce?0:1300); }, reduce?0:1100);
+      setTimeout(function(){ var r = txt('div','think'); r.appendChild(txt('i','','Reading:')); r.appendChild(document.createTextNode(' ' + T.note)); add(r); setTimeout(next, reduce?0:1800); }, reduce?0:1500);
     }
     function finish(){
       var day = used['Class page'] ? 'Tuesday' : 'Thursday';
@@ -246,5 +246,5 @@
     var cur = seq[i]; cur.forEach(function(e){ if(e==='loop') fig.classList.add('looping'); else e.classList.add('on'); });
     prev = cur; i = (i+1) % seq.length;
   }
-  setTimeout(function(){ step(); setInterval(function(){ if(!document.body.classList.contains('dark')) return; step(); }, 650); }, 1500);
+  setTimeout(function(){ step(); setInterval(function(){ if(!document.body.classList.contains('dark')) return; step(); }, 1300); }, 1500);
 })();
