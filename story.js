@@ -180,7 +180,7 @@
 
   /* your 8 days: the mountain */
   var DAYS = [
-    ['Meet the Machine','Model and Instructions','How a language model learns, why it can be confidently wrong, and how to write instructions that work.','Your first agent in Make, with a strategy for the Trust Game. Tomorrow it plays your classmates\' agents in the Arena.'],
+    ['Meet the Machine','Model and Instructions','How a language model learns, why it can be confidently wrong, and how to write instructions that work.','Your first agent in Make, with a strategy for the Trust Game. Then it plays your classmates\' agents in the Arena.'],
     ['Agents Taking Action','Tools','The agent loop, and how an agent calls a tool to look things up.','A drinks-stand agent that checks the real weather before it decides what to sell.'],
     ['Agent Memory and Autonomy','Trigger and Memory','How an agent starts on its own and remembers between runs, and when a workflow is enough.','A scheduled job that runs tonight and saves notes for tomorrow.'],
     ['Capstone Kickoff','Choice','How to pick a real problem and plan an agent for it.','The first version of your own agent, making one real choice.'],
