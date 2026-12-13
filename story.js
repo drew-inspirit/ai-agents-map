@@ -71,10 +71,10 @@
 
   /* be the agent: pick tools in order, then run */
   var TOOLS = {
-    'Class page': {ico:'googleclassroom', app:'Google Classroom', out:'Math test moved to Tuesday!\nTopics: fractions and ratios', note:'Test is Tuesday, not Thursday. Fractions and ratios.'},
-    'Notes': {ico:'googlekeep', app:'Google Keep', out:'Last quiz: ratios 4/10, fractions 9/10', note:'Ratios need the most work.'},
+    'Class page': {ico:'googleclassroom', app:'Google Classroom', out:'Math test moved to Tuesday!\nTopics: calculus and linear algebra', note:'Test is Tuesday, not Thursday. Calculus and linear algebra.'},
+    'Notes': {ico:'googlekeep', app:'Google Keep', out:'Last quiz: linear algebra 4/10, calculus 9/10', note:'Linear algebra needs the most work.'},
     'Calendar': {ico:'googlecalendar', app:'Google Calendar', out:'Sun: free\nMon: practice until 6\nFri: birthday party, 7 pm', note:'Sunday and Monday evenings are free before the test.'},
-    'Web search': {ico:'google', app:'Google Search', out:'Found 20 ratio practice problems', note:'Good practice for the weak spot.'},
+    'Web search': {ico:'google', app:'Google Search', out:'Found 20 linear algebra practice problems', note:'Good practice for the weak spot.'},
     'Messages': {ico:'whatsapp', app:'WhatsApp', out:'Sam: wait the test moved??', note:'Sam doesn\'t know much. That step didn\'t help.', waste:1},
     'Weather': {ico:'accuweather', app:'AccuWeather', out:'Sunny all week', note:'Nice, but it doesn\'t change the plan. Wasted step.', waste:1}
   };
@@ -101,7 +101,7 @@
     }
     function finish(){
       var day = used['Class page'] ? 'Tuesday' : 'Thursday';
-      var focus = used['Notes'] ? 'ratios (your weak spot)' : 'everything on the test';
+      var focus = used['Notes'] ? 'linear algebra (your weak spot)' : 'everything on the test';
       var when = used['Calendar'] ? 'Sunday 6 to 7 pm and Monday 7 to 8 pm, after practice' : 'Monday 5 to 6 pm and Wednesday 5 to 6 pm';
       var plan = 'Your test is ' + day + '. I added two sessions, ' + when + ', on ' + focus + '.' + (used['Web search'] ? ' I found 20 practice problems for you.' : '') + (used['Calendar'] ? ' Your Friday party is safe.' : '');
       add(txt('div','msg agent', plan));
