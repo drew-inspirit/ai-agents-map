@@ -73,9 +73,15 @@ function ridge(v) {
   SKY.forEach(p => { const [x, y] = see(l, p, v.q), k = Math.round(x/10); if (!(o.get(k) <= y)) o.set(k, y); });
   return o;
 }
+const gauge = {};
+function makeGauge() {
+  const box = document.createElement('div'); box.id = 'gauge'; box.inert = true; box.setAttribute('aria-hidden', 'true');
+  IDS.forEach(id => { if (FULL[id]) FULL[id](); const g = $(id).cloneNode(true); g.classList.add('on'); gauge[id] = g; });
+  IDS.forEach(id => box.appendChild(gauge[id])); document.body.appendChild(box);
+}
 function boxes(id) {
   const out = [];
-  $(id).querySelectorAll('h1,h2,h3,p,li,dt,dd,button,img,.cell,#lps').forEach(e => {
+  gauge[id].querySelectorAll('h1,h2,h3,p,li,dt,dd,button,img,.cell,#lps').forEach(e => {
     if (!e.offsetWidth && e.id !== 'lps') return;
     let r = e.getBoundingClientRect();
     if (/^(H\d|P|DT|DD)$/.test(e.tagName) && e.firstChild) { const g = document.createRange(); g.selectNodeContents(e); r = g.getBoundingClientRect(); }
@@ -178,11 +184,11 @@ function solid(img) {
   };
   flat = false; document.body.classList.add('solid');
 }
-/* shrink the type a little if a scene would run into the buttons */
-function fitType(id) {
+/* one type size for every page: the biggest that lets the fullest page clear the buttons */
+function fitType() {
   const R = document.documentElement; R.style.fontSize = ''; if (!wide()) return;
   const b = parseFloat(getComputedStyle(R).fontSize);
-  for (let k = 1; k >= .64; k -= .03) { R.style.fontSize = b*k + 'px'; if (Math.max(...boxes(id).map(r => r.bottom)) < $('nav').getBoundingClientRect().top - 12) break; }
+  for (let k = 1; k >= .6; k -= .02) { R.style.fontSize = b*k + 'px'; const top = $('nav').getBoundingClientRect().top - 12; if (IDS.every(id => Math.max(...boxes(id).map(r => r.bottom)) < top)) break; }
 }
 
 /* scenes: Next runs a scene's own steps first, then climbs on */
@@ -202,7 +208,7 @@ function go(i) {
   if (i < 0 || i >= IDS.length || i === cur) return;
   stop(); clearTimeout(swap); goal = 0;
   const id = IDS[i], from = IDS[cur], first = cur < 0; cur = i; steps = [];
-  document.body.classList.toggle('night', id === 'start');
+  document.body.classList.toggle('night', id === 'start' || id === 'days'); document.body.classList.toggle('home', id === 'start');
   signs.forEach(g => { g.classList.toggle('off', id !== 'start' && id !== 'days'); g.classList.toggle('far', id === 'days'); });
   pins.forEach(g => g.classList.toggle('off', id !== 'days'));
   me.classList.toggle('off', id === 'days' || id === 'start');
@@ -210,8 +216,7 @@ function go(i) {
   document.querySelectorAll('#top button').forEach(b => b.dataset.id === GROUP[id] ? b.setAttribute('aria-current','true') : b.removeAttribute('aria-current'));
   const open = () => {
     IDS.forEach(x => $(x).classList.toggle('on', x === id)); scrollTo(0, 0);
-    if (FULL[id]) FULL[id]();                       /* lay out the fullest version first, so nothing jumps later */
-    rest(); fitType(id); const c = camOf(id);
+    rest(); const c = camOf(id);
     if (id === 'loop') clearLoop();
     $(id).querySelectorAll('[data-step]').forEach(e => { e.classList.add('wait'); if (e.dataset.step) steps.push([e.dataset.step, () => { e.classList.remove('wait'); soft(e); e.scrollIntoView({block:'nearest'}); }]); });
     if (ENTER[id]) ENTER[id]();
@@ -229,7 +234,7 @@ addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') go(cur-1);
 });
-let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitType(IDS[cur]); cam = camOf(IDS[cur]); draw(); }, 120); });
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { fitType(); cam = camOf(IDS[cur]); draw(); }, 120); });
 
 /* small changes inside a scene fade in */
 const soft = (...e) => calm || e.forEach(x => x.animate && x.animate([{opacity:0},{opacity:1}], {duration:380, easing:'ease-out'}));
@@ -305,12 +310,12 @@ const ST = [
 ];
 function story(i) {
   const [im, op, q, a, c, u] = ST[i];
-  $('sti').hidden = false; $('stq').className = 'big'; $('sti').src = 'assets/real/' + im; $('sti').style.objectPosition = op; $('stq').textContent = q; $('sta').textContent = '';
+  $('sti').hidden = $('sth').hidden = false; $('stq').className = 'big'; $('sti').src = 'assets/real/' + im; $('sti').style.objectPosition = op; $('stq').textContent = q; $('sta').textContent = '';
   $('stc').textContent = 'Source: '; const l = add($('stc'), 'a', '', c); l.href = u; l.target = '_blank'; l.rel = 'noopener'; if (i) soft($('sti'), $('stq'));
   steps = [['What happened?', () => { $('sta').textContent = a; soft($('sta')); steps = [i < 2 ? ['Next story', () => story(i+1)] : ['One last question', wrap]]; }]]; label();
 }
 function wrap() {
-  $('sti').hidden = true; $('stq').className = 'huge'; $('stc').textContent = ''; $('stq').textContent = 'So why are agents riskier than chatbots?'; soft($('stq')); $('sta').textContent = '';
+  $('sti').hidden = $('sth').hidden = true; $('stq').className = 'huge'; $('stc').textContent = ''; $('stq').textContent = 'So why are agents riskier than chatbots?'; soft($('stq')); $('sta').textContent = '';
   steps = [['Answer', () => { $('sta').textContent = 'They can take actions, like deleting a database.'; add($('sta'), 'span', 'more', 'The more actions they take, the bigger the risk. And as they get more capable, a mistake can do more damage.'); soft($('sta')); }]]; label();
 }
 
@@ -340,10 +345,11 @@ function day(i, quiet) {
   steps = i < 5 ? [[`Day ${i+2}`, () => day(i+1)]] : []; label();
 }
 
+makeGauge(); fitType();
 const photo = $('world').querySelector('img'), begin = () => {
   try { solid(photo); } catch (e) { paint = null; flat = true; }
   if (cur < 0) go(Math.max(0, IDS.indexOf(location.hash.slice(1)))); else { cam = camOf(IDS[cur]); draw(); }
 };
 if (photo.complete && photo.naturalWidth) begin(); else { photo.addEventListener('load', begin, {once:true}); go(Math.max(0, IDS.indexOf(location.hash.slice(1)))); }
-document.fonts && document.fonts.ready.then(() => { if (cur >= 0 && !document.body.classList.contains('move')) { fitType(IDS[cur]); cam = camOf(IDS[cur]); draw(); } });
+document.fonts && document.fonts.ready.then(() => { if (cur >= 0 && !document.body.classList.contains('move')) { fitType(); cam = camOf(IDS[cur]); draw(); } });
 }
