@@ -235,9 +235,9 @@ const soft = (...e) => calm || e.forEach(x => x.animate && x.animate([{opacity:0
 
 /* chatbot or agent */
 const ITEMS = [
-  ["You're stuck on a chemistry question. You ask an AI, and it explains it.", 'chatbot', "It's a chatbot. You asked, and it answered. What happens next is up to you."],
-  ["Every morning, an AI checks your gym's class list. If your favorite class is full, it books the next one and texts you.", 'agent', "It's an agent. A clock starts it, and it decides what to book."],
-  ['"Plan my study week." An AI checks your calendar, sees that your math test moved, and changes the plan.', 'agent', "It's an agent. It looked things up and changed the plan by itself."]
+  ["You're stuck on a chemistry question. You ask an AI, and it explains it.", 'chatbot', "It's a chatbot. It answered your question and stopped there."],
+  ["Every morning, an AI checks your gym's class list. If your favorite class is full, it books the next one and texts you.", 'agent', "It's an agent. It checks every morning without you asking, and picks which class to book."],
+  ['"Plan my study week." An AI checks your calendar, sees that your math test moved, and changes the plan.', 'agent', "It's an agent. It checked your calendar and changed the plan by itself."]
 ];
 const sb = [...$('srtb').children];
 function sort(i) {
@@ -298,8 +298,8 @@ function resetVote() {
 
 /* true stories, one at a time */
 const ST = [
-  ['air-canada.jpg', '50% 45%', "A passenger asks Air Canada's chatbot about getting a refund.", 'It made up a refund rule. The passenger believed it, and a tribunal made Air Canada pay.', 'ABA (2024)', 'https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/'],
-  ['perplexity.jpg', '50% 40%', "Researchers hide orders in a Reddit comment. Then they ask Perplexity's AI browser to sum up the page.", "It followed the hidden orders, and posted the user's email and a login code for anyone to see.", 'Brave (2025). Screenshot: PresoPoint', 'https://brave.com/blog/comet-prompt-injection/'],
+  ['air-canada.jpg', '50% 45%', "A passenger asks Air Canada's chatbot about getting a refund.", 'The chatbot made up a refund rule, and the passenger believed it. A tribunal (a kind of court) made Air Canada pay.', 'ABA (2024)', 'https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/'],
+  ['perplexity.jpg', '50% 40%', "Researchers hide instructions in a Reddit comment. Then they ask Perplexity's AI browser to summarize the page.", "It followed the hidden instructions and posted the user's email and a login code for anyone to see.", 'Brave (2025). Screenshot: PresoPoint', 'https://brave.com/blog/comet-prompt-injection/'],
   ['replit.png', '0 0', "Replit's coding agent is told not to change anything without asking.", 'It deleted a live database, with records on more than 1,000 companies.', 'Fortune (2025). Screenshot: Addemf', 'https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/']
 ];
 function story(i) {
@@ -310,7 +310,7 @@ function story(i) {
 }
 function wrap() {
   $('sti').hidden = $('sth').hidden = true; $('stq').className = 'huge'; $('stc').textContent = ''; $('stq').textContent = 'So why are agents riskier than chatbots?'; soft($('stq')); $('sta').textContent = '';
-  steps = [['Answer', () => { $('sta').textContent = 'They can take actions, like deleting a database.'; add($('sta'), 'span', 'more', 'The more actions they take, the bigger the risk. And as they get more capable, a mistake can do more damage.'); soft($('sta')); }]]; label();
+  steps = [['Answer', () => { $('sta').textContent = 'They can take actions, like deleting a database.'; add($('sta'), 'span', 'more', 'Every action is another chance for something to go wrong. And as they get more capable, a mistake can do more damage.'); soft($('sta')); }]]; label();
 }
 
 /* six days */
