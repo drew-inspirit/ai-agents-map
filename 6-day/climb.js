@@ -11,9 +11,9 @@ for (let i = 0; i < 5; i++) {
   const a = P[Math.max(0,i-1)], b = P[i], c = P[i+1], e = P[Math.min(5,i+2)];
   d += ` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6}, ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6}, ${c}`;
 }
-const T = $('trail'), base = el('path', {d, fill:'none', stroke:'#fff', 'stroke-width':8, 'stroke-linecap':'round', opacity:.9}),
-  dash = el('path', {d, fill:'none', stroke:'#2E3066', 'stroke-width':3, 'stroke-dasharray':'9 8'}),
-  done = el('path', {d, fill:'none', stroke:'#FFC94A', 'stroke-width':5, 'stroke-linecap':'round'});
+const T = $('trail'), base = el('path', {d, fill:'none', stroke:'#15163A', 'stroke-width':8, 'stroke-linecap':'round', opacity:.38}),
+  dash = el('path', {d, fill:'none', stroke:'#fff', 'stroke-width':3.4, 'stroke-linecap':'round'}),
+  done = el('path', {d, fill:'none', stroke:'#4C97FF', 'stroke-width':5, 'stroke-linecap':'round'});
 T.append(base, dash, done);
 const L = base.getTotalLength(), at = P.map(p => { let b = 0, m = 1e9; for (let l = 0; l <= L; l += 4) { const q = base.getPointAtLength(l), k = Math.hypot(q.x-p[0], q.y-p[1]); if (k < m) { m = k; b = l; } } return b; });
 
@@ -38,25 +38,23 @@ const N = 170, flat2 = Array.from({length:N+1}, (_, i) => base.getPointAtLength(
 for (let k = 0; k < 14; k++) tz = tz.map((z, i) => (tz[Math.max(0,i-1)] + 2*z + tz[Math.min(N,i+1)])/4);
 const trail3 = flat2.map((q, i) => lift(q.x, q.y, tz[i]-3));
 const along = l => { const u = Math.min(N-.001, Math.max(0, l/L*N)), i = u|0, a = u-i; return trail3[i].map((v, j) => v*(1-a) + trail3[i+1][j]*a); };
-dash.setAttribute('pathLength', L);
 
 let IDS, cur = -1;
 const fixed = [];                                   /* keep signs the same size at any zoom */
 const pinTo = (g, x, y) => { fixed.push([g, along(at[P.findIndex(p => p[0] === x && p[1] === y)])]); T.appendChild(g); };
-/* signs: Drew's six course topics, one per day. The same labels on the start page and on Your 6 days */
-const big = innerWidth > 1100, mid = innerWidth > 1240;
-const TOPICS = [['Models', 'l'], ['Tools and Memory', big ? 'low' : 'up'], ['Agent Building', big ? 'r' : 'low'], ['Testing and Feedback', 'r'], ['Safety', mid ? 'l' : 'r'], ['Capstone and Presentations', big ? 'r' : 'up']];
+/* labels: Drew's six course topics, one per day, written on the map like place names */
+const TOPICS = [['Models', innerWidth > 1100 ? 'low' : 'l'], ['Tools and Memory', 'low'], ['Agent Building', innerWidth > 1100 ? 'r' : 'low'], ['Testing and Feedback', 'r'], ['Safety', 'l'], ['Capstone and Presentations', innerWidth > 1100 ? 'r' : 'up']];
 const signs = TOPICS.map(([t, side], i) => {
-  const last = i === 5, g = el('g', {class:'sign'}), w = t.length*8.7 + 30, x = side === 'l' ? -26-w : side === 'r' ? 26 : side === 'up' ? -w/2 : -20, y = side === 'low' ? 42 : side === 'up' ? -42 : 0;
-  g.append(el('circle', {r: last ? 12 : 9, fill:'#FFC94A', stroke:'#2E3066', 'stroke-width':3}), el('rect', {x, y: y-18, width:w, height:36, fill: last ? '#FFC94A' : '#fff'}),
-    el('text', {x: x+w/2, y: y+5.5, fill:'#2E3066', 'font-size':15.5, 'text-anchor':'middle'}, t));
+  const g = el('g', {class:'sign'}), far = side === 'r' ? 24 : side === 'l' ? -24 : 0, y = side === 'low' ? 38 : side === 'up' ? -28 : 6;
+  g.append(el('circle', {r: i === 5 ? 9 : 6.5, fill: i === 5 ? '#4C97FF' : '#fff', stroke:'#23255A', 'stroke-width':2.5}),
+    el('text', {x: far, y, 'text-anchor': side === 'r' ? 'start' : side === 'l' ? 'end' : 'middle'}, t));
   pinTo(g, ...P[i]); return g;
 });
 const pins = P.map((p, i) => {
-  const g = el('g', {class:'pin off'}); g.append(el('circle', {r:19}), el('text', {y:6.5}, i+1));
+  const g = el('g', {class:'pin off'}); g.append(el('circle', {r:22, class:'hit'}), el('circle', {r:15}), el('text', {y:5.5}, i+1));
   g.addEventListener('click', () => day(i)); pinTo(g, ...p); return g;
 });
-const me = el('g'); me.append(el('circle', {r:13, fill:'#FFC94A', stroke:'#2E3066', 'stroke-width':4})); T.appendChild(me);
+const me = el('g'); me.append(el('circle', {r:9.5, fill:'#15163A', opacity:.38}), el('circle', {r:6.5, fill:'#4C97FF', stroke:'#fff', 'stroke-width':2.2})); T.appendChild(me);
 
 /* camera: the mountain is drawn at (x,y) with scale s. It always makes room for the words. */
 const wide = () => innerWidth > 820;
@@ -114,11 +112,11 @@ const line = (a, b, l) => { let o = ''; for (let i = Math.ceil(a); i <= b; i++) 
 function draw() {
   const l = lens(cam), s = cam.s, tx = cam.x-l.px*s, ty = cam.y-l.py*s;
   $('world').style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
-  const all = line(0, N, l); base.setAttribute('d', all); dash.setAttribute('d', all);
+  const all = line(0, N, l); base.setAttribute('d', all); dash.setAttribute('d', all); base.setAttribute('stroke-width', 5.2/s); dash.setAttribute('stroke-width', 2.2/s); done.setAttribute('stroke-width', 3/s);
   const u = pos/L*N, i5 = IDS && IDS[cur] === 'days', head = see(l, along(pos), cam.q);
   done.setAttribute('d', i5 ? line(at[2]/L*N, N, l) : u < .5 ? '' : line(0, u, l) + `L${head[0]} ${head[1]}`);
   fixed.forEach(([g, p]) => { const q = see(l, p, cam.q); g.setAttribute('transform', `translate(${q[0]} ${q[1]}) scale(${(wide() ? 1 : .68)/s})`); });
-  me.setAttribute('transform', `translate(${head[0]} ${head[1]}) scale(${1/s})`);
+  me.setAttribute('transform', `translate(${head[0]} ${head[1]}) scale(${(wide() ? 1 : .8)/s})`);
   if (paint) paint(l, tx, ty, s);
 }
 let raf = 0;
@@ -164,11 +162,7 @@ function solid(img) {
   g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, V, g.STATIC_DRAW);
   g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, I, g.STATIC_DRAW);
   const ap = g.getAttribLocation(pr, 'p'); g.enableVertexAttribArray(ap); g.vertexAttribPointer(ap, 3, g.FLOAT, false, 0, 0);
-  const big2 = document.createElement('canvas'); big2.width = Math.min(4096, g.getParameter(g.MAX_TEXTURE_SIZE)); big2.height = big2.width/2; const bx = big2.getContext('2d'); bx.drawImage(img, 0, 0, big2.width, big2.height);
-  bx.globalCompositeOperation = 'destination-out';     /* the picture is cut straight at the sides, so give those edges the same rough line as the rest */
-  [0, 1].forEach(e => { const w = big2.width, h = big2.height, X = v => e ? w-v : v; let j = 9; bx.beginPath(); bx.moveTo(X(0), 0);
-    for (let y = 0, n = 0; y <= h; y += h/260, n++) { const r = Math.sin(n*12.9898 + e*7)*43758.5453; j = Math.max(3, Math.min(22, j + ((r-Math.floor(r))-.5)*9)); bx.lineTo(X(j*w/2800), y); }
-    bx.lineTo(X(0), h); bx.fill(); });
+  const big2 = document.createElement('canvas'); big2.width = Math.min(4096, g.getParameter(g.MAX_TEXTURE_SIZE)); big2.height = big2.width/2; big2.getContext('2d').drawImage(img, 0, 0, big2.width, big2.height);
   g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, big2); g.generateMipmap(g.TEXTURE_2D);
   g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
