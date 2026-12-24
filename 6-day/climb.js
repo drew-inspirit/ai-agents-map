@@ -222,11 +222,11 @@ function wrap() {
 
 /* six days */
 const DAYS = [
-  ['Meet the Machine', 'How AI models work, and how to write good instructions', ['A study buddy', 'An agent that plays the Trust Game', 'A lemonade stand that checks the weather']],
-  ['Memory and your plan', 'How agents remember things', ['An agent with a memory', 'A drawing of your capstone']],
-  ['Build your agent', 'How to use real data', ['The first version of your capstone']],
-  ['Your web page and tests', 'How to turn an agent into an app', ['A web page for your agent', '5 tests to check it works']],
-  ['Safety and user testing', 'How to keep an agent safe', ['Safety rules', 'Fixes from classmates who try it']],
+  ['Meet the Machine', 'How AI models work, and how to write good instructions', ['A quick study buddy assistant', 'An agent that plays the Trust Game', 'An agent that runs a lemonade stand simulation using live data', 'An initial project idea']],
+  ['Memory and your plan', 'How agents remember things', ['An agent with a memory', 'An outline of your capstone project']],
+  ['Build your agent', 'How to use real data', ['The first version of your capstone', 'Your project API tools', 'Your project memory']],
+  ['Your web app and tests', 'How to turn an agent into an app', ['A web app (UI and UX) for your agent', '5 tests to check it works']],
+  ['Safety and user testing', 'How to keep an agent safe', ['Safety rules', 'Fixes from classmates who try it', 'Additional project features']],
   ['Demo Day', 'How to explain what you made', ['A short presentation', 'A live demo of your capstone']]
 ];
 function day(i) {
