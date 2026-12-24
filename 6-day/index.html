@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="map.css?v=20261210b">
-<link rel="stylesheet" href="story.css?v=20261213b">
+<link rel="stylesheet" href="map.css?v=20261224b">
+<link rel="stylesheet" href="story.css?v=20261224b">
 </head>
 <body class="dark">
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -18,35 +18,15 @@
 
 <!-- 1 -->
 <section class="stop" id="start" data-name="Start" aria-labelledby="t-start">
+  <img class="heromtn" src="assets/real/mountain.webp" alt="">
   <div class="hero">
     <h1 id="t-start">Agentic AI and Innovation Lab</h1>
     <p class="sub">How do AI agents work, and how could you build your own to tackle a real problem you choose?</p>
-    <figure class="chain strip" aria-label="The seven parts of an agent: trigger, model, instructions, tools, memory, choice and action. It loops: each action changes what it sees next. You check every step.">
-      <div class="cgrp"><span class="cgl">Your agent</span>
-        <div class="crow">
-          <div class="ch"><b>Trigger</b></div>
-          <span class="ca" aria-hidden="true"></span>
-          <div class="ch"><b>Model</b></div>
-          <span class="ca" aria-hidden="true"></span>
-          <div class="ch"><b>Instructions</b></div>
-          <span class="ca" aria-hidden="true"></span>
-          <div class="ch"><b>Tools</b></div>
-          <span class="ca" aria-hidden="true"></span>
-          <div class="ch"><b>Memory</b></div>
-          <span class="ca" aria-hidden="true"></span>
-          <div class="ch"><b>Choice</b></div>
-          <span class="ca" aria-hidden="true"></span>
-          <div class="ch"><b>Action</b></div>
-          <span class="cre" aria-hidden="true">&#8635;</span>
-          <span class="cchk">You check every step</span>
-        </div>
-      </div>
-    </figure>
     <div class="row">
       <button class="btn" type="button" data-go="1">Get started &rarr;</button>
       <button class="btn ghost" type="button" data-go="7">Skip to the map</button>
     </div>
-    <p class="meta">8 stops, about 12 minutes, together</p>
+    <p class="meta">8 stops, about 8 minutes, together</p>
     <p class="meta keys">Presenting? Arrow keys move between stops. A to D picks an answer, R reveals it.</p>
   </div>
 </section>
@@ -54,7 +34,7 @@
 <!-- 2 -->
 <section class="stop" id="welcome" data-name="Welcome" aria-labelledby="t-welcome">
   <h2 id="t-welcome">Welcome!</h2>
-  <p class="ask"><b>Share:</b> your name, and one thing you'd love an AI to do for you.</p>
+  <p class="ask"><b>Share:</b> your name, and one thing you want to learn about AI.</p>
   <h3 class="cg-h">In this course, you'll</h3>
   <ol class="cg">
     <li>Learn how AI agents work</li>
@@ -131,93 +111,72 @@
 
 <!-- 5 -->
 <section class="stop" id="loop" data-name="The agent loop" aria-labelledby="t-loop">
-  <h2 id="t-loop">Be the agent</h2>
-  <p class="lead"><b>The job:</b> "Plan my study week. I've got a math test coming up." <b>What you know:</b> you study best after 6 pm, with sports practice Monday and Wednesday and a birthday party Friday.</p>
-  <div class="loopgame">
-    <div class="lg-left">
-      <p class="lgstep"><b>1.</b> Tap the tools in the order your agent should use them. Pick up to 4.</p>
-      <div class="toolchips" id="toolchips"></div>
-      <div class="seq" id="seq" aria-live="polite"><span class="seqempty">Your order shows up here</span></div>
-      <div class="row"><button class="btn" type="button" id="runbtn" disabled>Run my agent &rarr;</button><button class="btn ghost" type="button" id="resetbtn">Start over</button></div>
+  <h2 id="t-loop">The agent loop</h2>
+  <p class="lead">A student asks an agent to plan their study week. Watch what it does.</p>
+  <div class="lp2">
+    <div class="lp2-l">
+      <svg id="lpsvg" viewBox="0 0 400 340" role="img" aria-label="The agent loop: it reads what it knows, decides what to do next, acts, then goes round again with the new information">
+        <path id="lppath" d="M200 50 A125 125 0 1 1 199.9 50" fill="none" stroke="#C9CAE6" stroke-width="3"/>
+        <circle id="lpdot" cx="200" cy="50" r="9" fill="#FFC94A" stroke="#2E3066" stroke-width="3"/>
+        <g class="lpn" data-n="read"><rect x="140" y="26" width="120" height="48"/><text x="200" y="58">Read</text></g>
+        <g class="lpn" data-n="decide"><rect x="248" y="213" width="120" height="48"/><text x="308" y="245">Decide</text></g>
+        <g class="lpn" data-n="act"><rect x="32" y="213" width="120" height="48"/><text x="92" y="245">Act</text></g>
+      </svg>
+      <p class="lpnow" id="lpnow" aria-live="polite"></p>
     </div>
-    <div class="lg-right">
-      <div class="trace" id="game" aria-live="polite"><div class="msg user">Plan my study week. I've got a math test coming up.</div></div>
-    </div>
+    <div class="lp2-r" id="lptrace"></div>
   </div>
-  <div class="after hide" id="loopafter"></div>
+  <div class="lpend" id="lpend">
+    <p class="ask"><b>Discuss:</b> What would have gone wrong if it skipped the first check?</p>
+    <button class="btn ghost" type="button" id="lpagain">Play again</button>
+  </div>
 </section>
 
 <!-- 6 -->
 <section class="stop" id="history" data-name="How did we get here?" aria-labelledby="t-history">
   <h2 id="t-history">How did we get here?</h2>
-  <p class="lead">People have imagined thinking machines for centuries. Agents that actually do work only took off in the last few years. What changed?</p>
+  <p class="lead">The idea of AI is about 70 years old, but agents only took off in the last few years. What changed?</p>
   <div class="turn small-turn">
     <div class="row" id="whynow">
       <button class="opt" type="button" data-why="Faster chips helped, but a fast chip can't plan on its own."><span class="ltr">A</span>Chips got fast enough to run AI on a phone</button>
       <button class="opt" type="button" data-right="1"><span class="ltr">B</span>Language models got good enough to plan steps and use tools</button>
       <button class="opt" type="button" data-why="Most agents live on computers, not in robots."><span class="ltr">C</span>Robots got cheap enough to act in the real world</button>
-      <button class="opt" type="button" data-why="Search finds pages. It doesn't do the steps for you."><span class="ltr">D</span>Search engines started answering questions</button>
     </div>
-    <p class="fb hide" id="whynowans">B. Faster chips and tons of text helped train them. But agents needed a model that could read a goal, plan the steps and call tools. That arrived around 2022. Scroll down to see how each era led to the next.</p>
+    <p class="fb hide" id="whynowans">B. An agent needs a model that can read a goal, plan the steps and use tools. That arrived around 2022.</p>
   </div>
   <div class="hide" id="histbody">
-  <figure class="scale"><svg class="scalebar" viewBox="0 0 1000 130" role="img" aria-label="The timeline drawn to scale: AI named in 1956, 41 years to Deep Blue in 1997, 15 years to AlexNet in 2012, 10 years to ChatGPT in 2022, and about 4 years to AI agents now"><line x1="40" y1="60" x2="960" y2="60" stroke="#2E3066" stroke-width="3"/><text x="309" y="42" class="gap">41 years</text><text x="677" y="42" class="gap">15 years</text><text x="842" y="42" class="gap">10</text><text x="934" y="42" class="gap">4</text><circle cx="40" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="40" y="95" class="yl">1956</text><text x="22" y="120" class="ev" style="text-anchor:start">AI named</text><circle cx="579" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="579" y="95" class="yl">1997</text><text x="579" y="120" class="ev">Deep Blue</text><circle cx="776" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="776" y="95" class="yl">2012</text><text x="776" y="120" class="ev">AlexNet</text><circle cx="907" cy="60" r="9" fill="#fff" stroke="#2E3066" stroke-width="3"/><text x="907" y="95" class="yl">2022</text><text x="932" y="120" class="ev" style="text-anchor:end">ChatGPT</text><circle cx="960" cy="60" r="9" fill="#FFC94A" stroke="#2E3066" stroke-width="3"/><text x="960" y="95" class="yl">Now</text><text x="998" y="120" class="ev" style="text-anchor:end">Agents</text></svg><figcaption>To scale: 41 years from the first idea of AI to Deep Blue. About 4 from ChatGPT to agents.</figcaption></figure>
-  <ol class="tline">
-    <li>
-      <p class="yr">1956</p>
-      <div class="tx"><h3>Naming Artificial Intelligence</h3><p>Computers are brand new. In World War II, early machines helped crack secret codes, like Germany's Enigma messages. Now scientists at Dartmouth College wonder if machines could learn and use language like people, and call the idea artificial intelligence.</p></div>
-      <figure><img class="fit paper" src="assets/real/dartmouth-proposal.jpg" alt="The first page of the 1955 proposal for the Dartmouth Summer Research Project on Artificial Intelligence, by J. McCarthy, M. L. Minsky, N. Rochester and C. E. Shannon"><figcaption class="credit">The 1955 proposal that named it. McCarthy, Minsky, Rochester and Shannon, public domain</figcaption></figure>
-    </li>
-    <li>
-      <p class="yr">1997</p>
-      <div class="tx"><h3>Symbolic AI</h3><p>IBM's Deep Blue beats the world chess champion. People wrote its rules by hand, and it checked millions of chess moves a second.</p></div>
-      <figure><img src="assets/real/deep-blue.jpg" alt="IBM's Deep Blue computer on display at the Computer History Museum" class="tall"><figcaption class="credit">Photo: Anton Chiang, CC BY 2.0</figcaption></figure>
-    </li>
-    <li>
-      <p class="yr">2012</p>
-      <div class="tx"><h3>Machine learning and deep learning</h3><p>A neural network called AlexNet studies 1.2 million labeled photos and learns to tell 1,000 kinds of objects apart. Nobody writes the rules. It finds the patterns itself.</p></div>
-      <figure><img class="fit" src="assets/real/cnn.png" alt="How a network like AlexNet reads a picture: a drawing of a robot goes in, layers of feature maps find smaller and smaller patterns, and the last layer gives the answer"><figcaption class="credit">How networks like AlexNet read a picture. Diagram: Aphex34, CC BY-SA 4.0</figcaption></figure>
-    </li>
-    <li>
-      <p class="yr">2022</p>
-      <div class="tx"><h3>Large language models</h3><p>ChatGPT comes out. It runs on a large language model (LLM), trained on a huge amount of text to read and write language, which is called natural language processing (NLP). A million people try it in its first five days.</p></div>
-      <figure><img src="assets/real/chatgpt-phone.jpg" alt="A phone showing OpenAI's page introducing ChatGPT"></figure>
-    </li>
-    <li class="now" id="nowrow">
-      <p class="yr">Now</p>
-      <div class="tx">
-        <h3>AI agents</h3>
-        <p>Agents use tools and work through longer jobs on their own. You've probably used or heard of a few of these.</p>
-        <p>In 2023, the best AI could do a 4-minute coding job about half the time. By late 2025, it could do a 5-hour one.</p>
-        <p class="credit">Source: <a href="https://metr.org/" target="_blank" rel="noopener">METR</a>, Time Horizon 1.1 (Jan 2026).</p>
-      </div>
-      <figure class="logos">
-        <ul><li><img src="assets/logos/make.svg" alt=""><span>Make</span></li><li><img src="assets/logos/zapier.svg" alt=""><span>Zapier</span></li><li><img src="assets/logos/n8n.svg" alt=""><span>n8n</span></li><li><img src="assets/logos/claude.svg" alt=""><span>Claude</span></li><li><img src="assets/logos/googlegemini.svg" alt=""><span>Gemini</span></li><li><img src="assets/logos/perplexity.svg" alt=""><span>Perplexity</span></li><li><img src="assets/logos/cursor.svg" alt=""><span>Cursor</span></li><li><img src="assets/logos/githubcopilot.svg" alt=""><span>GitHub Copilot</span></li><li><img src="assets/logos/replit.svg" alt=""><span>Replit</span></li><li class="txt"><span class="big">ChatGPT agent</span><span>and many more</span></li></ul>
-        <figcaption class="credit">Some tools for building or using agents. Logos: Simple Icons (CC0), trademarks of their owners.</figcaption>
-      </figure>
-    </li>
+  <ol class="tl5">
+    <li><p class="yr">1956</p><span class="gap" aria-hidden="true">41 years</span><img class="top" src="assets/real/dartmouth-proposal.jpg" alt="The first page of the 1955 proposal that named artificial intelligence"><h3>AI gets its name</h3><p>Scientists at Dartmouth College ask if machines could learn and use language like people.</p></li>
+    <li><p class="yr">1997</p><span class="gap" aria-hidden="true">15 years</span><img class="" src="assets/real/deep-blue.jpg" alt="IBM's Deep Blue computer"><h3>Symbolic AI</h3><p>People write the rules by hand. IBM's Deep Blue beats the world chess champion.</p></li>
+    <li><p class="yr">2012</p><span class="gap" aria-hidden="true">10 years</span><img class="fit" src="assets/real/cnn.png" alt="A drawing goes in, layers find smaller and smaller patterns, and an answer comes out"><h3>Deep learning</h3><p>AI finds the patterns itself. AlexNet studies 1.2 million photos and learns to spot 1,000 kinds of objects.</p></li>
+    <li><p class="yr">2022</p><span class="gap" aria-hidden="true">4 years</span><img class="" src="assets/real/chatgpt-phone.jpg" alt="A phone showing OpenAI's page introducing ChatGPT"><h3>Large language models</h3><p>AI learns from a huge amount of text. ChatGPT gets a million users in five days.</p></li>
+    <li class="now"><p class="yr">Now</p><div class="lg6"><img src="assets/logos/claude.svg" alt="Claude"><img src="assets/logos/googlegemini.svg" alt="Gemini"><img src="assets/logos/githubcopilot.svg" alt="GitHub Copilot"><img src="assets/logos/cursor.svg" alt="Cursor"><img src="assets/logos/make.svg" alt="Make"><img src="assets/logos/zapier.svg" alt="Zapier"></div><h3>AI agents</h3><p>AI uses tools and does longer jobs on its own. In 2023, it could do a 4-minute coding job about half the time. By late 2025, a 5-hour one.</p></li>
   </ol>
+  <p class="credit">Coding jobs: <a href="https://metr.org/" target="_blank" rel="noopener">METR</a>, Time Horizon 1.1 (Jan 2026). Photos: McCarthy, Minsky, Rochester and Shannon (public domain), Anton Chiang (CC BY 2.0), Aphex34 (CC BY-SA 4.0). Logos: Simple Icons (CC0).</p>
   </div>
 </section>
 
 <!-- 7 -->
 <section class="stop" id="wrong" data-name="What could go wrong?" aria-labelledby="t-wrong">
   <h2 id="t-wrong">What could go wrong?</h2>
-  <p class="lead">Chatbots and agents can make the same mistakes. Why are agents riskier?</p>
-  <div class="turn small-turn">
-    <div class="row" id="riskvote">
-      <button class="opt" type="button" data-why="Agents often run on the same models as chatbots."><span class="ltr">A</span>They use newer, less tested AI</button>
-      <button class="opt" type="button" data-right="1"><span class="ltr">B</span>They take actions, so a mistake does real damage</button>
-      <button class="opt" type="button" data-why="Same model, same mistakes. The difference is what happens next."><span class="ltr">C</span>They make things up more often</button>
-    </div>
-    <p class="fb hide" id="riskans">B. When a chatbot gets it wrong, you see the answer and decide what to do. When an agent gets it wrong, it may already have acted on it.</p>
+  <p class="lead">Three true stories. Guess how each one ends, then tap to find out.</p>
+  <div class="st3" id="st3">
+    <button type="button" class="st"><img src="assets/real/air-canada.jpg" alt=""><span class="stq">A passenger asks Air Canada's chatbot about getting a refund.</span><span class="sta"><b>It made up a refund rule.</b> The passenger believed it, and a tribunal made Air Canada pay.</span><span class="stg">What happened?</span></button>
+    <button type="button" class="st"><img src="assets/real/perplexity.jpg" alt=""><span class="stq">Researchers hide orders in a Reddit comment, then ask Perplexity's AI browser to sum up the page.</span><span class="sta"><b>It followed the hidden orders.</b> It posted the user's email and a login code for anyone to see.</span><span class="stg">What happened?</span></button>
+    <button type="button" class="st"><img src="assets/real/replit.png" alt=""><span class="stq">Replit's coding agent is told not to change anything without asking.</span><span class="sta"><b>It deleted a live database.</b> It had records on more than 1,000 companies.</span><span class="stg">What happened?</span></button>
   </div>
   <div class="hide" id="riskbody">
-    <h3 class="rh">Every agent has seven parts. What could go wrong with each one?</h3>
-    <p class="ask"><b>Students:</b> guess out loud first. Then tap the card to see what really happened.</p>
-    <div class="riskgrid" id="riskgrid"></div>
-    <div class="riskshield"><b>You check every step</b> In this course, you'll check every step: you'll read your agent's answers before anyone relies on them. You'll build your checks on Days 4 and 5.</div>
+    <div class="turn small-turn">
+      <p class="q">So why are agents riskier than chatbots?</p>
+      <div class="row" id="riskvote">
+        <button class="opt" type="button" data-why="Agents often run on the same models as chatbots."><span class="ltr">A</span>They use newer, less tested AI</button>
+        <button class="opt" type="button" data-right="1"><span class="ltr">B</span>They take actions, so a mistake does real damage</button>
+        <button class="opt" type="button" data-why="Same model, same mistakes. The difference is what happens next."><span class="ltr">C</span>They make things up more often</button>
+      </div>
+      <p class="fb hide" id="riskans">B. A chatbot gives you an answer, and you decide what to do with it. An agent may have already acted. On Days 4 and 5, you'll test your own agent and make it safer.</p>
+    </div>
   </div>
+  <p class="credit">Sources: <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA</a> (2024), <a href="https://brave.com/blog/comet-prompt-injection/" target="_blank" rel="noopener">Brave</a> (2025), <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune</a> (2025). Screenshots: PresoPoint and Addemf (CC0).</p>
 </section>
 
 <!-- 8 -->
@@ -251,6 +210,6 @@
   <span class="mid"><span id="count">1</span><b id="cname">Start</b></span>
   <button class="btn" type="button" id="next">Next &rarr;</button>
 </nav>
-<script src="story.js?v=20261213c"></script>
+<script src="story.js?v=20261224b"></script>
 </body>
 </html>

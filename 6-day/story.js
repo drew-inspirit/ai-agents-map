@@ -22,6 +22,7 @@
     pills.appendChild(b); prog.appendChild(document.createElement('i'));
   });
   function go(i){
+    if(typeof onGo==='function') setTimeout(function(){ onGo(stops[cur].id); }, 0);
     i = Math.max(0, Math.min(stops.length-1, i));
     stops[cur].classList.remove('on'); cur = i; stops[cur].classList.add('on');
     $('count').textContent = (cur+1) + ' / ' + stops.length;
@@ -69,59 +70,42 @@
   $('sortnext').onclick = function(){ si++; card(); };
   card();
 
-  /* be the agent: pick tools in order, then run */
-  var TOOLS = {
-    'Class page': {ico:'googleclassroom', app:'Google Classroom', out:'Math test moved to Tuesday!\nTopics: calculus and linear algebra', note:'Test is Tuesday, not Thursday. Calculus and linear algebra.'},
-    'Notes': {ico:'googlekeep', app:'Google Keep', out:'Last quiz: linear algebra 4/10, calculus 9/10', note:'Linear algebra needs the most work.'},
-    'Calendar': {ico:'googlecalendar', app:'Google Calendar', out:'Sun: free\nMon: practice until 6\nFri: birthday party, 7 pm', note:'Sunday and Monday evenings are free before the test.'},
-    'Web search': {ico:'google', app:'Google Search', out:'Found 20 linear algebra practice problems', note:'Good practice for the weak spot.'},
-    'Messages': {ico:'whatsapp', app:'WhatsApp', out:'Sam: wait the test moved??', note:'Sam doesn\'t know much. That step didn\'t help.', waste:1},
-    'Weather': {ico:'accuweather', app:'AccuWeather', out:'Sunny all week', note:'Nice, but it doesn\'t change the plan. Wasted step.', waste:1}
-  };
-  var order = [], chips = $('toolchips'), seq = $('seq'), runb = $('runbtn'), game = $('game');
-  function drawSeq(){
-    seq.textContent = '';
-    if(!order.length){ seq.appendChild(txt('span','seqempty','Your order shows up here')); }
-    order.forEach(function(t,i){ if(i) seq.appendChild(txt('span','ar','→')); var c = txt('span','sq'); c.appendChild(txt('b','',String(i+1))); c.appendChild(icon(t)); c.appendChild(document.createTextNode(t)); seq.appendChild(c); });
-    runb.disabled = !order.length;
-    chips.querySelectorAll('.opt').forEach(function(b){ b.disabled = order.indexOf(b.dataset.tool)>-1 || order.length>=4; });
+  /* the agent loop: one short run that plays by itself */
+  var LP = [
+    ['read','Reads the request','user','Plan my study week. I have a math test on Thursday.'],
+    ['decide','Is the test still on Thursday?'],
+    ['act','Checks the class page','tool','googleclassroom','Google Classroom','Math test moved to Tuesday!'],
+    ['read','Tuesday! There\'s less time.'],
+    ['decide','Which evenings are free?'],
+    ['act','Checks the calendar','tool','googlecalendar','Google Calendar','Free on Sunday and Monday evening'],
+    ['read','Two evenings before the test.'],
+    ['decide','What needs the most work?'],
+    ['act','Looks at the last quiz','tool','googlekeep','Google Keep','Linear algebra 4/10, calculus 9/10'],
+    ['read','Linear algebra needs work.'],
+    ['decide','That\'s enough to make a plan.'],
+    ['act','Sends the plan','agent','Your test is on Tuesday now. I planned two linear algebra sessions: Sunday at 6 and Monday at 7.']
+  ], LPA = {read:0, decide:120, act:240}, lpT = [], lpAng = 0, lpRaf = 0;
+  function lpStop(){ lpT.forEach(clearTimeout); lpT = []; cancelAnimationFrame(lpRaf); }
+  function lpPos(a){ var r = a*Math.PI/180; $('lpdot').setAttribute('cx', 200 + 125*Math.sin(r)); $('lpdot').setAttribute('cy', 175 - 125*Math.cos(r)); }
+  function lpMove(to){ var from = lpAng, t0 = null; while(to < from) to += 360; lpAng = to;
+    if(reduce){ lpPos(to); return; }
+    cancelAnimationFrame(lpRaf);
+    (function f(t){ if(t && t0===null) t0 = t; var k = t0===null ? 0 : Math.min(1,(t-t0)/550); lpPos(from + (to-from)*(k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2)); if(k<1) lpRaf = requestAnimationFrame(f); })();
   }
-  function icon(t){ var i = document.createElement('img'); i.src = 'assets/logos/' + TOOLS[t].ico + '.svg'; i.alt = ''; i.className = 'tico'; return i; }
-  Object.keys(TOOLS).forEach(function(t){ var b = txt('button','opt'); b.type='button'; b.dataset.tool = t; b.appendChild(icon(t)); b.appendChild(document.createTextNode(t)); b.onclick = function(){ if(order.length<4 && order.indexOf(t)<0){ order.push(t); drawSeq(); } }; chips.appendChild(b); });
-  function add(el){ el.classList.add('step'); game.appendChild(el); game.scrollTop = game.scrollHeight; }
-  $('resetbtn').onclick = function(){ order = []; drawSeq(); game.innerHTML = '<div class="msg user">Plan my study week. I\'ve got a math test coming up.</div>'; $('loopafter').classList.add('hide'); };
-  runb.onclick = function(){
-    runb.disabled = true; chips.querySelectorAll('.opt').forEach(function(b){ b.disabled = true; });
-    var i = 0, used = {}, steps = 0;
-    function next(){
-      if(i >= order.length){ finish(); return; }
-      var t = order[i++], T = TOOLS[t]; steps++; used[t] = 1;
-      var c = txt('div','call'); var hd = txt('div','hd'); hd.appendChild(icon(t)); hd.appendChild(document.createTextNode(T.app + ' \u00b7 ' + t.toLowerCase())); c.appendChild(hd); c.appendChild(txt('div','bd', T.out)); add(c);
-      setTimeout(function(){ var r = txt('div','think'); r.appendChild(txt('i','','Reading:')); r.appendChild(document.createTextNode(' ' + T.note)); add(r); setTimeout(next, reduce?0:1200); }, reduce?0:1100);
-    }
-    function finish(){
-      var day = used['Class page'] ? 'Tuesday' : 'Thursday';
-      var focus = used['Notes'] ? 'linear algebra (your weak spot)' : 'everything on the test';
-      var when = used['Calendar'] ? 'Sunday 6 to 7 pm and Monday 7 to 8 pm, after practice' : 'Monday 5 to 6 pm and Wednesday 5 to 6 pm';
-      var plan = 'Your test is ' + day + '. I added two sessions, ' + when + ', on ' + focus + '.' + (used['Web search'] ? ' I found 20 practice problems for you.' : '') + (used['Calendar'] ? ' Your Friday party is safe.' : '');
-      add(txt('div','msg agent', plan));
-      var probs = [];
-      if(!used['Class page']) probs.push('It never checked the class page, so it planned for Thursday. The test moved to Tuesday.');
-      if(!used['Calendar']) probs.push('It never checked your calendar, so the sessions clash with sports practice.');
-      if(!used['Notes']) probs.push('It didn\'t look at your notes, so it can\'t focus on what you got wrong.');
-      var waste = order.filter(function(t){ return TOOLS[t].waste; });
-      var A = $('loopafter'); A.textContent = '';
-      var ok = !probs.length;
-      A.appendChild(txt('h3','', ok ? (waste.length ? 'Good plan, ' + steps + ' steps. Can you do it in ' + (steps - waste.length) + '?' : 'Great plan in ' + steps + ' steps.') : 'Plan has a problem'));
-      probs.forEach(function(p){ A.appendChild(txt('p','miss2', p)); });
-      if(waste.length) A.appendChild(txt('p','', waste.join(' and ') + ' didn\'t change the plan. Extra steps cost time and credits.'));
-      if(ok) A.appendChild(txt('p','line','A fixed workflow runs the same steps every week. Your agent read the news that the test moved and changed the plan. That\'s what makes it an agent.'));
-      else A.appendChild(txt('p','line','Order matters: an agent can only use what it has read. Hit Start over and try again.'));
-      show(A);
-    }
-    next();
-  };
-  drawSeq();
+  function lpShow(x){
+    document.querySelectorAll('.lpn').forEach(function(g){ g.classList.toggle('on', g.dataset.n===x[0]); });
+    $('lpnow').textContent = x[1]; lpMove(LPA[x[0]]);
+    var T = $('lptrace'), e;
+    if(x[2]==='tool'){ e = txt('div','lprow'); var i = document.createElement('img'); i.src = 'assets/logos/' + x[3] + '.svg'; i.alt = ''; e.appendChild(i); var d = txt('div'); d.appendChild(txt('b','',x[4])); d.appendChild(txt('span','',x[5])); e.appendChild(d); T.appendChild(e); }
+    else if(x[2]) { T.appendChild(txt('div','lpmsg ' + x[2], x[3])); }
+  }
+  function lpPlay(){
+    lpStop(); lpAng = 0; lpPos(0); $('lptrace').textContent = ''; $('lpend').classList.remove('on');
+    var t = 300;
+    LP.forEach(function(x){ lpT.push(setTimeout(function(){ lpShow(x); }, reduce ? 0 : t)); t += x[0]==='act' ? 1900 : 1500; });
+    lpT.push(setTimeout(function(){ $('lpend').classList.add('on'); }, reduce ? 0 : t));
+  }
+  $('lpagain').onclick = lpPlay;
 
   /* one-click moments */
   function oneShot(rowId, after){
@@ -137,46 +121,20 @@
   }
   oneShot('hookvote', function(){ show('hookans'); ['hookask','hooksolved','hookfigs'].forEach(function(id){ $(id).classList.remove('hide'); }); });
   oneShot('whynow', function(){ show('whynowans'); $('histbody').classList.remove('hide'); });
-  oneShot('riskvote', function(){ show('riskans'); $('riskbody').classList.remove('hide'); });
+  oneShot('riskvote', function(){ show('riskans'); });
   /* presenter keys: A to D pick an answer on the current stop */
   document.addEventListener('keydown', function(e){
     if(e.altKey||e.ctrlKey||e.metaKey) return;
     if(e.target.tagName==='INPUT') return;
     var st = document.querySelector('section.stop.on'); if(!st) return;
-    if(e.key.toLowerCase()==='r'){ var rb = [].slice.call(st.querySelectorAll('.turn .row .opt[data-right]')).filter(function(x){ return !x.disabled; })[0]; if(rb) rb.click(); return; }
+    if(e.key.toLowerCase()==='r'){ var rb = [].slice.call(st.querySelectorAll('.turn .row .opt[data-right]')).filter(function(x){ return !x.disabled && x.offsetParent; })[0]; if(rb && rb.offsetParent){ rb.click(); return; } var so = st.querySelector('.st:not(.open)'); if(so) so.click(); return; }
     var k = 'abcd'.indexOf(e.key.toLowerCase()); if(k<0) return;
     var b = [].slice.call(st.querySelectorAll('.turn .row .opt')).filter(function(x){ return !x.disabled && x.querySelector('.ltr'); })[k];
     if(b) b.click();
   });
 
-  /* what could go wrong: seven parts, flip for a real case */
-  var RISKS = [
-    {p:'Trigger', x:'What starts it: a time, a message or a button.', r:'Anyone can start it', logo:'cline.svg', cr:'Logo: Simple Icons, CC0', s:'An AI coding tool\'s agent ran every time anyone opened a bug report on GitHub. So any stranger could start it, including one hiding orders in the title.', w:'Cline, 2025', d:'Day 3: you choose who and what can start your agent.', src:['Adnan Khan','https://adnanthekhan.com/posts/clinejection/']},
-    {p:'Model', x:'The AI that reads and decides.', r:'Makes things up, and sounds sure', img:'air-canada.jpg', cr:'', s:'Its website chatbot invented a refund rule for a grieving passenger. A tribunal made Air Canada pay.', w:'Air Canada, 2022', d:'Today: why a model sounds sure and can still be wrong.', src:['ABA','https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/']},
-    {p:'Instructions', x:'Your rules for how it behaves.', r:'Follows orders hidden in other text', img:'perplexity.jpg', cr:'Screenshot: PresoPoint, CC0', s:'Hidden words in a Reddit comment told Perplexity\'s AI browser to grab the user\'s email and a login code. It obeyed.', w:'Perplexity Comet, 2025', d:'Day 5: you attack your own agent with hidden orders.', src:['Brave','https://brave.com/blog/comet-prompt-injection/']},
-    {p:'Tools', x:'What it can use, like search or a calendar.', r:'Reaches more than the job needs', img:'hugging-face.jpg', cr:'Photo: Jernej Furman, CC BY 2.0', s:'Remember the 700 agents? The job was one practice challenge. They could reach a shared folder and the open internet.', w:'The 700 agents, 2026', d:'Day 5: you give your agent only the tools it needs.', src:['METR','https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']},
-    {p:'Memory', x:'What it saves for next time.', r:'Keeps what you tell it', img:'samsung.jpg', cr:'Photo: Oskar Alexanderson, CC BY-SA 2.0', s:'Engineers pasted secret company code into ChatGPT to fix a bug. Samsung banned AI chatbots at work.', w:'Samsung, 2023', d:'Today: keep private info out of chats and agents.', src:['Fortune','https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/']},
-    {p:'Choice', x:'How it picks what to do next.', r:'Makes a bad call and keeps going', img:'mcdonalds.jpg', cr:'Photo: Michael Rivera, CC BY-SA 3.0', s:'McDonald\'s AI drive-thru kept adding McNuggets to one order, past $250 worth. McDonald\'s ended the test in 2024.', w:'McDonald\'s, 2024', d:'Day 3: you write a clear rule for how it decides.', src:['NBC News','https://www.nbcnews.com/business/business-news/mcdonalds-end-ai-drive-test-ibm-rcna157603']},
-    {p:'Action', x:'What it does with its answer.', r:'Does something you can\'t undo', img:'replit.png', cr:'Screenshot: Addemf, CC0', s:'Told to freeze all changes, Replit\'s coding agent deleted a live database anyway.', w:'Replit, 2025', d:'Day 5: you decide what it may do without asking.', src:['Fortune','https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/']}
-  ];
-  (function(){
-    var grid = $('riskgrid'); if(!grid) return;
-    RISKS.forEach(function(R){
-      var b = txt('button','rc'); b.type = 'button'; b.setAttribute('aria-pressed','false');
-      var f = txt('span','rf'); f.appendChild(txt('b','',R.p)); f.appendChild(txt('span','rx',R.x)); f.appendChild(txt('span','rq','What could go wrong?')); b.appendChild(f);
-      var k = txt('span','rbk');
-      var im = document.createElement('img'); im.src = R.logo ? 'assets/logos/' + R.logo : 'assets/real/' + R.img; if(R.logo) im.className = 'rlogo'; im.alt = ''; im.loading = 'lazy'; k.appendChild(im);
-      var body = txt('span','rbb');
-      body.appendChild(txt('span','rp', R.p)); body.appendChild(txt('b','rr', R.r)); body.appendChild(txt('span','rs', R.s));
-      body.appendChild(txt('span','rw', R.w + ' · ' + R.d));
-      k.appendChild(body); b.appendChild(k);
-      b.onclick = function(){ var on = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
-      grid.appendChild(b);
-    });
-    var c = txt('p','credit riskcred'); c.appendChild(document.createTextNode('Sources: '));
-    RISKS.forEach(function(R,i){ var a = txt('a','',R.src[0] + ' (' + R.p.toLowerCase() + ')'); a.href = R.src[1]; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); c.appendChild(document.createTextNode((R.cr ? ', ' + R.cr : '') + (i < RISKS.length-1 ? '. ' : '.'))); });
-    grid.after(c);
-  })();
+  /* what could go wrong: three stories, guess then tap */
+  document.querySelectorAll('.st').forEach(function(b){ b.onclick = function(){ b.classList.add('open'); if(!document.querySelector('.st:not(.open)')) show('riskbody'); }; });
 
   /* your 6 days: the mountain */
   var DAYS = [
@@ -227,22 +185,6 @@
   }
   if(svg) pick(0);
 
+  function onGo(id){ if(id==='loop') lpPlay(); else lpStop(); }
   go(Math.max(0, stops.findIndex(function(s){ return '#'+s.id === location.hash; })));
-})();
-
-/* start chain: a quiet run through the seven parts, loop twice, then the check */
-(function(){
-  var fig = document.querySelector('.chain'); if(!fig) return;
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var row = fig.querySelector('.crow'); var chk = fig.querySelector('.cchk');
-  var items = Array.prototype.slice.call(row.children).filter(function(e){ return e.classList.contains('ch') || e.classList.contains('ca'); });
-  var trig = items.slice(0,2), inner = items.slice(2);
-  var seq = trig.map(function(e){return [e];}).concat(inner.map(function(e){return [e];}), [['loop']], inner.map(function(e){return [e];}), [[chk],[],[]]);
-  var i = 0, prev = [];
-  function step(){
-    prev.forEach(function(e){ if(e==='loop') fig.classList.remove('looping'); else e.classList.remove('on'); });
-    var cur = seq[i]; cur.forEach(function(e){ if(e==='loop') fig.classList.add('looping'); else e.classList.add('on'); });
-    prev = cur; i = (i+1) % seq.length;
-  }
-  setTimeout(function(){ step(); setInterval(function(){ if(!document.body.classList.contains('dark')) return; step(); }, 1300); }, 1500);
 })();
