@@ -13,7 +13,10 @@ for (let i = 0; i < 5; i++) {
 }
 const T = $('trail'), base = el('path', {d, fill:'none', stroke:'#15163A', 'stroke-width':8, 'stroke-linecap':'round', opacity:.38}),
   dash = el('path', {d, fill:'none', stroke:'#fff', 'stroke-width':3.4, 'stroke-linecap':'round'}),
-  done = el('path', {d, fill:'none', stroke:'#4C97FF', 'stroke-width':5, 'stroke-linecap':'round'});
+  done = el('g', {fill:'none', 'stroke-linecap':'round', 'stroke-linejoin':'round'});
+/* the trail and the marker go from white to blue on the way up. The finished trail is drawn in short pieces, each in its own shade */
+const LOW = [255,255,255], HIGH = [38,116,238], BITS = 34, shade = k => `rgb(${LOW.map((v, i) => Math.round(v + (HIGH[i]-v)*k))})`;
+const bits = Array.from({length:BITS}, (_, i) => done.appendChild(el('path', {stroke: shade((i+.5)/BITS)})));
 T.append(base, dash, done);
 const L = base.getTotalLength(), at = P.map(p => { let b = 0, m = 1e9; for (let l = 0; l <= L; l += 4) { const q = base.getPointAtLength(l), k = Math.hypot(q.x-p[0], q.y-p[1]); if (k < m) { m = k; b = l; } } return b; });
 
@@ -54,7 +57,7 @@ const pins = P.map((p, i) => {
   const g = el('g', {class:'pin off'}); g.append(el('circle', {r:22, class:'hit'}), el('circle', {r:15}), el('text', {y:5.5}, i+1));
   g.addEventListener('click', () => day(i)); pinTo(g, ...p); return g;
 });
-const me = el('g'); me.append(el('circle', {r:9.5, fill:'#15163A', opacity:.38}), el('circle', {r:6.5, fill:'#4C97FF', stroke:'#fff', 'stroke-width':2.2})); T.appendChild(me);
+const me = el('g'); const spot = el('circle', {r:6.5, stroke:'#fff', 'stroke-width':2.2}); me.append(el('circle', {r:9.5, fill:'#15163A', opacity:.38}), spot); T.appendChild(me);
 
 /* camera: the mountain is drawn at (x,y) with scale s. It always makes room for the words. */
 const wide = () => innerWidth > 820;
@@ -114,7 +117,9 @@ function draw() {
   $('world').style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
   const all = line(0, N, l); base.setAttribute('d', all); dash.setAttribute('d', all); base.setAttribute('stroke-width', 5.2/s); dash.setAttribute('stroke-width', 2.2/s); done.setAttribute('stroke-width', 3/s);
   const u = pos/L*N, i5 = IDS && IDS[cur] === 'days', head = see(l, along(pos), cam.q);
-  done.setAttribute('d', i5 ? line(at[2]/L*N, N, l) : u < .5 ? '' : line(0, u, l) + `L${head[0]} ${head[1]}`);
+  const from = i5 ? at[2]/L*N : 0, to = i5 ? N : u, step = N/BITS;
+  bits.forEach((b, i) => { const a = Math.max(from, i*step), z = Math.min(to, (i+1)*step); if (z - a < .01) return b.setAttribute('d', ''); const p = see(l, along(a/N*L), cam.q), q = see(l, along(z/N*L), cam.q); b.setAttribute('d', `M${p[0].toFixed(1)} ${p[1].toFixed(1)}` + line(a, z, l).replace('M', 'L') + `L${q[0].toFixed(1)} ${q[1].toFixed(1)}`); });
+  spot.setAttribute('fill', shade(pos/L));
   fixed.forEach(([g, p]) => { const q = see(l, p, cam.q); g.setAttribute('transform', `translate(${q[0]} ${q[1]}) scale(${(wide() ? 1 : .68)/s})`); });
   me.setAttribute('transform', `translate(${head[0]} ${head[1]}) scale(${(wide() ? 1 : .8)/s})`);
   if (paint) paint(l, tx, ty, s);
