@@ -52,7 +52,7 @@ body.move section>*{opacity:0;transition-duration:.18s}
 .opts button[disabled]{cursor:default;opacity:.35}
 .opts button.ok{background:var(--tint);opacity:1}
 .more{display:block;font-weight:400;margin-top:.8rem}
-.ans{font-size:1.32rem;line-height:1.45;font-weight:600;max-width:30em}
+.ans{font-size:1.32rem;line-height:1.45;font-weight:400;max-width:30em}
 #srta{min-height:2.9em}
 .ask{font-size:1.32rem;max-width:30em}
 .wait{visibility:hidden}
